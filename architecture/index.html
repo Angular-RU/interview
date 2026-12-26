@@ -1,0 +1,451 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><meta name="description" content="Архитектурные стили, микросервисы, согласованность и масштабирование распределенных систем"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="theme-color" content="#f6f8fb"><meta property="og:title" content="Распределенные системы"><meta property="og:description" content="Архитектурные стили, микросервисы, согласованность и масштабирование распределенных систем"><meta property="og:type" content="website"><meta property="og:url" content="https://angular-ru.github.io/interview/architecture/"><meta property="og:locale" content="ru_RU"><link rel="canonical" href="https://angular-ru.github.io/interview/architecture/"><link rel="stylesheet" href="/interview/pagefind/pagefind-component-ui.css"><meta data-pagefind-filter="page[content]" content="/interview/architecture"><title>Распределенные системы</title><meta name="astro-view-transitions-enabled" content="true"><meta name="astro-view-transitions-fallback" content="animate"><script type="module" src="/interview/_astro/ClientRouter.astro_astro_type_script_index_0_lang.DehKszfB.js"></script><script type="module" src="/interview/pagefind/pagefind-component-ui.js"></script><link rel="stylesheet" href="/interview/_astro/Layout.ZD0-zqJz.css"></head><body><main class="page"><article class="content" data-pagefind-body><div class="page-tools page-tools--with-skill"><details class="skill-quick-install"><summary>Установить AI Skill</summary><div class="skill-quick-install__content"><div class="skill-install" role="group" aria-label="Команда установки AI-скилла"><span class="skill-install__prompt" aria-hidden="true">$</span><code tabindex="0">npx skills@latest add https://github.com/Angular-RU/angular-ru-interview-questions/releases/download/skills-latest/angular-ru-interview-architecture.zip</code><button class="skill-install__copy" type="button" data-copy-skill="npx skills@latest add https://github.com/Angular-RU/angular-ru-interview-questions/releases/download/skills-latest/angular-ru-interview-architecture.zip" aria-label="Скопировать команду установки">Копировать</button></div><script type="module">document.addEventListener(`click`,async e=>{if(!(e.target instanceof Element))return;let t=e.target.closest(`[data-copy-skill]`);if(t){try{await navigator.clipboard.writeText(t.dataset.copySkill??``),t.textContent=`Скопировано`}catch{t.textContent=`Выделите команду`}window.setTimeout(()=>{t.isConnected&&(t.textContent=`Копировать`)},1800)}});</script></div></details><div class="site-search" data-page-path="/interview/architecture" data-pagefind-ignore><pagefind-config bundle-path="/interview/pagefind/" base-url="/interview/" lang="ru"></pagefind-config><pagefind-modal-trigger placeholder="Поиск"></pagefind-modal-trigger><pagefind-modal></pagefind-modal></div></div><aside class="sidebar-navigation" aria-label="Навигация: Распределенные системы"><nav class="sidebar-navigation__panel"><div class="sidebar-navigation__header"><a class="sidebar-navigation__home" href="/interview/" aria-label="На главную"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 10.75 12 3l9 7.75V21a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1V10.75Z"></path></svg><span class="sidebar-navigation__home-label">Главная</span></a></div></nav></aside><script type="module">var e,t=(e,t)=>{let n=e.querySelector(`.sidebar-navigation__panel`),r=e.querySelector(`[data-navigation-toggle]`);if(!n||!r)return;let i=[...e.querySelectorAll(`[data-heading-link]`)],a=[...e.querySelectorAll(`[data-heading-marker]`)],o=i.flatMap(e=>{let t=e.dataset.headingLink,n=t?document.getElementById(t):null;return t&&n?[{slug:t,heading:n}]:[]}),s=0,c=e=>{n.toggleAttribute(`data-open`,e),r.setAttribute(`aria-expanded`,String(e))},l=e=>{for(let t of i)t.dataset.headingLink===e?t.setAttribute(`aria-current`,`location`):t.removeAttribute(`aria-current`);for(let t of a)t.toggleAttribute(`data-active`,t.dataset.headingMarker===e)},u=()=>Number.parseFloat(getComputedStyle(document.documentElement).getPropertyValue(`--anchor-offset`))||0,d=()=>{let e=o[0]?.slug,t=u(),n=document.documentElement.scrollHeight-window.innerHeight-window.scrollY;if(window.scrollY>0&&n<=1)return o.at(-1)?.slug;for(let{slug:n,heading:r}of o){if(r.getBoundingClientRect().top>t+1)break;e=n}return e},f=()=>{s=0,l(d())},p=()=>{s||=requestAnimationFrame(f)};r.addEventListener(`click`,()=>{c(!n.hasAttribute(`data-open`))},{signal:t}),e.addEventListener(`click`,e=>{let t=e.target;if(!(t instanceof Element))return;let n=t.closest(`[data-heading-link]`);n&&(l(n.dataset.headingLink),c(!1))},{signal:t}),document.addEventListener(`click`,t=>{let n=t.target;n instanceof Node&&!e.contains(n)&&c(!1)},{signal:t}),window.addEventListener(`scroll`,p,{passive:!0,signal:t}),window.addEventListener(`resize`,p,{signal:t}),window.addEventListener(`hashchange`,p,{signal:t}),t.addEventListener(`abort`,()=>cancelAnimationFrame(s),{once:!0}),p()};document.addEventListener(`astro:page-load`,()=>{e?.abort(),e=new AbortController;for(let n of document.querySelectorAll(`.sidebar-navigation`))t(n,e.signal)});</script><h2 id="распределенные-системы">Распределенные системы</h2>
+<details>
+<summary><h4 class="question-search-heading" id="question-что-такое-клиент-сервер-архитектура">Что такое клиент-сервер архитектура?</h4></summary>
+<div class="answer">
+<div class="answer-short"><p class="answer-title"><strong>Короткий ответ</strong></p>
+<p>Клиент-серверная архитектура: Это модель построения вычислительной сети или программной системы, в которой задачи или
+сетевая нагрузка распределены между поставщиками услуг (серверами) и заказчиками услуг (клиентами). - Принцип работы: 1.
+Клиент: Инициирует соединение и отправляет запрос к серверу, запрашивая определенный ресурс или услугу (например,
+веб-страницу, данные из базы, выполнение операции).</p>
+</div><div class="answer-full"><p class="answer-title"><strong>Полный ответ</strong></p>
+<ul>
+<li><strong>Клиент-серверная архитектура:</strong> Это модель построения вычислительной сети или программной системы, в которой задачи
+или сетевая нагрузка распределены между <strong>поставщиками услуг (серверами)</strong> и <strong>заказчиками услуг (клиентами)</strong>.</li>
+<li><strong>Принцип работы:</strong>
+<ol>
+<li><strong>Клиент:</strong> Инициирует соединение и отправляет <strong>запрос</strong> к серверу, запрашивая определенный ресурс или услугу
+(например, веб-страницу, данные из базы, выполнение операции). Клиент обычно отвечает за пользовательский
+интерфейс и взаимодействие с пользователем.</li>
+<li><strong>Сервер:</strong> Находится в <strong>режиме ожидания</strong> запросов от клиентов. При получении запроса он обрабатывает его,
+выполняет необходимые действия (например, извлекает данные, производит вычисления) и отправляет <strong>ответ</strong> обратно
+клиенту. Сервер обычно отвечает за хранение данных, бизнес-логику и управление ресурсами.</li>
+</ol>
+</li>
+<li><strong>Коммуникация:</strong> Клиент и сервер взаимодействуют по сети с использованием определенного протокола (например, HTTP,
+FTP, SQL*Net).</li>
+<li><strong>Примеры:</strong> Веб-браузер (клиент) и веб-сервер, почтовый клиент (Outlook, Thunderbird) и почтовый сервер, приложение
+для работы с БД (клиент) и СУБД (сервер).</li>
+<li><strong>Цель:</strong> Централизация ресурсов и управления, разделение ответственности, масштабируемость (можно добавлять больше
+клиентов или увеличивать мощность сервера).</li>
+</ul>
+</div></div>
+</details>
+<details>
+<summary><h4 class="question-search-heading" id="question-какие-есть-виды-архитектуры-какая-архитектура-у-тебя-на-проекте">Какие есть виды архитектуры? Какая архитектура у тебя на проекте?</h4></summary>
+<div class="answer">
+<div class="answer-short"><p class="answer-title"><strong>Короткий ответ</strong></p>
+<p>Виды архитектуры (основные): - Клиент-серверная: (Описана выше) Фундаментальная модель. - Монолитная архитектура
+(Monolith): Все компоненты приложения (UI, бизнес-логика, доступ к данным) объединены в единый, неразделимый блок
+(монолит), который развертывается целиком.</p>
+</div><div class="answer-full"><p class="answer-title"><strong>Полный ответ</strong></p>
+<ul>
+<li>
+<p><strong>Виды архитектуры (основные):</strong></p>
+<ul>
+<li><strong>Клиент-серверная:</strong> (Описана выше) Фундаментальная модель.</li>
+<li><strong>Монолитная архитектура (Monolith):</strong> Все компоненты приложения (UI, бизнес-логика, доступ к данным) объединены в
+единый, неразделимый блок (монолит), который развертывается целиком.</li>
+<li><strong>Многоуровневая/Слоеная архитектура (Layered / N-Tier):</strong> Приложение разделено на логические слои, каждый из
+которых отвечает за свою часть функциональности и взаимодействует только с соседними слоями. Классический пример -
+3-уровневая (Presentation Tier, Business Logic Tier, Data Access Tier).</li>
+<li><strong>Микросервисная архитектура (Microservices):</strong> Приложение строится как набор небольших, независимых и слабо
+связанных сервисов, каждый из которых реализует определенную бизнес-возможность. Сервисы общаются по сети (часто
+через REST API или асинхронно).</li>
+<li><strong>Сервис-ориентированная архитектура (SOA - Service-Oriented Architecture):</strong> Более ранняя концепция, похожая на
+микросервисы, но обычно с более крупными (coarse-grained) сервисами, часто использующая Enterprise Service Bus (ESB)
+для интеграции и ориентированная на интеграцию на уровне предприятия.</li>
+<li><strong>Событийно-ориентированная архитектура (EDA - Event-Driven Architecture):</strong> Компоненты системы реагируют на
+события, происходящие в системе. Взаимодействие часто происходит асинхронно через брокеры сообщений или шины
+событий. (Хореография - частный случай).</li>
+<li><strong>Peer-to-Peer (P2P):</strong> Децентрализованная архитектура, где участники (пиры) равноправны и могут выступать и как
+клиенты, и как серверы.</li>
+</ul>
+</li>
+<li>
+<p><strong>Какая архитектура у тебя на проекте (пример ответа):</strong> “На моем текущем проекте используется <strong>микросервисная
+архитектура</strong>. Система разделена на несколько независимых сервисов, отвечающих за ключевые бизнес-домены: сервис
+пользователей, сервис заказов, сервис каталога товаров, сервис оплаты и сервис уведомлений. Сервисы в основном
+взаимодействуют друг с другом через <strong>REST API</strong> для синхронных запросов и через <strong>брокер сообщений Kafka</strong> для
+асинхронных событий (например, при создании заказа сервис заказов публикует событие, на которое подписывается сервис
+уведомлений). Каждый сервис имеет свою базу данных (PostgreSQL или MongoDB в зависимости от задач) и развертывается
+независимо в Docker-контейнерах. Такая архитектура была выбрана для обеспечения независимой разработки,
+масштабирования и отказоустойчивости отдельных компонентов системы.” <em>(Адаптируйте под свой реальный опыт или наиболее
+релевантный проект)</em>.</p>
+</li>
+</ul>
+</div></div>
+</details>
+<details>
+<summary><h4 class="question-search-heading" id="question-чем-отличается-soa-и-микросервисная-архитектура">Чем отличается SOA и микросервисная архитектура?</h4></summary>
+<div class="answer">
+<div class="answer-short"><p class="answer-title"><strong>Короткий ответ</strong></p>
+<p>Хотя обе архитектуры основаны на идее сервисов, между ними есть ключевые различия:</p>
+</div><div class="answer-full"><p class="answer-title"><strong>Полный ответ</strong></p>
+<p>SOA (service-oriented architecture) — широкий подход, при котором возможности системы предоставляются через сервисные
+контракты. Микросервисная архитектура делает особенно сильный акцент на независимом изменении, развёртывании и владении
+данными отдельных бизнес-возможностей.</p>
+<p>Исторически корпоративная SOA часто использовала центральную шину и общие стандарты интеграции, но ESB, SOAP и общая БД
+не являются обязательными признаками SOA. Аналогично REST, Kafka и размер кода не делают приложение микросервисным.</p>
+<p>Например, каталог и заказы могут быть отдельными сервисами. Если обновление каталога каждый раз требует синхронного
+релиза заказов и изменения общей схемы таблиц, у них осталась сильная связанность. Если каталог сохраняет совместимый
+контракт, владеет своей моделью данных, а заказы используют ID товара и необходимые снимки цены, команды могут
+развиваться независимо.</p>
+<p>На интервью я сравниваю не названия протоколов, а границы ответственности, стратегию эволюции контракта, автономность
+релизов и стоимость эксплуатации. Корпоративная интеграция через сервисы и независимые микросервисы могут сосуществовать
+в одной системе.</p>
+</div></div>
+</details>
+<details>
+<summary><h4 class="question-search-heading" id="question-какие-есть-способы-декомпозиции-на-микросервисы-какие-используешь">Какие есть способы декомпозиции на микросервисы? Какие используешь?</h4></summary>
+<div class="answer">
+<div class="answer-short"><p class="answer-title"><strong>Короткий ответ</strong></p>
+<p>Декомпозиция (разделение) монолита или проектирование новой системы в виде микросервисов – сложная задача. Основные
+подходы:</p>
+</div><div class="answer-full"><p class="answer-title"><strong>Полный ответ</strong></p>
+<p>Начинаю с бизнес-возможностей и инвариантов. Каталог знает описание товара, склад распоряжается запасом, заказы
+управляют жизненным циклом покупки. Один и тот же «товар» в этих контекстах имеет разные модели. В DDD bounded context
+задаёт границу применимости модели, но не требует автоматически ровно одного процесса.</p>
+<p>Декомпозиция по техническим слоям (controller/service/repository как отдельные сетевые сервисы) обычно создаёт много
+удалённых вызовов для одной операции. Декомпозиция по данным также опасна, если инвариант постоянно пересекает границу:
+например, два сервиса одновременно обновляют остаток из одной таблицы.</p>
+<p>Практический порядок:</p>
+<ol>
+<li>Выяснить, какие операции меняются совместно и где нужна одна атомарная транзакция.</li>
+<li>Определить владельца данных и публичный контракт границы.</li>
+<li>Проверить граф зависимостей: нет ли цикла и обязательного синхронного вызова на каждом шаге.</li>
+<li>Измерить, какая часть требует отдельного масштабирования, безопасности или независимого релиза.</li>
+</ol>
+<p>Для существующего монолита сначала можно выделить модуль внутри процесса, запретить произвольные импорты и прямую запись
+чужих данных. Затем постепенно перенаправить выбранный сценарий в отдельный сервис через
+<a href="https://learn.microsoft.com/azure/architecture/patterns/strangler-fig">Strangler Fig</a>. Во время миграции важно
+определить единственного владельца записи; две независимые записи в старую и новую БД без протокола согласования создают
+расхождения.</p>
+</div></div>
+</details>
+<details>
+<summary><h4 class="question-search-heading" id="question-в-чем-заключается-независимость-микросервисов">В чем заключается независимость микросервисов?</h4></summary>
+<div class="answer">
+<div class="answer-short"><p class="answer-title"><strong>Короткий ответ</strong></p>
+<p>Независимость – ключевое преимущество микросервисной архитектуры. Она проявляется в нескольких аспектах:</p>
+</div><div class="answer-full"><p class="answer-title"><strong>Полный ответ</strong></p>
+<p>Независимость означает, что сервис может изменять внутреннюю реализацию и выпускаться отдельно, если его публичные
+контракты остаются совместимыми. Это не отсутствие зависимостей между бизнес-возможностями.</p>
+<p>Например, заказы используют каталог по стабильному API, но каталог может изменить свою схему хранения без миграции
+заказов. Отдельная физическая СУБД не обязательна: отдельная схема с ограниченными правами также может обеспечивать
+владение, если другие сервисы не обходят контракт.</p>
+<p>Для независимости релизов применяют совместимые изменения форматов, поэтапные миграции expand/contract и контрактные
+тесты старого клиента с новым сервером. Нельзя сразу удалить поле, пока живут его потребители.</p>
+<p>Для независимости отказов нужны конечные таймауты, ограничение конкурентных запросов, circuit breaker и явно допустимый
+fallback. Например, недоступность рекомендаций не должна блокировать просмотр заказа, но отказ авторизации нельзя
+превращать в разрешение доступа.</p>
+<p>Проверяю независимость экспериментом: выкатываю одну версию сервиса при работающих соседях, временно отключаю
+необязательную зависимость и проверяю, что критичный сценарий сохраняет обещанное поведение. Раздельные репозитории и
+контейнеры сами по себе такой гарантии не дают.</p>
+</div></div>
+</details>
+<details>
+<summary><h4 class="question-search-heading" id="question-в-чем-отличие-монолита-и-микросервисов-плюсыминусы-когда-лучше-выбрать-монолит">В чем отличие монолита и микросервисов? Плюсы/минусы? Когда лучше выбрать монолит?</h4></summary>
+<div class="answer">
+<div class="answer-short"><p class="answer-title"><strong>Короткий ответ</strong></p>
+<p>Когда лучше выбрать монолит:</p>
+</div><div class="answer-full"><p class="answer-title"><strong>Полный ответ</strong></p>
+<p>Монолит обычно развёртывается как единое приложение; модульный монолит может иметь строгие границы и чистые интерфейсы
+внутри этого приложения. Микросервисы добавляют независимые сетевые и эксплуатационные границы.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Критерий</th><th>Модульный монолит</th><th>Микросервисы</th></tr></thead><tbody><tr><td>Инварианты</td><td>Одна локальная транзакция проще</td><td>Распределённый процесс, компенсации или другой протокол согласования</td></tr><tr><td>Отладка</td><td>Обычно один процесс и стек вызовов</td><td>Нужны корреляция логов, tracing, диагностика частичных отказов</td></tr><tr><td>Выпуск</td><td>Один согласованный релиз</td><td>Раздельные релизы при совместимых контрактах</td></tr><tr><td>Масштаб</td><td>Можно масштабировать всё приложение горизонтально</td><td>Можно масштабировать только перегруженный сервис</td></tr></tbody></table>
+<p>Для небольшого продукта с одной командой и меняющимися требованиями я начал бы с модульного монолита. Например, создание
+заказа и резервирование остатка требуют одной строгой транзакции. Разделить их по сети только ради архитектурного стиля
+— значит добавить проблему согласованности.</p>
+<p>Если позже генерация отчётов потребует отдельного ресурсоёмкого масштабирования и независимого релиза, можно выделить
+именно её. Проверяю выигрыш по измеренным задержкам, частоте изменений и эксплуатационным затратам. Даже микросервисы не
+обязательно используют разные языки, а монолит не обязательно хранит всё в одной таблице или работает в единственном
+экземпляре.</p>
+</div></div>
+</details>
+<details>
+<summary><h4 class="question-search-heading" id="question-что-такое-хореография-для-чего-используют">Что такое Хореография? Для чего используют?</h4></summary>
+<div class="answer">
+<div class="answer-short"><p class="answer-title"><strong>Короткий ответ</strong></p>
+<p>Хореография (Choreography): В контексте распределенных систем (особенно микросервисов и EDA) – это паттерн
+взаимодействия, при котором нет центрального координатора (оркестратора). Каждый сервис самостоятельно реагирует на
+события, происходящие в системе, публикуя свои собственные события или выполняя действия. - Принцип: Сервисы общаются
+через события (events), публикуемые в общий брокер сообщений или шину событий.</p>
+</div><div class="answer-full"><p class="answer-title"><strong>Полный ответ</strong></p>
+<p>Хореография — координация распределённого бизнес-процесса через события без отдельного управляющего компонента, который
+назначает каждый шаг. Участник реагирует на факт, меняет своё локальное состояние и при необходимости публикует новый
+факт.</p>
+<p>Например:</p>
+<figure class="content-figure code-figure"><figcaption class="content-figure__caption"><span class="content-figure__kind">Код</span><span class="content-figure__value">пример</span></figcaption><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="mermaid"><code><span class="line"><span style="color:#F97583">sequenceDiagram</span></span>
+<span class="line"><span style="color:#F97583">    participant</span><span style="color:#FFAB70"> Orders</span></span>
+<span class="line"><span style="color:#F97583">    participant</span><span style="color:#FFAB70"> Broker</span></span>
+<span class="line"><span style="color:#F97583">    participant</span><span style="color:#FFAB70"> Stock</span></span>
+<span class="line"><span style="color:#F97583">    participant</span><span style="color:#FFAB70"> Shipping</span></span>
+<span class="line"><span style="color:#FFAB70">    Orders</span><span style="color:#F97583">->></span><span style="color:#FFAB70">Broker</span><span style="color:#F97583">:</span><span style="color:#9ECBFF"> OrderCreated</span></span>
+<span class="line"><span style="color:#FFAB70">    Broker</span><span style="color:#F97583">->></span><span style="color:#FFAB70">Stock</span><span style="color:#F97583">:</span><span style="color:#9ECBFF"> OrderCreated</span></span>
+<span class="line"><span style="color:#FFAB70">    Stock</span><span style="color:#F97583">->></span><span style="color:#FFAB70">Broker</span><span style="color:#F97583">:</span><span style="color:#9ECBFF"> StockReserved</span></span>
+<span class="line"><span style="color:#FFAB70">    Broker</span><span style="color:#F97583">->></span><span style="color:#FFAB70">Shipping</span><span style="color:#F97583">:</span><span style="color:#9ECBFF"> StockReserved</span></span>
+<span class="line"><span style="color:#FFAB70">    Shipping</span><span style="color:#F97583">->></span><span style="color:#FFAB70">Broker</span><span style="color:#F97583">:</span><span style="color:#9ECBFF"> ShipmentPrepared</span></span>
+<span class="line"><span style="color:#FFAB70">    Broker</span><span style="color:#F97583">->></span><span style="color:#FFAB70">Orders</span><span style="color:#F97583">:</span><span style="color:#9ECBFF"> ShipmentPrepared</span></span></code></pre></figure>
+<p>Эта диаграмма показывает зависимость шагов, а не утверждает, что публикация автоматически выполняет всю операцию. Если
+резерв невозможен, сервис склада публикует результат отказа, заказ переходит в соответствующее состояние. При
+необходимости компенсирующие действия также являются отдельными устойчивыми операциями.</p>
+<p>Каждому событию нужны идентификатор, версия схемы и correlation ID процесса. Обработчик учитывает повторы и опоздавшие
+события. Outbox связывает локальную запись с намерением публикации, а consumer подтверждает получение после устойчивой
+обработки.</p>
+<p>Хореография подходит небольшому числу хорошо разделённых участников. Если цепочка становится длинной, трудно увидеть
+владельца общего результата и управлять таймаутами. См.
+<a href="https://learn.microsoft.com/azure/architecture/patterns/choreography">Choreography pattern</a>.</p>
+</div></div>
+</details>
+<details>
+<summary><h4 class="question-search-heading" id="question-какие-плюсы-и-минусы-хореографии">Какие плюсы и минусы хореографии?</h4></summary>
+<div class="answer">
+<div class="answer-short"><p class="answer-title"><strong>Короткий ответ</strong></p>
+<p>Плюсы: - Слабая связанность: Сервисы не знают друг о друге, только о событиях. Легко заменять или добавлять сервисы. -
+Гибкость и расширяемость: Легко добавить нового подписчика на событие без изменения существующих сервисов. - Высокая
+отказоустойчивость: Сбой одного подписчика не влияет на других. - Масштабируемость: Можно независимо масштабировать
+сервисы-обработчики событий.</p>
+</div><div class="answer-full"><p class="answer-title"><strong>Полный ответ</strong></p>
+<p>Сервисы могут независимо подписываться на события: добавление аналитики к <code>OrderCompleted</code> не требует менять сервис
+заказов. Каждый участник владеет собственной реакцией, поэтому хорошо отделены дополнительные действия (уведомления,
+аналитика) от критичного пути.</p>
+<p>Но связь не исчезает: потребители зависят от схемы, смысла событий и последовательности переходов. Например, повторный
+<code>StockReserved</code> после <code>OrderCancelled</code> не должен снова открыть уже отменённый заказ. Нельзя полагаться на то, что все
+события во всей системе придут в одном порядке.</p>
+<p>Проблемы и меры:</p>
+<ul>
+<li>Дубли: стабильный ID операции и идемпотентность локального эффекта.</li>
+<li>Устаревшие данные: версии агрегата, проверка ожидаемого перехода, при пропуске — сверка с владельцем состояния.</li>
+<li>Потеря или зависший процесс: мониторинг возраста процесса, ограниченные повторы, DLQ и отдельная процедура
+восстановления.</li>
+<li>Неочевидная цепочка: сквозной correlation ID, tracing и документированная модель состояний.</li>
+</ul>
+<p>Выбираю хореографию, если реакций немного и их можно понимать независимо. Если сложные развилки, компенсации и общий SLA
+приходится восстанавливать из подписок нескольких команд, вероятно, отдельный оркестратор будет понятнее. Критичный
+процесс может быть оркестрирован, а его вторичные события обслуживаться хореографией.</p>
+</div></div>
+</details>
+<details>
+<summary><h4 class="question-search-heading" id="question-что-такое-оркестрация-для-чего-используют">Что такое Оркестрация? Для чего используют?</h4></summary>
+<div class="answer">
+<div class="answer-short"><p class="answer-title"><strong>Короткий ответ</strong></p>
+<p>Оркестрация (Orchestration): В контексте распределенных систем – это паттерн взаимодействия, при котором существует
+центральный компонент (оркестратор), который управляет потоком выполнения бизнес-процесса, координируя вызовы других
+сервисов.</p>
+</div><div class="answer-full"><p class="answer-title"><strong>Полный ответ</strong></p>
+<p>Оркестрация — управление последовательностью команд нескольким участникам из отдельного координатора. В распределённом
+процессе координатор хранит прогресс и решает следующий шаг в зависимости от подтверждённого результата, а не просто
+выполняет несколько HTTP-запросов в одном методе.</p>
+<p>Пример saga для заказа: зарезервировать товар, запустить доставку, завершить заказ; при окончательном отказе доставки
+освободить резерв. Компенсация — отдельная бизнес-операция, а не rollback чужой локальной транзакции.</p>
+<p>Упрощённая машина состояний процесса (состояние должно храниться долговечно):</p>
+<figure class="content-figure code-figure"><figcaption class="content-figure__caption"><span class="content-figure__kind">Код</span><span class="content-figure__value">пример</span></figcaption><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="ts"><code><span class="line"><span style="color:#F97583">type</span><span style="color:#B392F0"> State</span><span style="color:#F97583"> =</span><span style="color:#9ECBFF"> 'reserving'</span><span style="color:#F97583"> |</span><span style="color:#9ECBFF"> 'shipping'</span><span style="color:#F97583"> |</span><span style="color:#9ECBFF"> 'releasing'</span><span style="color:#F97583"> |</span><span style="color:#9ECBFF"> 'completed'</span><span style="color:#F97583"> |</span><span style="color:#9ECBFF"> 'cancelled'</span><span style="color:#E1E4E8">;</span></span>
+<span class="line"><span style="color:#F97583">type</span><span style="color:#B392F0"> Event</span><span style="color:#F97583"> =</span></span>
+<span class="line"><span style="color:#9ECBFF">    'reserved'</span><span style="color:#F97583"> |</span><span style="color:#9ECBFF"> 'reservationRejected'</span><span style="color:#F97583"> |</span><span style="color:#9ECBFF"> 'shipped'</span><span style="color:#F97583"> |</span><span style="color:#9ECBFF"> 'shippingRejected'</span><span style="color:#F97583"> |</span><span style="color:#9ECBFF"> 'released'</span><span style="color:#E1E4E8">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#F97583">function</span><span style="color:#B392F0"> transition</span><span style="color:#E1E4E8">(</span><span style="color:#FFAB70">state</span><span style="color:#F97583">:</span><span style="color:#B392F0"> State</span><span style="color:#E1E4E8">, </span><span style="color:#FFAB70">event</span><span style="color:#F97583">:</span><span style="color:#B392F0"> Event</span><span style="color:#E1E4E8">)</span><span style="color:#F97583">:</span><span style="color:#B392F0"> State</span><span style="color:#E1E4E8"> {</span></span>
+<span class="line"><span style="color:#F97583">    if</span><span style="color:#E1E4E8"> (state </span><span style="color:#F97583">===</span><span style="color:#9ECBFF"> 'reserving'</span><span style="color:#F97583"> &#x26;&#x26;</span><span style="color:#E1E4E8"> event </span><span style="color:#F97583">===</span><span style="color:#9ECBFF"> 'reserved'</span><span style="color:#E1E4E8">) </span><span style="color:#F97583">return</span><span style="color:#9ECBFF"> 'shipping'</span><span style="color:#E1E4E8">;</span></span>
+<span class="line"><span style="color:#F97583">    if</span><span style="color:#E1E4E8"> (state </span><span style="color:#F97583">===</span><span style="color:#9ECBFF"> 'reserving'</span><span style="color:#F97583"> &#x26;&#x26;</span><span style="color:#E1E4E8"> event </span><span style="color:#F97583">===</span><span style="color:#9ECBFF"> 'reservationRejected'</span><span style="color:#E1E4E8">) </span><span style="color:#F97583">return</span><span style="color:#9ECBFF"> 'cancelled'</span><span style="color:#E1E4E8">;</span></span>
+<span class="line"><span style="color:#F97583">    if</span><span style="color:#E1E4E8"> (state </span><span style="color:#F97583">===</span><span style="color:#9ECBFF"> 'shipping'</span><span style="color:#F97583"> &#x26;&#x26;</span><span style="color:#E1E4E8"> event </span><span style="color:#F97583">===</span><span style="color:#9ECBFF"> 'shipped'</span><span style="color:#E1E4E8">) </span><span style="color:#F97583">return</span><span style="color:#9ECBFF"> 'completed'</span><span style="color:#E1E4E8">;</span></span>
+<span class="line"><span style="color:#F97583">    if</span><span style="color:#E1E4E8"> (state </span><span style="color:#F97583">===</span><span style="color:#9ECBFF"> 'shipping'</span><span style="color:#F97583"> &#x26;&#x26;</span><span style="color:#E1E4E8"> event </span><span style="color:#F97583">===</span><span style="color:#9ECBFF"> 'shippingRejected'</span><span style="color:#E1E4E8">) </span><span style="color:#F97583">return</span><span style="color:#9ECBFF"> 'releasing'</span><span style="color:#E1E4E8">;</span></span>
+<span class="line"><span style="color:#F97583">    if</span><span style="color:#E1E4E8"> (state </span><span style="color:#F97583">===</span><span style="color:#9ECBFF"> 'releasing'</span><span style="color:#F97583"> &#x26;&#x26;</span><span style="color:#E1E4E8"> event </span><span style="color:#F97583">===</span><span style="color:#9ECBFF"> 'released'</span><span style="color:#E1E4E8">) </span><span style="color:#F97583">return</span><span style="color:#9ECBFF"> 'cancelled'</span><span style="color:#E1E4E8">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#F97583">    return</span><span style="color:#E1E4E8"> state;</span></span>
+<span class="line"><span style="color:#E1E4E8">}</span></span></code></pre></figure>
+<p>В примере повтор подтверждения резерва не меняет <code>shipping</code>, а итог отмены достигается после подтверждённого
+освобождения. В production координатор проверяет ID процесса/шага, сохраняет состояние и исходящую команду атомарно, а
+неизвестный результат после timeout сверяет с участником. Не все недопустимые события следует молча игнорировать:
+неожиданный переход может требовать сверки.</p>
+<p>См. <a href="https://learn.microsoft.com/azure/architecture/patterns/saga">Saga pattern</a>.</p>
+</div></div>
+</details>
+<details>
+<summary><h4 class="question-search-heading" id="question-какие-плюсы-и-минусы-оркестрации">Какие плюсы и минусы оркестрации?</h4></summary>
+<div class="answer">
+<div class="answer-short"><p class="answer-title"><strong>Короткий ответ</strong></p>
+<p>Плюсы: - Прозрачность и управляемость: Легко понять, отследить и отладить поток выполнения бизнес-процесса, так как он
+централизован. - Централизованная логика: Упрощает реализацию сложной логики ветвления и принятия решений. - Упрощенное
+управление транзакциями/компенсациями: Оркестратор может управлять распределенной транзакцией (например, Saga), вызывая
+компенсирующие действия при сбоях.</p>
+</div><div class="answer-full"><p class="answer-title"><strong>Полный ответ</strong></p>
+<p>Главное преимущество — явная модель общего процесса: видно, на каком шаге заказ, сколько времени он там находится и
+какой следующий результат ожидается. Это упрощает контроль SLA и тестирование развилок.</p>
+<p>Обратная сторона — координатор зависит от контрактов участников. Если перенести туда правила складского учёта, доставки
+и оплаты, он превратится в распределённый монолит. Координатор должен владеть состоянием процесса, но не чужими
+бизнес-инвариантами.</p>
+<p>Координатор тоже может упасть. Для восстановления его состояние и команды должны переживать перезапуск. Реплики могут
+делить нагрузку, но не должны одновременно запускать два конфликтующих шага одного процесса. Применяют блокировки или
+условное обновление версии, устойчивую очередь и ключи идемпотентности.</p>
+<p>Сценарий проверки: склад успешно зарезервировал последний экземпляр, но ответ координатору потерялся. Нельзя
+автоматически считать резерв неуспешным и повторить его с новым ID. Нужно повторить ту же операцию по стабильному ID
+либо запросить состояние. Только подтверждённый окончательный отказ запускает компенсацию, а её собственные ошибки
+требуют восстановления.</p>
+<p>Оркестрация не гарантирует ACID между сервисами и не обязательно означает один физический сервер. При строгом общем
+инварианте проще сначала рассмотреть одну локальную транзакционную границу.</p>
+</div></div>
+</details>
+<details>
+<summary><h4 class="question-search-heading" id="question-как-сделать-систему-которая-будет-консистентна-доступна-и-устойчивой-на-части-что-такое-cap-теорема">Как сделать систему, которая будет консистентна, доступна и устойчивой на части? Что такое CAP-теорема?</h4></summary>
+<div class="answer">
+<div class="answer-short"><p class="answer-title"><strong>Короткий ответ</strong></p>
+<p>CAP-теорема (Теорема Брюера): Фундаментальная теорема для распределенных систем. Она утверждает, что любая
+распределенная система хранения данных может одновременно обеспечивать не более двух из следующих трех гарантий: 1.
+Consistency (Согласованность): Все узлы видят одни и те же данные в один и тот же момент времени. Любое чтение вернет
+результат самой последней успешной записи. 2.</p>
+</div><div class="answer-full"><p class="answer-title"><strong>Полный ответ</strong></p>
+<p>CAP формализует невозможность одновременно гарантировать линейризуемое чтение/запись (C) и доступность для запросов к
+неупавшим узлам (A), если сеть может потерять сообщения между частями системы (P). Это не правило «в любой момент выбери
+любые два свойства».</p>
+<p>Представим две реплики A и B со значением 0, между которыми пропала связь. Клиент записал 1 в A и получил подтверждение.
+Последующее чтение в B не может отличить этот сценарий от ситуации, где записи вообще не было.</p>
+<ul>
+<li>Если B отвечает 0, чтение не соответствует линейризуемости: запись уже завершилась.</li>
+<li>Если B ждёт восстановления связи или отказывает в операции, строгая доступность этой операции не обеспечена.</li>
+</ul>
+<p>Поэтому для конкретной операции при разделении сети выбирают, чем пожертвовать. Остатки ограниченного товара могут
+блокировать подтверждение продажи на недоступной стороне, а каталог рекомендаций может показывать старый снимок.</p>
+<p>Кворум <code>R + W > N</code> обеспечивает пересечение множеств, но один этот расчёт не доказывает линейризуемость: важны протокол
+версий, конкурентные записи, восстановление и состав реплик. Eventual consistency требует отдельной стратегии
+сходимости; CAP не обещает её автоматически. Таймауты и saga также не устраняют фундаментальное ограничение.</p>
+<p>На интервью полезно назвать модель отказов и требования отдельно для каждой операции. C в CAP не то же самое, что C
+(сохранение инвариантов) в ACID. См.
+<a href="https://groups.csail.mit.edu/tds/papers/Gilbert/Brewer2.pdf">Gilbert и Lynch, Perspectives on the CAP Theorem</a>.</p>
+</div></div>
+</details>
+<details>
+<summary><h4 class="question-search-heading" id="question-что-такое-api-gatewayдля-чего-используется">Что такое API gateway?Для чего используется?</h4></summary>
+<div class="answer">
+<div class="answer-short"><p class="answer-title"><strong>Короткий ответ</strong></p>
+<p>API Gateway (Шлюз API): Это сервер (или сервис), который выступает единой точкой входа для всех клиентских запросов к
+бэкенд-сервисам системы (особенно в микросервисной архитектуре). Он действует как фасад или обратный прокси (reverse
+proxy). - Для чего используется (основные функции): 1. Маршрутизация запросов (Routing): Направляет входящие запросы от
+клиентов к соответствующим внутренним сервисам. 2.</p>
+</div><div class="answer-full"><p class="answer-title"><strong>Полный ответ</strong></p>
+<p>API gateway — публичная точка входа для маршрутизации и общих политик API. Например, <code>/api/catalog</code> направляется в
+каталог, <code>/api/orders</code> — в заказы. Клиент не знает адреса отдельных экземпляров.</p>
+<p>Gateway может завершать TLS, проверять токен, ограничивать частоту запросов и передавать correlation ID. Но проверка
+права пользователя на конкретный заказ остаётся ответственностью владельца ресурса: успешная проверка токена на входе не
+означает доступ к любым данным.</p>
+<p><a href="https://learn.microsoft.com/azure/architecture/patterns/gateway-aggregation">Aгрегация</a> может уменьшить количество
+сетевых запросов из браузера, но увеличивает зависимость общего ответа от нескольких сервисов. Например, экран заказа
+требует сам заказ и опциональные рекомендации. Сбой рекомендаций можно показать как отдельное недоступное представление,
+а отсутствие заказа нельзя маскировать пустым успешным объектом. Контракт частичного результата должен быть явным.</p>
+<p>Если преобразования специфичны для web и mobile, часто выносят их в отдельные BFF (backend for frontend), оставляя
+gateway инфраструктурным компонентом. При отказах учитывают общий deadline и не повторяют произвольно меняющие запросы.
+Для пользовательских результатов кешируют с учётом авторизации либо не кешируют вовсе.</p>
+<p>Gateway — логическая граница, а не обязательно одна машина. Нужны несколько экземпляров, метрики задержки/ошибок и
+проверка отказа зависимости.</p>
+</div></div>
+</details>
+<details>
+<summary><h4 class="question-search-heading" id="question-что-такое-балансировщик-для-чего-используется">Что такое балансировщик? Для чего используется?</h4></summary>
+<div class="answer">
+<div class="answer-short"><p class="answer-title"><strong>Короткий ответ</strong></p>
+<p>Балансировщик нагрузки (Load Balancer): Это устройство или программное обеспечение, которое распределяет входящий
+сетевой трафик (запросы) между несколькими серверами (или экземплярами сервисов), выполняющими одну и ту же функцию. -
+Для чего используется: 1.</p>
+</div><div class="answer-full"><p class="answer-title"><strong>Полный ответ</strong></p>
+<p>Балансировщик распределяет новые соединения или запросы между доступными экземплярами одного сервиса. L4 работает с
+транспортными соединениями, L7 может учитывать HTTP-путь, заголовки и другие свойства запроса.</p>
+<p>Round robin прост при схожей стоимости запросов. Least connections может учитывать долгие соединения; weighted-алгоритмы
+позволяют задавать разные доли трафика. Число соединений не всегда равно реальной нагрузки, особенно при HTTP/2
+multiplexing. Поэтому выбор проверяют на реальном профиле.</p>
+<p>Пример упрощённого round robin с фильтрацией готовых экземпляров (не реализация production-прокси):</p>
+<figure class="content-figure code-figure"><figcaption class="content-figure__caption"><span class="content-figure__kind">Код</span><span class="content-figure__value">пример</span></figcaption><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="js"><code><span class="line"><span style="color:#F97583">let</span><span style="color:#E1E4E8"> cursor </span><span style="color:#F97583">=</span><span style="color:#79B8FF"> 0</span><span style="color:#E1E4E8">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#F97583">function</span><span style="color:#B392F0"> selectBackend</span><span style="color:#E1E4E8">(</span><span style="color:#FFAB70">backends</span><span style="color:#E1E4E8">) {</span></span>
+<span class="line"><span style="color:#F97583">    const</span><span style="color:#79B8FF"> ready</span><span style="color:#F97583"> =</span><span style="color:#E1E4E8"> backends.</span><span style="color:#B392F0">filter</span><span style="color:#E1E4E8">((</span><span style="color:#FFAB70">backend</span><span style="color:#E1E4E8">) </span><span style="color:#F97583">=></span><span style="color:#E1E4E8"> backend.ready);</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#F97583">    if</span><span style="color:#E1E4E8"> (ready.</span><span style="color:#79B8FF">length</span><span style="color:#F97583"> ===</span><span style="color:#79B8FF"> 0</span><span style="color:#E1E4E8">) </span><span style="color:#F97583">return</span><span style="color:#79B8FF"> null</span><span style="color:#E1E4E8">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#F97583">    return</span><span style="color:#E1E4E8"> ready[cursor</span><span style="color:#F97583">++</span><span style="color:#F97583"> %</span><span style="color:#E1E4E8"> ready.</span><span style="color:#79B8FF">length</span><span style="color:#E1E4E8">].id;</span></span>
+<span class="line"><span style="color:#E1E4E8">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#F97583">const</span><span style="color:#79B8FF"> servers</span><span style="color:#F97583"> =</span><span style="color:#E1E4E8"> [</span></span>
+<span class="line"><span style="color:#E1E4E8">    {id: </span><span style="color:#9ECBFF">'a'</span><span style="color:#E1E4E8">, ready: </span><span style="color:#79B8FF">true</span><span style="color:#E1E4E8">},</span></span>
+<span class="line"><span style="color:#E1E4E8">    {id: </span><span style="color:#9ECBFF">'b'</span><span style="color:#E1E4E8">, ready: </span><span style="color:#79B8FF">false</span><span style="color:#E1E4E8">},</span></span>
+<span class="line"><span style="color:#E1E4E8">    {id: </span><span style="color:#9ECBFF">'c'</span><span style="color:#E1E4E8">, ready: </span><span style="color:#79B8FF">true</span><span style="color:#E1E4E8">},</span></span>
+<span class="line"><span style="color:#E1E4E8">];</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#E1E4E8">console.</span><span style="color:#B392F0">log</span><span style="color:#E1E4E8">(</span><span style="color:#B392F0">selectBackend</span><span style="color:#E1E4E8">(servers)); </span><span style="color:#6A737D">// a</span></span>
+<span class="line"><span style="color:#E1E4E8">console.</span><span style="color:#B392F0">log</span><span style="color:#E1E4E8">(</span><span style="color:#B392F0">selectBackend</span><span style="color:#E1E4E8">(servers)); </span><span style="color:#6A737D">// c</span></span></code></pre></figure>
+<p>Готовность определяется health checks, но между проверкой и запросом экземпляр может упасть. Уже начатый запрос или
+WebSocket не всегда удаётся перенести на другую машину. Для планового обновления нужны graceful shutdown и draining
+соединений.</p>
+<p>Чтобы любой экземпляр обслуживал следующий запрос пользователя, сессия не должна существовать исключительно в памяти
+одного процесса. Sticky sessions допустимы при обоснованной необходимости, но не заменяют восстановление при отказе. При
+отсутствии готовых экземпляров нужен явный отказ (например, 503), а не выбор заведомо неисправного сервера.</p>
+</div></div>
+</details>
+<details>
+<summary><h4 class="question-search-heading" id="question-что-такое-event-sourcing">Что такое Event Sourcing?</h4></summary>
+<div class="answer">
+<div class="answer-short"><p class="answer-title"><strong>Короткий ответ</strong></p>
+<p>Event Sourcing (Источникование событий): Это архитектурный паттерн, при котором все изменения состояния приложения
+записываются и хранятся как последовательность неизменяемых (immutable) событий во времени, а не только текущее
+состояние.</p>
+</div><div class="answer-full"><p class="answer-title"><strong>Полный ответ</strong></p>
+<p>Event Sourcing хранит последовательность доменных событий как источник истины агрегата. Текущая модель получается
+применением событий в известном порядке. Это не любой аудит действий и не просто публикация событий после обновления
+CRUD-таблицы.</p>
+<p>Например, состояние корзины можно реконструировать из добавления и удаления товаров. Чистая функция применяет факты без
+внешних эффектов:</p>
+<figure class="content-figure code-figure"><figcaption class="content-figure__caption"><span class="content-figure__kind">Код</span><span class="content-figure__value">пример</span></figcaption><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="ts"><code><span class="line"><span style="color:#F97583">type</span><span style="color:#B392F0"> CartEvent</span><span style="color:#F97583"> =</span><span style="color:#E1E4E8"> {</span><span style="color:#FFAB70">type</span><span style="color:#F97583">:</span><span style="color:#9ECBFF"> 'Added'</span><span style="color:#E1E4E8">; </span><span style="color:#FFAB70">quantity</span><span style="color:#F97583">:</span><span style="color:#79B8FF"> number</span><span style="color:#E1E4E8">} </span><span style="color:#F97583">|</span><span style="color:#E1E4E8"> {</span><span style="color:#FFAB70">type</span><span style="color:#F97583">:</span><span style="color:#9ECBFF"> 'Removed'</span><span style="color:#E1E4E8">; </span><span style="color:#FFAB70">quantity</span><span style="color:#F97583">:</span><span style="color:#79B8FF"> number</span><span style="color:#E1E4E8">};</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#F97583">function</span><span style="color:#B392F0"> replay</span><span style="color:#E1E4E8">(</span><span style="color:#FFAB70">events</span><span style="color:#F97583">:</span><span style="color:#F97583"> readonly</span><span style="color:#B392F0"> CartEvent</span><span style="color:#E1E4E8">[])</span><span style="color:#F97583">:</span><span style="color:#79B8FF"> number</span><span style="color:#E1E4E8"> {</span></span>
+<span class="line"><span style="color:#F97583">    return</span><span style="color:#E1E4E8"> events.</span><span style="color:#B392F0">reduce</span><span style="color:#E1E4E8">(</span></span>
+<span class="line"><span style="color:#E1E4E8">        (</span><span style="color:#FFAB70">quantity</span><span style="color:#E1E4E8">, </span><span style="color:#FFAB70">event</span><span style="color:#E1E4E8">) </span><span style="color:#F97583">=></span></span>
+<span class="line"><span style="color:#E1E4E8">            event.type </span><span style="color:#F97583">===</span><span style="color:#9ECBFF"> 'Added'</span></span>
+<span class="line"><span style="color:#F97583">                ?</span><span style="color:#E1E4E8"> quantity </span><span style="color:#F97583">+</span><span style="color:#E1E4E8"> event.quantity</span></span>
+<span class="line"><span style="color:#F97583">                :</span><span style="color:#E1E4E8"> quantity </span><span style="color:#F97583">-</span><span style="color:#E1E4E8"> event.quantity,</span></span>
+<span class="line"><span style="color:#79B8FF">        0</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#E1E4E8">    );</span></span>
+<span class="line"><span style="color:#E1E4E8">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#F97583">const</span><span style="color:#79B8FF"> history</span><span style="color:#F97583">:</span><span style="color:#B392F0"> CartEvent</span><span style="color:#E1E4E8">[] </span><span style="color:#F97583">=</span><span style="color:#E1E4E8"> [</span></span>
+<span class="line"><span style="color:#E1E4E8">    {type: </span><span style="color:#9ECBFF">'Added'</span><span style="color:#E1E4E8">, quantity: </span><span style="color:#79B8FF">3</span><span style="color:#E1E4E8">},</span></span>
+<span class="line"><span style="color:#E1E4E8">    {type: </span><span style="color:#9ECBFF">'Removed'</span><span style="color:#E1E4E8">, quantity: </span><span style="color:#79B8FF">1</span><span style="color:#E1E4E8">},</span></span>
+<span class="line"><span style="color:#E1E4E8">];</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#E1E4E8">console.</span><span style="color:#B392F0">log</span><span style="color:#E1E4E8">(</span><span style="color:#B392F0">replay</span><span style="color:#E1E4E8">(history)); </span><span style="color:#6A737D">// 2</span></span>
+<span class="line"><span style="color:#E1E4E8">console.</span><span style="color:#B392F0">log</span><span style="color:#E1E4E8">(</span><span style="color:#B392F0">replay</span><span style="color:#E1E4E8">(history.</span><span style="color:#B392F0">slice</span><span style="color:#E1E4E8">(</span><span style="color:#79B8FF">0</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">1</span><span style="color:#E1E4E8">))); </span><span style="color:#6A737D">// 3</span></span></code></pre></figure>
+<p>Команда удаления валидируется до записи события: невозможно корректно удалить больше, чем доступно. При конкурентных
+командах запись выполняется с ожидаемой версией потока, иначе оба обработчика могут принять изменение на одной
+устаревшей версии.</p>
+<p>Для чтения используют проекции и при необходимости snapshots с номером версии; replay не должен повторно вызывать
+отправку письма или оплату. Проекции могут отставать, поэтому UI сообщает актуальность и статус операции. CQRS хорошо
+сочетается с этим подходом, но не является его обязательным свойством.</p>
+<p>Преимущества — история фактов и восстановление проекций. Цена — эволюция событий, хранение и защита истории,
+конкурентная запись, обработка дублей в проекциях. Для обычных данных профиля CRUD обычно проще. См.
+<a href="https://learn.microsoft.com/azure/architecture/patterns/event-sourcing">Event Sourcing pattern</a>.</p>
+</div></div>
+</details></article></main><script type="module">document.addEventListener(`astro:before-swap`,()=>{window.PagefindComponents?.getInstanceManager().removeInstance(`default`)}),document.addEventListener(`astro:page-load`,()=>{let e=document.querySelector(`.site-search`)?.dataset.pagePath,t=document.querySelector(`.site-search pagefind-modal`);e&&window.PagefindComponents?.getInstanceManager().getInstance(`default`).triggerFilter(`page`,[e]),t?.addEventListener(`click`,e=>{let n=e.target instanceof Element?e.target.closest(`a[href]`):null;if(!n)return;let r=new URL(n.href);if(!(r.origin===window.location.origin&&r.pathname===window.location.pathname&&r.search===window.location.search&&r.hash))return;let i=t.querySelector(`dialog`);i&&(e.preventDefault(),i.addEventListener(`close`,()=>{window.location.hash=r.hash,document.getElementById(decodeURIComponent(r.hash.slice(1)))?.scrollIntoView()},{once:!0}),t.close())})});</script></body></html>

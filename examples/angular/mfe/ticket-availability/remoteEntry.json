@@ -1,0 +1,106 @@
+{
+  "$version": "v4",
+  "name": "ticket-availability",
+  "shared": [
+    {
+      "packageName": "rxjs",
+      "outFileName": "rxjs.9RNMgxFEXn.js",
+      "requiredVersion": "~7.8.0",
+      "singleton": true,
+      "strictVersion": true,
+      "version": "7.8.2",
+      "bundle": "node-rxjs"
+    },
+    {
+      "packageName": "rxjs/operators",
+      "outFileName": "rxjs_operators.unNFHfvhEX.js",
+      "requiredVersion": "~7.8.0",
+      "singleton": true,
+      "strictVersion": true,
+      "version": "7.8.2",
+      "bundle": "node-rxjs"
+    },
+    {
+      "packageName": "tslib",
+      "outFileName": "tslib.BX2MinpEcV.js",
+      "requiredVersion": "^2.3.0",
+      "singleton": true,
+      "strictVersion": true,
+      "version": "2.8.1",
+      "bundle": "node-tslib"
+    },
+    {
+      "packageName": "@angular/core",
+      "outFileName": "_angular_core.hwhSfhPyM3.js",
+      "requiredVersion": "22.3.3",
+      "singleton": true,
+      "strictVersion": true,
+      "version": "22.3.3",
+      "bundle": "node-angular_core"
+    },
+    {
+      "packageName": "@angular/core/event-dispatch-contract.min.js",
+      "outFileName": "_angular_core_event_dispatch_contract_min_js.3axcNP9xmW.js",
+      "requiredVersion": "22.3.3",
+      "singleton": true,
+      "strictVersion": true,
+      "version": "22.3.3",
+      "bundle": "node-angular_core"
+    },
+    {
+      "packageName": "@angular/core/primitives/di",
+      "outFileName": "_angular_core_primitives_di.lWJlaFJx95.js",
+      "requiredVersion": "22.3.3",
+      "singleton": true,
+      "strictVersion": true,
+      "version": "22.3.3",
+      "bundle": "node-angular_core"
+    },
+    {
+      "packageName": "@angular/core/primitives/event-dispatch",
+      "outFileName": "_angular_core_primitives_event_dispatch.v9-_Y7lPCJ.js",
+      "requiredVersion": "22.3.3",
+      "singleton": true,
+      "strictVersion": true,
+      "version": "22.3.3",
+      "bundle": "node-angular_core"
+    },
+    {
+      "packageName": "@angular/core/primitives/signals",
+      "outFileName": "_angular_core_primitives_signals.LhN593SCHG.js",
+      "requiredVersion": "22.3.3",
+      "singleton": true,
+      "strictVersion": true,
+      "version": "22.3.3",
+      "bundle": "node-angular_core"
+    },
+    {
+      "packageName": "@angular/core/rxjs-interop",
+      "outFileName": "_angular_core_rxjs_interop.SlNi1L2n5A.js",
+      "requiredVersion": "22.3.3",
+      "singleton": true,
+      "strictVersion": true,
+      "version": "22.3.3",
+      "bundle": "node-angular_core"
+    }
+  ],
+  "exposes": [
+    {
+      "key": "./Widget",
+      "outFileName": "Widget-INP5DYRT.js"
+    }
+  ],
+  "chunks": {
+    "node-rxjs": [
+      "chunk-5VAZ3NGE.js"
+    ],
+    "node-angular_core": [
+      "chunk-SMYGUWCT.js",
+      "chunk-6MON447E.js",
+      "chunk-XXIVDYIX.js",
+      "chunk-NXPXE5U3.js",
+      "chunk-PZNONLPT.js"
+    ],
+    "mapping-or-exposed": []
+  }
+}

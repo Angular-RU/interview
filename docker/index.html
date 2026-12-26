@@ -1,0 +1,454 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><meta name="description" content="Docker, containers, images, Dockerfile и Docker Compose для frontend-разработчика"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="theme-color" content="#f6f8fb"><meta property="og:title" content="Docker"><meta property="og:description" content="Docker, containers, images, Dockerfile и Docker Compose для frontend-разработчика"><meta property="og:type" content="website"><meta property="og:url" content="https://angular-ru.github.io/interview/docker/"><meta property="og:locale" content="ru_RU"><link rel="canonical" href="https://angular-ru.github.io/interview/docker/"><link rel="stylesheet" href="/interview/pagefind/pagefind-component-ui.css"><meta data-pagefind-filter="page[content]" content="/interview/docker"><title>Docker</title><meta name="astro-view-transitions-enabled" content="true"><meta name="astro-view-transitions-fallback" content="animate"><script type="module" src="/interview/_astro/ClientRouter.astro_astro_type_script_index_0_lang.DehKszfB.js"></script><script type="module" src="/interview/pagefind/pagefind-component-ui.js"></script><link rel="stylesheet" href="/interview/_astro/Layout.ZD0-zqJz.css"></head><body><main class="page"><article class="content" data-pagefind-body><div class="page-tools page-tools--with-skill"><details class="skill-quick-install"><summary>Установить AI Skill</summary><div class="skill-quick-install__content"><div class="skill-install" role="group" aria-label="Команда установки AI-скилла"><span class="skill-install__prompt" aria-hidden="true">$</span><code tabindex="0">npx skills@latest add https://github.com/Angular-RU/angular-ru-interview-questions/releases/download/skills-latest/angular-ru-interview-docker.zip</code><button class="skill-install__copy" type="button" data-copy-skill="npx skills@latest add https://github.com/Angular-RU/angular-ru-interview-questions/releases/download/skills-latest/angular-ru-interview-docker.zip" aria-label="Скопировать команду установки">Копировать</button></div><script type="module">document.addEventListener(`click`,async e=>{if(!(e.target instanceof Element))return;let t=e.target.closest(`[data-copy-skill]`);if(t){try{await navigator.clipboard.writeText(t.dataset.copySkill??``),t.textContent=`Скопировано`}catch{t.textContent=`Выделите команду`}window.setTimeout(()=>{t.isConnected&&(t.textContent=`Копировать`)},1800)}});</script></div></details><div class="site-search" data-page-path="/interview/docker" data-pagefind-ignore><pagefind-config bundle-path="/interview/pagefind/" base-url="/interview/" lang="ru"></pagefind-config><pagefind-modal-trigger placeholder="Поиск"></pagefind-modal-trigger><pagefind-modal></pagefind-modal></div></div><aside class="sidebar-navigation" aria-label="Навигация: Docker"><nav class="sidebar-navigation__panel"><div class="sidebar-navigation__header"><a class="sidebar-navigation__home" href="/interview/" aria-label="На главную"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 10.75 12 3l9 7.75V21a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1V10.75Z"></path></svg><span class="sidebar-navigation__home-label">Главная</span></a><button class="sidebar-navigation__toggle" type="button" aria-controls="sidebar-navigation-content" aria-expanded="false" data-navigation-toggle><span class="sidebar-navigation__toggle-icon" aria-hidden="true"><span></span><span></span><span></span></span><span class="sidebar-navigation__title">Оглавление</span></button></div><div class="sidebar-navigation__rail" aria-hidden="true"><span class="sidebar-navigation__marker" data-heading-marker="docker-для-frontend-разработчика"></span><span class="sidebar-navigation__marker" data-heading-marker="docker-basics"></span><span class="sidebar-navigation__marker" data-heading-marker="docker-compose"></span></div><div class="sidebar-navigation__content" id="sidebar-navigation-content"><ul class="sidebar-navigation__list"><li><a class="sidebar-navigation__link sidebar-navigation__link--depth-3" href="#docker-для-frontend-разработчика" data-heading-link="docker-для-frontend-разработчика">Docker для frontend-разработчика</a></li><li><a class="sidebar-navigation__link sidebar-navigation__link--depth-3" href="#docker-basics" data-heading-link="docker-basics">Docker basics</a></li><li><a class="sidebar-navigation__link sidebar-navigation__link--depth-3" href="#docker-compose" data-heading-link="docker-compose">Docker Compose</a></li></ul></div></nav></aside><script type="module">var e,t=(e,t)=>{let n=e.querySelector(`.sidebar-navigation__panel`),r=e.querySelector(`[data-navigation-toggle]`);if(!n||!r)return;let i=[...e.querySelectorAll(`[data-heading-link]`)],a=[...e.querySelectorAll(`[data-heading-marker]`)],o=i.flatMap(e=>{let t=e.dataset.headingLink,n=t?document.getElementById(t):null;return t&&n?[{slug:t,heading:n}]:[]}),s=0,c=e=>{n.toggleAttribute(`data-open`,e),r.setAttribute(`aria-expanded`,String(e))},l=e=>{for(let t of i)t.dataset.headingLink===e?t.setAttribute(`aria-current`,`location`):t.removeAttribute(`aria-current`);for(let t of a)t.toggleAttribute(`data-active`,t.dataset.headingMarker===e)},u=()=>Number.parseFloat(getComputedStyle(document.documentElement).getPropertyValue(`--anchor-offset`))||0,d=()=>{let e=o[0]?.slug,t=u(),n=document.documentElement.scrollHeight-window.innerHeight-window.scrollY;if(window.scrollY>0&&n<=1)return o.at(-1)?.slug;for(let{slug:n,heading:r}of o){if(r.getBoundingClientRect().top>t+1)break;e=n}return e},f=()=>{s=0,l(d())},p=()=>{s||=requestAnimationFrame(f)};r.addEventListener(`click`,()=>{c(!n.hasAttribute(`data-open`))},{signal:t}),e.addEventListener(`click`,e=>{let t=e.target;if(!(t instanceof Element))return;let n=t.closest(`[data-heading-link]`);n&&(l(n.dataset.headingLink),c(!1))},{signal:t}),document.addEventListener(`click`,t=>{let n=t.target;n instanceof Node&&!e.contains(n)&&c(!1)},{signal:t}),window.addEventListener(`scroll`,p,{passive:!0,signal:t}),window.addEventListener(`resize`,p,{signal:t}),window.addEventListener(`hashchange`,p,{signal:t}),t.addEventListener(`abort`,()=>cancelAnimationFrame(s),{once:!0}),p()};document.addEventListener(`astro:page-load`,()=>{e?.abort(),e=new AbortController;for(let n of document.querySelectorAll(`.sidebar-navigation`))t(n,e.signal)});</script><h2 id="docker">Docker</h2>
+<h3 id="docker-для-frontend-разработчика">Docker для frontend-разработчика</h3>
+<details>
+<summary><h4 class="question-search-heading" id="question-что-нужно-знать-frontend-разработчику-о-docker">Что нужно знать frontend-разработчику о Docker?</h4></summary>
+<div class="answer">
+<div class="answer-short"><p class="answer-title"><strong>Короткий ответ</strong></p>
+<p>На уровне рабочего окружения достаточно понимать, что Docker фиксирует одинаковую среду для локального запуска, CI или
+integration tests. Глубокие вопросы про image, container, Dockerfile, Compose и frontend multi-stage build раскрыты в
+этом разделе.</p>
+</div><div class="answer-full"><p class="answer-title"><strong>Полный ответ</strong></p>
+<p>Для frontend полезно разделять три сценария: разработка, сборка артефакта и запуск готового сайта. В dev container можно
+запустить Node.js нужной версии, смонтировать исходники и опубликовать порт dev server. В CI из того же lockfile
+собирают bundle и выполняют проверки. Production-образ статического SPA может содержать только готовые файлы и
+HTTP-сервер, без Node.js, TypeScript или исходников.</p>
+<p>Docker уменьшает расхождения окружений, но не гарантирует идентичность автоматически. Нужно фиксировать версию базового
+образа, lockfile, архитектуру и конфигурацию. Например, native dependencies из <code>node_modules</code>, собранных на macOS ARM64,
+нельзя без проверки переносить в Linux-контейнер. Если локально dev server доступен, а из контейнера нет, проверьте
+интерфейс прослушивания, публикацию порта и адрес API с точки зрения браузера. Это полезнее, чем пытаться лечить любую
+проблему пересборкой образа.</p>
+<p>На интервью стоит объяснить путь от исходников до неизменяемого артефакта и способ передачи конфигурации на окружение. У
+Docker есть стоимость: скачивание и хранение образов, время сборки, обновления базовых образов и дополнительная
+конфигурация сети.</p>
+</div></div>
+</details>
+<h3 id="docker-basics">Docker basics</h3>
+<details>
+<summary><h4 class="question-search-heading" id="question-что-такое-docker">Что такое Docker?</h4></summary>
+<div class="answer">
+<div class="answer-short"><p class="answer-title"><strong>Короткий ответ</strong></p>
+<p>Docker — инструменты и формат для сборки и запуска containers из reproducible images. Container упаковывает приложение,
+runtime и filesystem dependencies. Это упрощает одинаковый запуск в CI, local и production.</p>
+</div><div class="answer-full"><p class="answer-title"><strong>Полный ответ</strong></p>
+<p>Docker предоставляет клиент, движок и инструменты сборки, хранения и запуска контейнеров. Docker CLI отправляет запросы
+движку; builder создает image из Dockerfile и контекста сборки, registry позволяет сохранять и распространять готовые
+images. Container является экземпляром image со своей конфигурацией, состоянием и процессами.</p>
+<figure class="content-figure code-figure"><figcaption class="content-figure__caption"><span class="content-figure__kind">Код</span><span class="content-figure__value">пример</span></figcaption><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#B392F0">docker</span><span style="color:#9ECBFF"> pull</span><span style="color:#9ECBFF"> nginx:alpine</span></span>
+<span class="line"><span style="color:#B392F0">docker</span><span style="color:#9ECBFF"> run</span><span style="color:#79B8FF"> --name</span><span style="color:#9ECBFF"> interview-web</span><span style="color:#79B8FF"> --rm</span><span style="color:#79B8FF"> -p</span><span style="color:#9ECBFF"> 127.0.0.1:8080:80</span><span style="color:#9ECBFF"> nginx:alpine</span></span></code></pre></figure>
+<p>Первая команда скачивает образ, вторая создает и запускает контейнер из него. Порт 80 контейнера доступен на порту 8080
+локального хоста. По завершении контейнер удалится, но образ останется и может быть использован снова. Команда не
+требует локальной установки Nginx.</p>
+<p>Docker не включает в каждый image отдельный kernel. На macOS и Windows для Linux-контейнеров обычно используется Linux
+VM. Даже с Docker нельзя автоматически считать образ воспроизводимым во времени: тег может измениться, а загрузка
+зависимостей без фиксированных версий дает разные результаты. См.
+<a href="https://docs.docker.com/get-started/docker-overview/">Docker overview</a>.</p>
+</div></div>
+</details>
+<details>
+<summary><h4 class="question-search-heading" id="question-чем-container-отличается-от-virtual-machine">Чем container отличается от virtual machine?</h4></summary>
+<div class="answer">
+<div class="answer-short"><p class="answer-title"><strong>Короткий ответ</strong></p>
+<p>VM включает гостевую ОС и виртуализирует hardware, container разделяет kernel host OS и изолирует процессы. Containers
+обычно запускаются быстрее и занимают меньше места. Изоляция отличается от полной VM и требует security hardening.</p>
+</div><div class="answer-full"><p class="answer-title"><strong>Полный ответ</strong></p>
+<p>Различие прежде всего в границе изоляции. VM запускает отдельную гостевую ОС со своим kernel, а Linux container
+представляет изолированные процессы на общем Linux kernel. Namespaces ограничивают видимость процессов, сети и mount
+points, cgroups позволяют учитывать и ограничивать потребление ресурсов.</p>
+<p>Например, для локальной разработки можно запустить несколько nginx-контейнеров из одного image, используя общие
+неизменяемые layers и разные writable layers. Для каждой VM обычно потребуется своя загруженная ОС, что увеличивает
+startup time и расход памяти.</p>
+<p>Это не означает, что контейнер всегда беспечен в эксплуатации или равнозначен VM с отдельным kernel. Уязвимость общего
+kernel, избыточные capabilities, привилегированный режим и доступ к Docker socket могут разрушить предполагаемую границу
+изоляции. Для недоверенной нагрузки отдельная VM или дополнительная песочница может быть уместнее. На macOS Docker
+Desktop запускает Linux kernel внутри VM, а уже внутри него работают Linux containers. Образ также должен
+соответствовать архитектуре процессора (или запускаться через поддерживаемую эмуляцию).</p>
+</div></div>
+</details>
+<details>
+<summary><h4 class="question-search-heading" id="question-что-такое-docker-image">Что такое Docker image?</h4></summary>
+<div class="answer">
+<div class="answer-short"><p class="answer-title"><strong>Короткий ответ</strong></p>
+<p>Image — immutable шаблон filesystem и metadata для запуска container. Он состоит из layers и обычно хранится в registry.
+Один image можно запускать много раз с разной конфигурацией.</p>
+</div><div class="answer-full"><p class="answer-title"><strong>Полный ответ</strong></p>
+<p>Image описывает файловую систему и метаданные (например, рабочий каталог, пользователь и команда запуска). Файловая
+система представлена последовательностью неизменяемых layers, которые могут использоваться разными images. При запуске
+Docker добавляет отдельное состояние контейнера, а не изменяет общий image.</p>
+<figure class="content-figure code-figure"><figcaption class="content-figure__caption"><span class="content-figure__kind">Код</span><span class="content-figure__value">пример</span></figcaption><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#B392F0">docker</span><span style="color:#9ECBFF"> image</span><span style="color:#9ECBFF"> pull</span><span style="color:#9ECBFF"> nginx:alpine</span></span>
+<span class="line"><span style="color:#B392F0">docker</span><span style="color:#9ECBFF"> image</span><span style="color:#9ECBFF"> inspect</span><span style="color:#9ECBFF"> nginx:alpine</span><span style="color:#79B8FF"> --format</span><span style="color:#9ECBFF"> '{{json .RepoDigests}}'</span></span>
+<span class="line"><span style="color:#B392F0">docker</span><span style="color:#9ECBFF"> image</span><span style="color:#9ECBFF"> history</span><span style="color:#9ECBFF"> nginx:alpine</span></span></code></pre></figure>
+<p>Первая команда получает image, вторая показывает связанные registry digests, третья - информацию о слоях. Тег
+<code>nginx:alpine</code> является удобным изменяемым именем, а digest идентифицирует конкретное содержимое. Для воспроизводимого
+выпуска используют digest или контролируемые версии, обновляя их при исправлениях безопасности. Фиксация digest сама по
+себе не делает образ безопасным.</p>
+<p>Мультиплатформенный тег может указывать на image index, из которого движок выбирает вариант для конкретной платформы.
+Поэтому одного совпадения имени тега недостаточно для утверждения, что локальное и CI окружение запустили одинаковый
+бинарный артефакт.</p>
+</div></div>
+</details>
+<details>
+<summary><h4 class="question-search-heading" id="question-что-такое-docker-container">Что такое Docker container?</h4></summary>
+<div class="answer">
+<div class="answer-short"><p class="answer-title"><strong>Короткий ответ</strong></p>
+<p>Container — запущенный instance image с writable layer, process и настройками сети. После удаления его локальные
+изменения исчезают, если данные не вынесены в volume. Container должен быть заменяемым.</p>
+</div><div class="answer-full"><p class="answer-title"><strong>Полный ответ</strong></p>
+<p>Container создается на основе image, но имеет собственные имя, ID, сетевые параметры и writable layer. Он может быть
+создан, запущен, остановлен и снова запущен. При остановке writable layer еще существует, а при удалении контейнера
+исчезает.</p>
+<figure class="content-figure code-figure"><figcaption class="content-figure__caption"><span class="content-figure__kind">Код</span><span class="content-figure__value">пример</span></figcaption><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#B392F0">docker</span><span style="color:#9ECBFF"> run</span><span style="color:#79B8FF"> --name</span><span style="color:#9ECBFF"> interview-state</span><span style="color:#9ECBFF"> alpine:3.22</span><span style="color:#9ECBFF"> sh</span><span style="color:#79B8FF"> -c</span><span style="color:#9ECBFF"> 'echo hello > /note'</span></span>
+<span class="line"><span style="color:#B392F0">docker</span><span style="color:#9ECBFF"> diff</span><span style="color:#9ECBFF"> interview-state</span></span>
+<span class="line"><span style="color:#B392F0">docker</span><span style="color:#9ECBFF"> start</span><span style="color:#79B8FF"> -a</span><span style="color:#9ECBFF"> interview-state</span></span>
+<span class="line"><span style="color:#B392F0">docker</span><span style="color:#9ECBFF"> rm</span><span style="color:#9ECBFF"> interview-state</span></span></code></pre></figure>
+<p>После первой команды процесс уже завершен, но контейнер остается, поскольку не задан <code>--rm</code>. <code>docker diff</code> показывает
+изменения файловой системы контейнера относительно image; повторный start запустит исходную команду и сохраненный
+writable layer. Удаление освобождает его. Если новое приложение запустить из того же image в другом контейнере, файл
+<code>/note</code> туда не попадет.</p>
+<p>Жизненный цикл контейнера привязан к главному процессу: если он завершился, контейнер останавливается. Для production
+состояние базы данных, пользовательские загрузки и другие нужные данные следует хранить вне writable layer. См.
+<a href="https://docs.docker.com/engine/storage/">Storage</a>.</p>
+</div></div>
+</details>
+<details>
+<summary><h4 class="question-search-heading" id="question-что-такое-dockerfile">Что такое Dockerfile?</h4></summary>
+<div class="answer">
+<div class="answer-short"><p class="answer-title"><strong>Короткий ответ</strong></p>
+<p>Это декларативная последовательность инструкций сборки image: base image, files, commands и startup metadata.
+Multi-stage build отделяет тяжелую сборочную среду от компактного runtime image. Секреты нельзя записывать в layers.</p>
+</div><div class="answer-full"><p class="answer-title"><strong>Полный ответ</strong></p>
+<p>Dockerfile содержит последовательность инструкций построения image. <code>FROM</code> выбирает базовый образ, <code>RUN</code> выполняет
+команды на этапе сборки, <code>COPY</code> добавляет файлы, <code>WORKDIR</code> задает рабочий каталог. <code>CMD</code> и <code>ENTRYPOINT</code> определяют
+поведение при запуске контейнера, а не выполняют приложение во время сборки.</p>
+<figure class="content-figure code-figure"><figcaption class="content-figure__caption"><span class="content-figure__kind">Код</span><span class="content-figure__value">пример</span></figcaption><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="dockerfile"><code><span class="line"><span style="color:#F97583">FROM</span><span style="color:#E1E4E8"> node:22-alpine </span><span style="color:#F97583">AS</span><span style="color:#E1E4E8"> build</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#F97583">WORKDIR</span><span style="color:#E1E4E8"> /app</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#F97583">COPY</span><span style="color:#E1E4E8"> package.json package-lock.json ./</span></span>
+<span class="line"><span style="color:#F97583">RUN</span><span style="color:#E1E4E8"> npm ci</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#F97583">COPY</span><span style="color:#E1E4E8"> . .</span></span>
+<span class="line"><span style="color:#F97583">RUN</span><span style="color:#E1E4E8"> npm run build</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#F97583">FROM</span><span style="color:#E1E4E8"> nginx:alpine</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#F97583">COPY</span><span style="color:#E1E4E8"> --from=build /app/dist/browser /usr/share/nginx/html</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#F97583">EXPOSE</span><span style="color:#E1E4E8"> 80</span></span></code></pre></figure>
+<p>Пример предполагает SPA, у которого выходные файлы находятся в <code>dist/browser</code>; путь нужно сверить с output path проекта
+(в Angular часто <code>dist/&#x3C;имя-проекта>/browser</code>). Для клиентского роутинга настраивают fallback на <code>index.html</code>, а для SSR
+нужен отдельный runtime, выполняющий серверный код. Node.js и dev dependencies остаются в build stage и не попадают в
+финальный образ, если их не копировать.</p>
+<p>Копирование lockfile до исходников позволяет повторно использовать слой установки зависимостей. Для CI фиксируйте base
+image, исключайте локальные секреты из context. Если сборке нужен credential, используйте BuildKit secret mount, не
+<code>ARG</code>/ <code>ENV</code> и не копирование файла с последующим удалением. См.
+<a href="https://docs.docker.com/reference/dockerfile/">Dockerfile reference</a>.</p>
+</div></div>
+</details>
+<details>
+<summary><h4 class="question-search-heading" id="question-что-такое-build-context">Что такое build context?</h4></summary>
+<div class="answer">
+<div class="answer-short"><p class="answer-title"><strong>Короткий ответ</strong></p>
+<p>Это directory и набор файлов, отправляемых Docker daemon/build engine для сборки. Инструкции COPY видят только context.
+Слишком большой context замедляет build и может случайно включить секреты.</p>
+</div><div class="answer-full"><p class="answer-title"><strong>Полный ответ</strong></p>
+<p>Build context определяет набор исходных файлов, доступных инструкциям <code>COPY</code> и <code>ADD</code>. Это может быть локальная
+директория, удаленный Git-репозиторий или архив. Положение Dockerfile и корень контекста могут различаться.</p>
+<figure class="content-figure code-figure"><figcaption class="content-figure__caption"><span class="content-figure__kind">Код</span><span class="content-figure__value">пример</span></figcaption><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#B392F0">docker</span><span style="color:#9ECBFF"> build</span><span style="color:#79B8FF"> -f</span><span style="color:#9ECBFF"> deploy/Dockerfile</span><span style="color:#79B8FF"> -t</span><span style="color:#9ECBFF"> frontend-app:local</span><span style="color:#9ECBFF"> .</span></span></code></pre></figure>
+<p>Здесь Dockerfile находится в <code>deploy/</code>, а точка задает context в корне проекта. <code>COPY package.json ./</code> относится к файлу
+в корне context, а не к <code>deploy/package.json</code>. Нельзя использовать обычный <code>COPY ../private-file ...</code> для получения
+файла за пределами контекста. Для дополнительных источников существуют явно передаваемые named contexts или другие
+stages.</p>
+<p>Для monorepo слишком узкий context может исключить нужные workspace packages, а слишком широкий замедляет сборку и
+делает лишние файлы доступными builder. Исключайте ненужное через <code>.dockerignore</code>, не полагайтесь только на
+<code>.gitignore</code>. Особенно важно это при использовании удаленного builder. См.
+<a href="https://docs.docker.com/build/concepts/context/">Build context</a>.</p>
+</div></div>
+</details>
+<details>
+<summary><h4 class="question-search-heading" id="question-что-такое-layer-в-docker-image">Что такое layer в Docker image?</h4></summary>
+<div class="answer">
+<div class="answer-short"><p class="answer-title"><strong>Короткий ответ</strong></p>
+<p>Большинство Dockerfile instructions создают кешируемый immutable layer. Изменение раннего layer инвалидирует следующие.
+Поэтому manifests копируют и устанавливают dependencies до копирования часто меняющегося source code.</p>
+</div><div class="answer-full"><p class="answer-title"><strong>Полный ответ</strong></p>
+<p>Layers представляют изменения файловой системы относительно предыдущих layers. Не каждая инструкция создает изменения
+файлов (например, <code>CMD</code> задает метаданные). При сборке builder может переиспользовать результаты предыдущих инструкций,
+если их входы не изменились.</p>
+<figure class="content-figure code-figure"><figcaption class="content-figure__caption"><span class="content-figure__kind">Код</span><span class="content-figure__value">пример</span></figcaption><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="dockerfile"><code><span class="line"><span style="color:#F97583">FROM</span><span style="color:#E1E4E8"> node:22-alpine</span></span>
+<span class="line"><span style="color:#F97583">WORKDIR</span><span style="color:#E1E4E8"> /app</span></span>
+<span class="line"><span style="color:#F97583">COPY</span><span style="color:#E1E4E8"> package.json package-lock.json ./</span></span>
+<span class="line"><span style="color:#F97583">RUN</span><span style="color:#E1E4E8"> npm ci</span></span>
+<span class="line"><span style="color:#F97583">COPY</span><span style="color:#E1E4E8"> . .</span></span>
+<span class="line"><span style="color:#F97583">RUN</span><span style="color:#E1E4E8"> npm run build</span></span></code></pre></figure>
+<p>Если изменился только исходник компонента, первые COPY и RUN обычно могут взять результат из кеша. Изменение lockfile
+потребует новой установки зависимостей и повторного выполнения следующих шагов. Обновление base image также может
+инвалидировать цепочку. Смена содержимого удаленного registry сама по себе не обязательно приводит к повторному запуску
+кешированного RUN.</p>
+<p>Удаление файла отдельным последующим RUN не стирает его из предыдущего слоя. Поэтому нельзя сначала копировать секрет в
+image, а затем рассчитывать, что <code>rm</code> очистит историю. Большие временные файлы можно создавать и удалять в одной
+инструкции или оставлять в build stage. Cache mounts BuildKit помогают повторно использовать скачанные packages даже при
+повторной установке. См. <a href="https://docs.docker.com/build/cache/">Build cache</a>.</p>
+</div></div>
+</details>
+<details>
+<summary><h4 class="question-search-heading" id="question-что-такое-dockerignore">Что такое <code>.dockerignore</code>?</h4></summary>
+<div class="answer">
+<div class="answer-short"><p class="answer-title"><strong>Короткий ответ</strong></p>
+<p>Файл исключает пути из build context, например nodemodules, .git, dist и local secrets. Это ускоряет передачу context и
+уменьшает риск утечки. Он работает похоже на .gitignore, но правила относятся к Docker build.</p>
+</div><div class="answer-full"><p class="answer-title"><strong>Полный ответ</strong></p>
+<p>Этот файл исключает ненужные пути из build context до передачи их builder. Он позволяет уменьшить объем контекста,
+предотвратить попадание локальных артефактов и снизить риск утечек при <code>COPY . .</code>.</p>
+<figure class="content-figure code-figure"><figcaption class="content-figure__caption"><span class="content-figure__kind">Код</span><span class="content-figure__value">пример</span></figcaption><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>node_modules</span></span>
+<span class="line"><span>.git</span></span>
+<span class="line"><span>dist</span></span>
+<span class="line"><span>coverage</span></span>
+<span class="line"><span>.env</span></span>
+<span class="line"><span>.env.*</span></span>
+<span class="line"><span>!.env.example</span></span></code></pre></figure>
+<p>В примере <code>.env.example</code> остается в context, если этот файл содержит только безопасный шаблон. <code>node_modules</code> лучше
+установить заново внутри сборочной среды: локальные native packages могут не соответствовать OS и архитектуре контейнера
+и перезаписать корректно установленные зависимости.</p>
+<p>Файл в корне проекта действует для этого build context; при нескольких Dockerfile можно использовать отдельный
+ignore-файл с именем Dockerfile и суффиксом <code>.dockerignore</code>, причем он имеет приоритет. Порядок совпадающих правил и
+исключений важен. Это не полноценное средство контроля секретов: даже разрешенный файл может сам содержать credential, а
+build argument имеет собственные риски. См.
+<a href="https://docs.docker.com/build/concepts/context/#dockerignore-files">Dockerignore</a>.</p>
+</div></div>
+</details>
+<details>
+<summary><h4 class="question-search-heading" id="question-что-такое-port-mapping">Что такое port mapping?</h4></summary>
+<div class="answer">
+<div class="answer-short"><p class="answer-title"><strong>Короткий ответ</strong></p>
+<p>Mapping публикует port container на host, например -p 8080:80. Приложение внутри должно слушать нужный interface и
+container port. EXPOSE документирует port, но само mapping не создает.</p>
+</div><div class="answer-full"><p class="answer-title"><strong>Полный ответ</strong></p>
+<p>Контейнер имеет свой сетевой namespace, поэтому его порт 80 и порт 80 хоста - разные endpoints. Mapping задает адрес и
+порт хоста и нужный порт внутри контейнера.</p>
+<figure class="content-figure code-figure"><figcaption class="content-figure__caption"><span class="content-figure__kind">Код</span><span class="content-figure__value">пример</span></figcaption><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#B392F0">docker</span><span style="color:#9ECBFF"> run</span><span style="color:#79B8FF"> --rm</span><span style="color:#79B8FF"> -p</span><span style="color:#9ECBFF"> 127.0.0.1:8080:80</span><span style="color:#9ECBFF"> nginx:alpine</span></span></code></pre></figure>
+<p>В другом локальном терминале можно обратиться к <code>http://127.0.0.1:8080</code>. Указание IP loopback ограничивает обычную
+публикацию локальным хостом; без него <code>-p 8080:80</code> по умолчанию публикует порт на всех интерфейсах хоста. Для
+dev-сервера внутри контейнера важно слушать нужный интерфейс (обычно <code>0.0.0.0</code>), иначе привязка только к контейнерному
+localhost помешает запросам через опубликованный порт.</p>
+<p><code>EXPOSE</code> описывает ожидаемый порт image, но не публикует его. Контейнеры в общей bridge-сети могут обращаться к
+внутренним портам друг друга без host mapping. Для доступа браузера, запущенного вне Docker, обычно используют адрес
+хоста или reverse proxy, а не внутреннее имя Compose service. См.
+<a href="https://docs.docker.com/engine/network/port-publishing/">Port publishing</a>.</p>
+</div></div>
+</details>
+<details>
+<summary><h4 class="question-search-heading" id="question-что-такое-volume">Что такое volume?</h4></summary>
+<div class="answer">
+<div class="answer-short"><p class="answer-title"><strong>Короткий ответ</strong></p>
+<p>Volume хранит данные вне writable layer container. Он переживает пересоздание container и может монтировать host
+directory для разработки. Для static frontend production volume обычно не нужен, а backend/database используют его
+часто.</p>
+</div><div class="answer-full"><p class="answer-title"><strong>Полный ответ</strong></p>
+<p>Docker volumes и bind mounts выносят данные за пределы writable layer, но имеют разные области ответственности. Named
+volume управляется Docker, а bind mount связывает путь на хосте с путем в контейнере. Tmpfs хранит данные в памяти и не
+предназначен для постоянного состояния.</p>
+<figure class="content-figure code-figure"><figcaption class="content-figure__caption"><span class="content-figure__kind">Код</span><span class="content-figure__value">пример</span></figcaption><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#B392F0">docker</span><span style="color:#9ECBFF"> volume</span><span style="color:#9ECBFF"> create</span><span style="color:#9ECBFF"> interview-data</span></span>
+<span class="line"><span style="color:#B392F0">docker</span><span style="color:#9ECBFF"> run</span><span style="color:#79B8FF"> --rm</span><span style="color:#79B8FF"> --mount</span><span style="color:#9ECBFF"> type=volume,source=interview-data,target=/data</span><span style="color:#9ECBFF"> alpine:3.22</span><span style="color:#9ECBFF"> sh</span><span style="color:#79B8FF"> -c</span><span style="color:#9ECBFF"> 'echo hello > /data/note'</span></span>
+<span class="line"><span style="color:#B392F0">docker</span><span style="color:#9ECBFF"> run</span><span style="color:#79B8FF"> --rm</span><span style="color:#79B8FF"> --mount</span><span style="color:#9ECBFF"> type=volume,source=interview-data,target=/data</span><span style="color:#9ECBFF"> alpine:3.22</span><span style="color:#9ECBFF"> cat</span><span style="color:#9ECBFF"> /data/note</span></span></code></pre></figure>
+<p>Второй контейнер прочитает сохраненную строку, хотя первый был удален. Named volume продолжит существовать, пока его
+явно не удалят, например <code>docker volume rm interview-data</code> (выполнять только когда данные больше не нужны). Backup и
+миграции остаются отдельной задачей: volume не является резервной копией.</p>
+<p>Bind mount подходит для исходников во время разработки, но скрывает файлы в image под точкой монтирования. Если
+смонтировать весь проект поверх <code>/app</code>, установленные во время build зависимости в этом каталоге могут стать недоступны.
+Bind mount также зависит от пути и прав на хосте Docker daemon. См.
+<a href="https://docs.docker.com/engine/storage/volumes/">Volumes</a> и
+<a href="https://docs.docker.com/engine/storage/bind-mounts/">Bind mounts</a>.</p>
+</div></div>
+</details>
+<details>
+<summary><h4 class="question-search-heading" id="question-что-такое-environment-variables-в-docker">Что такое environment variables в Docker?</h4></summary>
+<div class="answer">
+<div class="answer-short"><p class="answer-title"><strong>Короткий ответ</strong></p>
+<p>Они передают runtime configuration процессу container через -e, Compose или platform settings. Значения не следует
+встраивать в image как secrets. Browser frontend не может прочитать server environment после статической сборки без
+runtime config механизма.</p>
+</div><div class="answer-full"><p class="answer-title"><strong>Полный ответ</strong></p>
+<p><code>ENV</code> в Dockerfile задает переменные, доступные в образе и по умолчанию при runtime. При запуске их можно переопределить
+через <code>-e</code> или <code>--env-file</code>. <code>ARG</code> относится к этапу сборки и не является обычной runtime-переменной процесса, если не
+перенести значение явным образом.</p>
+<figure class="content-figure code-figure"><figcaption class="content-figure__caption"><span class="content-figure__kind">Код</span><span class="content-figure__value">пример</span></figcaption><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#B392F0">docker</span><span style="color:#9ECBFF"> run</span><span style="color:#79B8FF"> --rm</span><span style="color:#79B8FF"> -e</span><span style="color:#9ECBFF"> APP_MODE=staging</span><span style="color:#9ECBFF"> node:22-alpine</span><span style="color:#9ECBFF"> node</span><span style="color:#79B8FF"> -p</span><span style="color:#9ECBFF"> 'process.env.APP_MODE'</span></span></code></pre></figure>
+<p>Node.js внутри контейнера выведет <code>staging</code>. Эта переменная не попадет автоматически в JavaScript, который исполняется в
+браузере после загрузки статического сайта. Angular SPA можно собрать один раз и передавать публичную
+runtime-конфигурацию через отдельный JSON endpoint или файл, создаваемый при старте контейнера. URL API в таком файле -
+публичные данные, пароль от базы - нет.</p>
+<p>Не используйте build arguments и ENV для секретов: они могут остаться в конфигурации, history, provenance или сборочных
+артефактах. Runtime environment также доступен процессу и может быть виден через инспекцию контейнера. Используйте
+поддерживаемый механизм передачи секретов конкретной платформы, не выводите их в логи. См.
+<a href="https://docs.docker.com/build/building/variables/">Build variables</a>.</p>
+</div></div>
+</details>
+<details>
+<summary><h4 class="question-search-heading" id="question-как-собрать-docker-image">Как собрать Docker image?</h4></summary>
+<div class="answer">
+<div class="answer-short"><p class="answer-title"><strong>Короткий ответ</strong></p>
+<p>Команда читает Dockerfile и build context, создавая image с заданным tag.</p>
+</div><div class="answer-full"><p class="answer-title"><strong>Полный ответ</strong></p>
+<p>Команда читает Dockerfile и build context, создавая image с заданным tag.</p>
+<figure class="content-figure code-figure"><figcaption class="content-figure__caption"><span class="content-figure__kind">Код</span><span class="content-figure__value">пример</span></figcaption><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#B392F0">docker</span><span style="color:#9ECBFF"> build</span><span style="color:#79B8FF"> -t</span><span style="color:#9ECBFF"> frontend-app</span><span style="color:#9ECBFF"> .</span></span></code></pre></figure>
+</div></div>
+</details>
+<details>
+<summary><h4 class="question-search-heading" id="question-как-запустить-container">Как запустить container?</h4></summary>
+<div class="answer">
+<div class="answer-short"><p class="answer-title"><strong>Короткий ответ</strong></p>
+<p>—rm удалит остановленный container, а -p опубликует port.</p>
+</div><div class="answer-full"><p class="answer-title"><strong>Полный ответ</strong></p>
+<p><code>--rm</code> удалит остановленный container, а <code>-p</code> опубликует port.</p>
+<figure class="content-figure code-figure"><figcaption class="content-figure__caption"><span class="content-figure__kind">Код</span><span class="content-figure__value">пример</span></figcaption><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#B392F0">docker</span><span style="color:#9ECBFF"> run</span><span style="color:#79B8FF"> --rm</span><span style="color:#79B8FF"> -p</span><span style="color:#9ECBFF"> 8080:80</span><span style="color:#9ECBFF"> frontend-app</span></span></code></pre></figure>
+</div></div>
+</details>
+<details>
+<summary><h4 class="question-search-heading" id="question-как-посмотреть-логи-container">Как посмотреть логи container?</h4></summary>
+<div class="answer">
+<div class="answer-short"><p class="answer-title"><strong>Короткий ответ</strong></p>
+<p>Сначала находят container, затем читают stdout/stderr. Приложение должно писать operational logs в стандартные streams.</p>
+</div><div class="answer-full"><p class="answer-title"><strong>Полный ответ</strong></p>
+<p>Сначала находят container, затем читают stdout/stderr. Приложение должно писать operational logs в стандартные streams.</p>
+<figure class="content-figure code-figure"><figcaption class="content-figure__caption"><span class="content-figure__kind">Код</span><span class="content-figure__value">пример</span></figcaption><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#B392F0">docker</span><span style="color:#9ECBFF"> ps</span></span>
+<span class="line"><span style="color:#B392F0">docker</span><span style="color:#9ECBFF"> logs</span><span style="color:#F97583"> &#x3C;</span><span style="color:#9ECBFF">container_i</span><span style="color:#E1E4E8">d</span><span style="color:#F97583">></span></span></code></pre></figure>
+</div></div>
+</details>
+<details>
+<summary><h4 class="question-search-heading" id="question-как-остановить-container">Как остановить container?</h4></summary>
+<div class="answer">
+<div class="answer-short"><p class="answer-title"><strong>Короткий ответ</strong></p>
+<p>docker stop отправляет graceful signal и после timeout завершает process. Приложение должно корректно обрабатывать
+shutdown.</p>
+</div><div class="answer-full"><p class="answer-title"><strong>Полный ответ</strong></p>
+<p><code>docker stop</code> отправляет graceful signal и после timeout завершает process. Приложение должно корректно обрабатывать
+shutdown.</p>
+<figure class="content-figure code-figure"><figcaption class="content-figure__caption"><span class="content-figure__kind">Код</span><span class="content-figure__value">пример</span></figcaption><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#B392F0">docker</span><span style="color:#9ECBFF"> stop</span><span style="color:#F97583"> &#x3C;</span><span style="color:#9ECBFF">container_i</span><span style="color:#E1E4E8">d</span><span style="color:#F97583">></span></span></code></pre></figure>
+</div></div>
+</details>
+<details>
+<summary><h4 class="question-search-heading" id="question-как-зайти-внутрь-container">Как зайти внутрь container?</h4></summary>
+<div class="answer">
+<div class="answer-short"><p class="answer-title"><strong>Короткий ответ</strong></p>
+<p>exec запускает новый process в работающем container. Команда полезна для диагностики, но production fixes нужно вносить
+в image, а не вручную.</p>
+</div><div class="answer-full"><p class="answer-title"><strong>Полный ответ</strong></p>
+<p><code>exec</code> запускает новый process в работающем container. Команда полезна для диагностики, но production fixes нужно
+вносить в image, а не вручную.</p>
+<figure class="content-figure code-figure"><figcaption class="content-figure__caption"><span class="content-figure__kind">Код</span><span class="content-figure__value">пример</span></figcaption><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#B392F0">docker</span><span style="color:#9ECBFF"> exec</span><span style="color:#79B8FF"> -it</span><span style="color:#F97583"> &#x3C;</span><span style="color:#9ECBFF">container_i</span><span style="color:#E1E4E8">d</span><span style="color:#F97583">></span><span style="color:#9ECBFF"> sh</span></span></code></pre></figure>
+</div></div>
+</details>
+<h3 id="docker-compose">Docker Compose</h3>
+<details>
+<summary><h4 class="question-search-heading" id="question-что-такое-docker-compose">Что такое Docker Compose?</h4></summary>
+<div class="answer">
+<div class="answer-short"><p class="answer-title"><strong>Короткий ответ</strong></p>
+<p>Compose описывает несколько связанных containers, networks и volumes в YAML. Он удобен для локального окружения и
+integration tests. Production orchestration может использовать другие платформы.</p>
+</div><div class="answer-full"><p class="answer-title"><strong>Полный ответ</strong></p>
+<p>Compose описывает несколько связанных containers, networks и volumes в YAML. Он удобен для локального окружения и
+integration tests. Production orchestration может использовать другие платформы.</p>
+</div></div>
+</details>
+<details>
+<summary><h4 class="question-search-heading" id="question-чем-docker-compose-отличается-от-docker">Чем Docker Compose отличается от Docker?</h4></summary>
+<div class="answer">
+<div class="answer-short"><p class="answer-title"><strong>Короткий ответ</strong></p>
+<p>Docker CLI управляет отдельными images и containers, Compose — набором services как одним проектом. Compose вызывает тот
+же container runtime. Он добавляет декларативную конфигурацию связей и lifecycle.</p>
+</div><div class="answer-full"><p class="answer-title"><strong>Полный ответ</strong></p>
+<p>Docker CLI управляет отдельными images и containers, Compose — набором services как одним проектом. Compose вызывает тот
+же container runtime. Он добавляет декларативную конфигурацию связей и lifecycle.</p>
+</div></div>
+</details>
+<details>
+<summary><h4 class="question-search-heading" id="question-что-такое-service-в-docker-composeyml">Что такое service в docker-compose.yml?</h4></summary>
+<div class="answer">
+<div class="answer-short"><p class="answer-title"><strong>Короткий ответ</strong></p>
+<p>Service описывает image/build, command, ports, environment, volumes и dependencies одного типа container. Compose
+создает container instances service. Имя service также работает как DNS hostname внутри default network.</p>
+</div><div class="answer-full"><p class="answer-title"><strong>Полный ответ</strong></p>
+<p>Service описывает image/build, command, ports, environment, volumes и dependencies одного типа container. Compose
+создает container instances service. Имя service также работает как DNS hostname внутри default network.</p>
+</div></div>
+</details>
+<details>
+<summary><h4 class="question-search-heading" id="question-что-такое-network-в-docker-compose">Что такое network в Docker Compose?</h4></summary>
+<div class="answer">
+<div class="answer-short"><p class="answer-title"><strong>Короткий ответ</strong></p>
+<p>Network соединяет services и изолирует их от других проектов. Containers обращаются друг к другу по service name и
+внутреннему port. Host port mapping для межконтейнерной связи не нужен.</p>
+</div><div class="answer-full"><p class="answer-title"><strong>Полный ответ</strong></p>
+<p>Network соединяет services и изолирует их от других проектов. Containers обращаются друг к другу по service name и
+внутреннему port. Host port mapping для межконтейнерной связи не нужен.</p>
+</div></div>
+</details>
+<details>
+<summary><h4 class="question-search-heading" id="question-что-такое-volume-в-docker-compose">Что такое volume в Docker Compose?</h4></summary>
+<div class="answer">
+<div class="answer-short"><p class="answer-title"><strong>Короткий ответ</strong></p>
+<p>Volume объявляет persistent или bind-mounted storage для services. Named volume управляется Docker, bind mount связывает
+конкретный host path. Неправильный mount может скрыть файлы из image.</p>
+</div><div class="answer-full"><p class="answer-title"><strong>Полный ответ</strong></p>
+<p>Volume объявляет persistent или bind-mounted storage для services. Named volume управляется Docker, bind mount связывает
+конкретный host path. Неправильный mount может скрыть файлы из image.</p>
+</div></div>
+</details>
+<details>
+<summary><h4 class="question-search-heading" id="question-как-запустить-несколько-сервисов-одной-командой">Как запустить несколько сервисов одной командой?</h4></summary>
+<div class="answer">
+<div class="answer-short"><p class="answer-title"><strong>Короткий ответ</strong></p>
+<p>up создает network, builds нужные images и запускает services. —build принудительно учитывает изменения Dockerfile и
+context.</p>
+</div><div class="answer-full"><p class="answer-title"><strong>Полный ответ</strong></p>
+<p><code>up</code> создает network, builds нужные images и запускает services. <code>--build</code> принудительно учитывает изменения Dockerfile
+и context.</p>
+<figure class="content-figure code-figure"><figcaption class="content-figure__caption"><span class="content-figure__kind">Код</span><span class="content-figure__value">пример</span></figcaption><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#B392F0">docker</span><span style="color:#9ECBFF"> compose</span><span style="color:#9ECBFF"> up</span><span style="color:#79B8FF"> --build</span></span></code></pre></figure>
+</div></div>
+</details>
+<details>
+<summary><h4 class="question-search-heading" id="question-как-посмотреть-логи-через-docker-compose">Как посмотреть логи через Docker Compose?</h4></summary>
+<div class="answer">
+<div class="answer-short"><p class="answer-title"><strong>Короткий ответ</strong></p>
+<p>Команда агрегирует logs всех services; можно указать имя одного service. -f продолжает следить за output.</p>
+</div><div class="answer-full"><p class="answer-title"><strong>Полный ответ</strong></p>
+<p>Команда агрегирует logs всех services; можно указать имя одного service. <code>-f</code> продолжает следить за output.</p>
+<figure class="content-figure code-figure"><figcaption class="content-figure__caption"><span class="content-figure__kind">Код</span><span class="content-figure__value">пример</span></figcaption><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#B392F0">docker</span><span style="color:#9ECBFF"> compose</span><span style="color:#9ECBFF"> logs</span><span style="color:#79B8FF"> -f</span></span></code></pre></figure>
+</div></div>
+</details>
+<details>
+<summary><h4 class="question-search-heading" id="question-как-остановить-окружение">Как остановить окружение?</h4></summary>
+<div class="answer">
+<div class="answer-short"><p class="answer-title"><strong>Короткий ответ</strong></p>
+<p>down останавливает и удаляет containers и project network. Named volumes сохраняются, если не добавить —volumes.</p>
+</div><div class="answer-full"><p class="answer-title"><strong>Полный ответ</strong></p>
+<p><code>down</code> останавливает и удаляет containers и project network. Named volumes сохраняются, если не добавить <code>--volumes</code>.</p>
+<figure class="content-figure code-figure"><figcaption class="content-figure__caption"><span class="content-figure__kind">Код</span><span class="content-figure__value">пример</span></figcaption><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#B392F0">docker</span><span style="color:#9ECBFF"> compose</span><span style="color:#9ECBFF"> down</span></span></code></pre></figure>
+</div></div>
+</details>
+<details>
+<summary><h4 class="question-search-heading" id="question-как-docker-compose-помогает-frontend-разработчику">Как Docker Compose помогает frontend-разработчику?</h4></summary>
+<div class="answer">
+<div class="answer-short"><p class="answer-title"><strong>Короткий ответ</strong></p>
+<p>Одной командой поднимает frontend, backend, database и mocks с согласованными адресами. Это уменьшает расхождения
+локального окружения и onboarding. Health checks и seed data делают сценарий надежнее простого порядка запуска.</p>
+</div><div class="answer-full"><p class="answer-title"><strong>Полный ответ</strong></p>
+<p>Одной командой поднимает frontend, backend, database и mocks с согласованными адресами. Это уменьшает расхождения
+локального окружения и onboarding. Health checks и seed data делают сценарий надежнее простого порядка запуска.</p>
+<figure class="content-figure code-figure"><figcaption class="content-figure__caption"><span class="content-figure__kind">Код</span><span class="content-figure__value">пример</span></figcaption><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="yaml"><code><span class="line"><span style="color:#85E89D">services</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#85E89D">  frontend</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#85E89D">    build</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">.</span></span>
+<span class="line"><span style="color:#85E89D">    ports</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#E1E4E8">      - </span><span style="color:#9ECBFF">'4200:80'</span></span>
+<span class="line"><span style="color:#85E89D">    environment</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#85E89D">      API_URL</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">'http://backend:3000'</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#85E89D">  backend</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#85E89D">    image</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">node:22-alpine</span></span>
+<span class="line"><span style="color:#85E89D">    working_dir</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">/app</span></span>
+<span class="line"><span style="color:#85E89D">    command</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">npm start</span></span>
+<span class="line"><span style="color:#85E89D">    volumes</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#E1E4E8">      - </span><span style="color:#9ECBFF">./backend:/app</span></span>
+<span class="line"><span style="color:#85E89D">    ports</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#E1E4E8">      - </span><span style="color:#9ECBFF">'3000:3000'</span></span></code></pre></figure>
+</div></div>
+</details></article></main><script type="module">document.addEventListener(`astro:before-swap`,()=>{window.PagefindComponents?.getInstanceManager().removeInstance(`default`)}),document.addEventListener(`astro:page-load`,()=>{let e=document.querySelector(`.site-search`)?.dataset.pagePath,t=document.querySelector(`.site-search pagefind-modal`);e&&window.PagefindComponents?.getInstanceManager().getInstance(`default`).triggerFilter(`page`,[e]),t?.addEventListener(`click`,e=>{let n=e.target instanceof Element?e.target.closest(`a[href]`):null;if(!n)return;let r=new URL(n.href);if(!(r.origin===window.location.origin&&r.pathname===window.location.pathname&&r.search===window.location.search&&r.hash))return;let i=t.querySelector(`dialog`);i&&(e.preventDefault(),i.addEventListener(`close`,()=>{window.location.hash=r.hash,document.getElementById(decodeURIComponent(r.hash.slice(1)))?.scrollIntoView()},{once:!0}),t.close())})});</script></body></html>

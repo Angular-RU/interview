@@ -1,0 +1,1 @@
+import{c as t}from"./chunk-BTSMXWKQ.js";var i={federationManifest:{movies:"/interview/examples/angular/mfe/movies/remoteEntry.json","ticket-availability":"/interview/examples/angular/mfe/ticket-availability/remoteEntry.json"}};t(i.federationManifest).catch(e=>console.error(e)).then(()=>import("./chunk-DV6P6CNJ.js")).catch(e=>console.error(e));

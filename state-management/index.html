@@ -1,0 +1,824 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><meta name="description" content="Client state, server state, URL state, forms, cache, normalization и state managers"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="theme-color" content="#f6f8fb"><meta property="og:title" content="State Management"><meta property="og:description" content="Client state, server state, URL state, forms, cache, normalization и state managers"><meta property="og:type" content="website"><meta property="og:url" content="https://angular-ru.github.io/interview/state-management/"><meta property="og:locale" content="ru_RU"><link rel="canonical" href="https://angular-ru.github.io/interview/state-management/"><link rel="stylesheet" href="/interview/pagefind/pagefind-component-ui.css"><meta data-pagefind-filter="page[content]" content="/interview/state-management"><title>State Management</title><meta name="astro-view-transitions-enabled" content="true"><meta name="astro-view-transitions-fallback" content="animate"><script type="module" src="/interview/_astro/ClientRouter.astro_astro_type_script_index_0_lang.DehKszfB.js"></script><script type="module" src="/interview/pagefind/pagefind-component-ui.js"></script><link rel="stylesheet" href="/interview/_astro/Layout.ZD0-zqJz.css"></head><body><main class="page"><article class="content" data-pagefind-body><div class="page-tools page-tools--with-skill"><details class="skill-quick-install"><summary>Установить AI Skill</summary><div class="skill-quick-install__content"><div class="skill-install" role="group" aria-label="Команда установки AI-скилла"><span class="skill-install__prompt" aria-hidden="true">$</span><code tabindex="0">npx skills@latest add https://github.com/Angular-RU/angular-ru-interview-questions/releases/download/skills-latest/angular-ru-interview-state-management.zip</code><button class="skill-install__copy" type="button" data-copy-skill="npx skills@latest add https://github.com/Angular-RU/angular-ru-interview-questions/releases/download/skills-latest/angular-ru-interview-state-management.zip" aria-label="Скопировать команду установки">Копировать</button></div><script type="module">document.addEventListener(`click`,async e=>{if(!(e.target instanceof Element))return;let t=e.target.closest(`[data-copy-skill]`);if(t){try{await navigator.clipboard.writeText(t.dataset.copySkill??``),t.textContent=`Скопировано`}catch{t.textContent=`Выделите команду`}window.setTimeout(()=>{t.isConnected&&(t.textContent=`Копировать`)},1800)}});</script></div></details><div class="site-search" data-page-path="/interview/state-management" data-pagefind-ignore><pagefind-config bundle-path="/interview/pagefind/" base-url="/interview/" lang="ru"></pagefind-config><pagefind-modal-trigger placeholder="Поиск"></pagefind-modal-trigger><pagefind-modal></pagefind-modal></div></div><aside class="sidebar-navigation" aria-label="Навигация: State Management"><nav class="sidebar-navigation__panel"><div class="sidebar-navigation__header"><a class="sidebar-navigation__home" href="/interview/" aria-label="На главную"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 10.75 12 3l9 7.75V21a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1V10.75Z"></path></svg><span class="sidebar-navigation__home-label">Главная</span></a><button class="sidebar-navigation__toggle" type="button" aria-controls="sidebar-navigation-content" aria-expanded="false" data-navigation-toggle><span class="sidebar-navigation__toggle-icon" aria-hidden="true"><span></span><span></span><span></span></span><span class="sidebar-navigation__title">Оглавление</span></button></div><div class="sidebar-navigation__rail" aria-hidden="true"><span class="sidebar-navigation__marker" data-heading-marker="типы-состояния"></span><span class="sidebar-navigation__marker" data-heading-marker="redux"></span><span class="sidebar-navigation__marker" data-heading-marker="mobx"></span><span class="sidebar-navigation__marker" data-heading-marker="связь-с-angular-и-react"></span></div><div class="sidebar-navigation__content" id="sidebar-navigation-content"><ul class="sidebar-navigation__list"><li><a class="sidebar-navigation__link sidebar-navigation__link--depth-3" href="#типы-состояния" data-heading-link="типы-состояния">Типы состояния</a></li><li><a class="sidebar-navigation__link sidebar-navigation__link--depth-3" href="#redux" data-heading-link="redux">Redux</a></li><li><a class="sidebar-navigation__link sidebar-navigation__link--depth-3" href="#mobx" data-heading-link="mobx">MobX</a></li><li><a class="sidebar-navigation__link sidebar-navigation__link--depth-3" href="#связь-с-angular-и-react" data-heading-link="связь-с-angular-и-react">Связь с Angular и React</a></li></ul></div></nav></aside><script type="module">var e,t=(e,t)=>{let n=e.querySelector(`.sidebar-navigation__panel`),r=e.querySelector(`[data-navigation-toggle]`);if(!n||!r)return;let i=[...e.querySelectorAll(`[data-heading-link]`)],a=[...e.querySelectorAll(`[data-heading-marker]`)],o=i.flatMap(e=>{let t=e.dataset.headingLink,n=t?document.getElementById(t):null;return t&&n?[{slug:t,heading:n}]:[]}),s=0,c=e=>{n.toggleAttribute(`data-open`,e),r.setAttribute(`aria-expanded`,String(e))},l=e=>{for(let t of i)t.dataset.headingLink===e?t.setAttribute(`aria-current`,`location`):t.removeAttribute(`aria-current`);for(let t of a)t.toggleAttribute(`data-active`,t.dataset.headingMarker===e)},u=()=>Number.parseFloat(getComputedStyle(document.documentElement).getPropertyValue(`--anchor-offset`))||0,d=()=>{let e=o[0]?.slug,t=u(),n=document.documentElement.scrollHeight-window.innerHeight-window.scrollY;if(window.scrollY>0&&n<=1)return o.at(-1)?.slug;for(let{slug:n,heading:r}of o){if(r.getBoundingClientRect().top>t+1)break;e=n}return e},f=()=>{s=0,l(d())},p=()=>{s||=requestAnimationFrame(f)};r.addEventListener(`click`,()=>{c(!n.hasAttribute(`data-open`))},{signal:t}),e.addEventListener(`click`,e=>{let t=e.target;if(!(t instanceof Element))return;let n=t.closest(`[data-heading-link]`);n&&(l(n.dataset.headingLink),c(!1))},{signal:t}),document.addEventListener(`click`,t=>{let n=t.target;n instanceof Node&&!e.contains(n)&&c(!1)},{signal:t}),window.addEventListener(`scroll`,p,{passive:!0,signal:t}),window.addEventListener(`resize`,p,{signal:t}),window.addEventListener(`hashchange`,p,{signal:t}),t.addEventListener(`abort`,()=>cancelAnimationFrame(s),{once:!0}),p()};document.addEventListener(`astro:page-load`,()=>{e?.abort(),e=new AbortController;for(let n of document.querySelectorAll(`.sidebar-navigation`))t(n,e.signal)});</script><h2 id="state-management">State Management</h2>
+<h3 id="типы-состояния">Типы состояния</h3>
+<details>
+<summary><h4 class="question-search-heading" id="question-чем-client-state-отличается-от-server-state">Чем client state отличается от server state?</h4></summary>
+<div class="answer">
+<div class="answer-short"><p class="answer-title"><strong>Короткий ответ</strong></p>
+<p>Client state принадлежит интерфейсу: выбранная вкладка, открытый dropdown, черновик формы, текущий шаг wizard. Его
+источник истины находится в приложении, поэтому UI сам решает lifetime, defaults и правила изменения.</p>
+</div><div class="answer-full"><p class="answer-title"><strong>Полный ответ</strong></p>
+<p>Client state принадлежит интерфейсу: выбранная вкладка, открытый dropdown, черновик формы, текущий шаг wizard. Его
+источник истины находится в приложении, поэтому UI сам решает lifetime, defaults и правила изменения.</p>
+<p>Server state приходит из backend: профиль пользователя, список заказов, права доступа, справочники. У него есть внешний
+владелец, latency, ошибки, stale data, refetch, кеширование и конкуренция запросов.</p>
+<p>Ошибочно хранить все server state как обычный client store. Для server state часто важнее query/cache layer:
+invalidation, deduplication, retry, background refresh и optimistic updates. Для client state важнее понятные
+transitions и близость к месту использования.</p>
+</div></div>
+</details>
+<details>
+<summary><h4 class="question-search-heading" id="question-что-такое-url-state-form-state-и-cache-state">Что такое URL state, form state и cache state?</h4></summary>
+<div class="answer">
+<div class="answer-short"><p class="answer-title"><strong>Короткий ответ</strong></p>
+<p>URL state - состояние, которое должно переживать refresh, copy link и browser navigation: route params, query params,
+filters, pagination, selected tab, search string. Его лучше держать в URL, а не только в store.</p>
+</div><div class="answer-full"><p class="answer-title"><strong>Полный ответ</strong></p>
+<p>URL state - состояние, которое должно переживать refresh, copy link и browser navigation: route params, query params,
+filters, pagination, selected tab, search string. Его лучше держать в URL, а не только в store.</p>
+<p>Form state - значения, touched/dirty, validation errors, disabled/loading status и submit lifecycle. Для формы обычно
+нужен специализированный form layer, потому что правила валидации и UX важнее глобального доступа.</p>
+<p>Cache state - локальная копия server data с metadata: freshness, loading, error, last updated, inflight request,
+pagination cursor. Cache state должен иметь понятные правила invalidation, иначе UI начинает показывать случайно
+устаревшие данные.</p>
+</div></div>
+</details>
+<details>
+<summary><h4 class="question-search-heading" id="question-что-такое-normalized-state">Что такое normalized state?</h4></summary>
+<div class="answer">
+<div class="answer-short"><p class="answer-title"><strong>Короткий ответ</strong></p>
+<p>Normalized state хранит entities по id и отдельно хранит списки id или связи между entities. Вместо вложенных копий
+одного пользователя в десяти местах есть один users.byId[userId], а экраны собирают нужную форму через selectors.</p>
+</div><div class="answer-full"><p class="answer-title"><strong>Полный ответ</strong></p>
+<p>Normalized state хранит entities по id и отдельно хранит списки id или связи между entities. Вместо вложенных копий
+одного пользователя в десяти местах есть один <code>users.byId[userId]</code>, а экраны собирают нужную форму через selectors.</p>
+<p>Такой подход уменьшает дублирование, упрощает updates и помогает поддерживать consistency. Он особенно полезен для
+сложных доменных данных: users, orders, comments, permissions, products.</p>
+<p>Минус - больше инфраструктуры и selectors. Для простого экрана с одним response object normalization может быть лишней.
+Нормализуют, когда одни и те же entities живут в нескольких views, часто обновляются независимо или участвуют в
+отношениях.</p>
+</div></div>
+</details>
+<details>
+<summary><h4 class="question-search-heading" id="question-что-такое-state-machine-и-когда-смотреть-на-xstate">Что такое state machine и когда смотреть на XState?</h4></summary>
+<div class="answer">
+<div class="answer-short"><p class="answer-title"><strong>Короткий ответ</strong></p>
+<p>State machine описывает конечный набор состояний и допустимые переходы между ними. Вместо набора boolean flags вроде
+isLoading, isOpen, hasError, isSubmitted модель явно говорит: idle, loading, success, error, confirming, submitted.</p>
+</div><div class="answer-full"><p class="answer-title"><strong>Полный ответ</strong></p>
+<p>State machine описывает конечный набор состояний и допустимые переходы между ними. Вместо набора boolean flags вроде
+<code>isLoading</code>, <code>isOpen</code>, <code>hasError</code>, <code>isSubmitted</code> модель явно говорит: <code>idle</code>, <code>loading</code>, <code>success</code>, <code>error</code>,
+<code>confirming</code>, <code>submitted</code>.</p>
+<p>XState и похожие библиотеки полезны, когда flow имеет много шагов, guards, retries, параллельные состояния или строгие
+переходы: checkout, onboarding, upload, auth, wizard, сложные модальные сценарии.</p>
+<p>State machine не нужна для каждого dropdown или формы из двух полей. Ее стоимость окупается, когда текущий код уже
+содержит противоречивые flags, неявные переходы и edge cases, которые сложно проверить тестами.</p>
+</div></div>
+</details>
+<details>
+<summary><h4 class="question-search-heading" id="question-когда-не-нужен-state-manager">Когда не нужен state manager?</h4></summary>
+<div class="answer">
+<div class="answer-short"><p class="answer-title"><strong>Короткий ответ</strong></p>
+<p>State manager не нужен автоматически. Часто достаточно локального component state, URL, form layer, query/cache layer
+или простого feature service.</p>
+</div><div class="answer-full"><p class="answer-title"><strong>Полный ответ</strong></p>
+<p>State manager не нужен автоматически. Часто достаточно локального component state, URL, form layer, query/cache layer
+или простого feature service.</p>
+<p>Признаки, что отдельный manager будет лишним:</p>
+<ul>
+<li>state используется одним component subtree;</li>
+<li>данные полностью принадлежат форме;</li>
+<li>источник истины уже в URL;</li>
+<li>проблема в server cache, а не в client transitions;</li>
+<li>actions будут только повторять setters;</li>
+<li>команда не получает пользы от devtools, event history или единых conventions.</li>
+</ul>
+<p>Хорошее правило: сначала colocated state и явный ownership, потом общий service или cache, и только затем полноценный
+store, если появилась реальная координационная сложность.</p>
+</div></div>
+</details>
+<details>
+<summary><h4 class="question-search-heading" id="question-как-выбирать-между-signals-service-rxjs-ngrx-redux-zustand-и-tanstack-query">Как выбирать между signals, service, RxJS, NgRx, Redux, Zustand и TanStack Query?</h4></summary>
+<div class="answer">
+<div class="answer-short"><p class="answer-title"><strong>Короткий ответ</strong></p>
+<p>Выбор начинается не с библиотеки, а с типа состояния и владельца данных.</p>
+</div><div class="answer-full"><p class="answer-title"><strong>Полный ответ</strong></p>
+<p>Выбор начинается не с библиотеки, а с типа состояния и владельца данных.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Задача</th><th>Что обычно подходит</th></tr></thead><tbody><tr><td>Локальный synchronous UI state в Angular</td><td><code>signal()</code>, <code>computed()</code></td></tr><tr><td>Shared feature state в Angular</td><td>service с readonly signals и узкими methods</td></tr><tr><td>Async orchestration, cancellation, WebSocket, debounce</td><td>RxJS service</td></tr><tr><td>Большое Angular-приложение со строгими conventions</td><td>NgRx</td></tr><tr><td>Большое React-приложение со строгими conventions</td><td>Redux Toolkit</td></tr><tr><td>Небольшой shared client state в React</td><td>Zustand</td></tr><tr><td>Server state, cache, refetch, optimistic updates</td><td>TanStack Query или framework-specific query layer</td></tr><tr><td>Явный многошаговый flow с ограниченными переходами</td><td>state machine, например XState</td></tr></tbody></table>
+<p>Signals и Zustand хорошо решают простой client state. RxJS силен там, где важны время и async streams. NgRx и Redux
+Toolkit оправданы, когда нужны event log, devtools, selectors, normalized entities и единый подход большой команды.
+TanStack Query не заменяет client store: она решает server state, cache и синхронизацию с backend.</p>
+<p>На интервью полезно проговорить trade-off: чем сложнее инструмент, тем яснее должна быть проблема, которую он окупает.</p>
+</div></div>
+</details>
+<h3 id="redux">Redux</h3>
+<details>
+<summary><h4 class="question-search-heading" id="question-что-такое-redux">Что такое Redux?</h4></summary>
+<div class="answer">
+<div class="answer-short"><p class="answer-title"><strong>Короткий ответ</strong></p>
+<p>Redux — библиотека управления состоянием с единым store и явными событиями. Новое состояние вычисляется reducers из
+предыдущего состояния и action. Обычно используют Redux Toolkit, который уменьшает boilerplate и безопасно применяет
+immutable updates.</p>
+</div><div class="answer-full"><p class="answer-title"><strong>Полный ответ</strong></p>
+<p>Redux хранит общее состояние в store, независимом от конкретного UI-фреймворка. Приложение отправляет actions, reducers
+рассчитывают новое состояние, а подписчики читают нужные данные. Для нового кода обычно используют Redux Toolkit (RTK),
+который собирает store, reducers и стандартные middleware.</p>
+<figure class="content-figure code-figure"><figcaption class="content-figure__caption"><span class="content-figure__kind">Код</span><span class="content-figure__value">пример</span></figcaption><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="js"><code><span class="line"><span style="color:#F97583">import</span><span style="color:#E1E4E8"> {configureStore, createSlice} </span><span style="color:#F97583">from</span><span style="color:#9ECBFF"> '@reduxjs/toolkit'</span><span style="color:#E1E4E8">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#F97583">const</span><span style="color:#79B8FF"> cart</span><span style="color:#F97583"> =</span><span style="color:#B392F0"> createSlice</span><span style="color:#E1E4E8">({</span></span>
+<span class="line"><span style="color:#E1E4E8">    name: </span><span style="color:#9ECBFF">'cart'</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#E1E4E8">    initialState: {quantity: </span><span style="color:#79B8FF">0</span><span style="color:#E1E4E8">},</span></span>
+<span class="line"><span style="color:#E1E4E8">    reducers: {</span></span>
+<span class="line"><span style="color:#B392F0">        itemAdded</span><span style="color:#E1E4E8">(</span><span style="color:#FFAB70">state</span><span style="color:#E1E4E8">) {</span></span>
+<span class="line"><span style="color:#E1E4E8">            state.quantity</span><span style="color:#F97583">++</span><span style="color:#E1E4E8">;</span></span>
+<span class="line"><span style="color:#E1E4E8">        },</span></span>
+<span class="line"><span style="color:#E1E4E8">    },</span></span>
+<span class="line"><span style="color:#E1E4E8">});</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#F97583">const</span><span style="color:#79B8FF"> store</span><span style="color:#F97583"> =</span><span style="color:#B392F0"> configureStore</span><span style="color:#E1E4E8">({reducer: {cart: cart.reducer}});</span></span>
+<span class="line"><span style="color:#E1E4E8">store.</span><span style="color:#B392F0">dispatch</span><span style="color:#E1E4E8">(cart.actions.</span><span style="color:#B392F0">itemAdded</span><span style="color:#E1E4E8">());</span></span>
+<span class="line"><span style="color:#E1E4E8">console.</span><span style="color:#B392F0">log</span><span style="color:#E1E4E8">(store.</span><span style="color:#B392F0">getState</span><span style="color:#E1E4E8">().cart.quantity); </span><span style="color:#6A737D">// 1</span></span></code></pre></figure>
+<p>Видимая мутация внутри <code>createSlice</code> безопасна благодаря Immer; обычный reducer не получает такой draft автоматически.
+React и Angular могут работать с одним и тем же доменным принципом, хотя интеграции с UI различаются.</p>
+<p>Store не обязан содержать все данные приложения. Если корзина нужна нескольким экранам, Redux может обеспечить единое
+владение, но раскрытие локальной панели вполне останется состоянием самого компонента.</p>
+</div></div>
+</details>
+<details>
+<summary><h4 class="question-search-heading" id="question-какие-основные-идеи-redux">Какие основные идеи Redux?</h4></summary>
+<div class="answer">
+<div class="answer-short"><p class="answer-title"><strong>Короткий ответ</strong></p>
+<p>State хранится централизованно, изменения описываются actions, а reducers вычисляют следующий state предсказуемо.
+Однонаправленный поток облегчает tracing и replay. Side effects выносят за пределы reducers.</p>
+</div><div class="answer-full"><p class="answer-title"><strong>Полный ответ</strong></p>
+<p>В основе Redux однонаправленный поток: UI или другой источник отправляет событие, dispatch проводит его через middleware
+к корневому reducer, затем подписчики получают уведомление и читают обновленное состояние. Несколько slice reducers
+могут независимо обработать один action.</p>
+<figure class="content-figure code-figure"><figcaption class="content-figure__caption"><span class="content-figure__kind">Код</span><span class="content-figure__value">пример</span></figcaption><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="js"><code><span class="line"><span style="color:#F97583">import</span><span style="color:#E1E4E8"> {combineReducers, createStore} </span><span style="color:#F97583">from</span><span style="color:#9ECBFF"> 'redux'</span><span style="color:#E1E4E8">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#F97583">const</span><span style="color:#79B8FF"> reducer</span><span style="color:#F97583"> =</span><span style="color:#B392F0"> combineReducers</span><span style="color:#E1E4E8">({</span></span>
+<span class="line"><span style="color:#B392F0">    session</span><span style="color:#E1E4E8">: (</span><span style="color:#FFAB70">state</span><span style="color:#F97583"> =</span><span style="color:#E1E4E8"> {userId: </span><span style="color:#79B8FF">7</span><span style="color:#E1E4E8">}, </span><span style="color:#FFAB70">action</span><span style="color:#E1E4E8">) </span><span style="color:#F97583">=></span></span>
+<span class="line"><span style="color:#E1E4E8">        action.type </span><span style="color:#F97583">===</span><span style="color:#9ECBFF"> 'session/ended'</span><span style="color:#F97583"> ?</span><span style="color:#E1E4E8"> {userId: </span><span style="color:#79B8FF">null</span><span style="color:#E1E4E8">} </span><span style="color:#F97583">:</span><span style="color:#E1E4E8"> state,</span></span>
+<span class="line"><span style="color:#B392F0">    selection</span><span style="color:#E1E4E8">: (</span><span style="color:#FFAB70">state</span><span style="color:#F97583"> =</span><span style="color:#E1E4E8"> {ids: [</span><span style="color:#79B8FF">1</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">2</span><span style="color:#E1E4E8">]}, </span><span style="color:#FFAB70">action</span><span style="color:#E1E4E8">) </span><span style="color:#F97583">=></span></span>
+<span class="line"><span style="color:#E1E4E8">        action.type </span><span style="color:#F97583">===</span><span style="color:#9ECBFF"> 'session/ended'</span><span style="color:#F97583"> ?</span><span style="color:#E1E4E8"> {ids: []} </span><span style="color:#F97583">:</span><span style="color:#E1E4E8"> state,</span></span>
+<span class="line"><span style="color:#E1E4E8">});</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#F97583">const</span><span style="color:#79B8FF"> store</span><span style="color:#F97583"> =</span><span style="color:#B392F0"> createStore</span><span style="color:#E1E4E8">(reducer);</span></span>
+<span class="line"><span style="color:#E1E4E8">store.</span><span style="color:#B392F0">dispatch</span><span style="color:#E1E4E8">({type: </span><span style="color:#9ECBFF">'session/ended'</span><span style="color:#E1E4E8">});</span></span>
+<span class="line"><span style="color:#E1E4E8">console.</span><span style="color:#B392F0">log</span><span style="color:#E1E4E8">(store.</span><span style="color:#B392F0">getState</span><span style="color:#E1E4E8">()); </span><span style="color:#6A737D">// {session: {userId: null}, selection: {ids: []}}</span></span></code></pre></figure>
+<p>Здесь один факт об окончании сессии обновляет обе части state в одном dispatch без последовательности зависимых
+setter-ов. Пример использует базовый API Redux для демонстрации механизма; в прикладном коде предпочтительнее
+<code>configureStore</code>.</p>
+<p>Воспроизводимость требует детерминированных reducers и подходящих для сериализации данных. Replay state не должен
+автоматически повторять реальные платежи или HTTP-запросы: история действий для отладки не является надежным аудитом
+внешних операций.</p>
+</div></div>
+</details>
+<details>
+<summary><h4 class="question-search-heading" id="question-что-такое-store">Что такое store?</h4></summary>
+<div class="answer">
+<div class="answer-short"><p class="answer-title"><strong>Короткий ответ</strong></p>
+<p>Store хранит текущее state tree, принимает actions через dispatch и уведомляет subscribers. Он также объединяет reducers
+и middleware. Store не обязан содержать все локальное UI-состояние приложения.</p>
+</div><div class="answer-full"><p class="answer-title"><strong>Полный ответ</strong></p>
+<p>Store предоставляет <code>getState()</code>, <code>dispatch(action)</code> и <code>subscribe(listener)</code>. Для обычного синхронного action базовый
+Redux завершает вызов reducer до возврата из dispatch. Listener получает уведомление после dispatch и при необходимости
+сравнивает выбранную часть state.</p>
+<figure class="content-figure code-figure"><figcaption class="content-figure__caption"><span class="content-figure__kind">Код</span><span class="content-figure__value">пример</span></figcaption><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="js"><code><span class="line"><span style="color:#F97583">import</span><span style="color:#E1E4E8"> {configureStore} </span><span style="color:#F97583">from</span><span style="color:#9ECBFF"> '@reduxjs/toolkit'</span><span style="color:#E1E4E8">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#F97583">const</span><span style="color:#79B8FF"> store</span><span style="color:#F97583"> =</span><span style="color:#B392F0"> configureStore</span><span style="color:#E1E4E8">({</span></span>
+<span class="line"><span style="color:#B392F0">    reducer</span><span style="color:#E1E4E8">: (</span><span style="color:#FFAB70">state</span><span style="color:#F97583"> =</span><span style="color:#79B8FF"> 0</span><span style="color:#E1E4E8">, </span><span style="color:#FFAB70">action</span><span style="color:#E1E4E8">) </span><span style="color:#F97583">=></span><span style="color:#E1E4E8"> (action.type </span><span style="color:#F97583">===</span><span style="color:#9ECBFF"> 'increment'</span><span style="color:#F97583"> ?</span><span style="color:#E1E4E8"> state </span><span style="color:#F97583">+</span><span style="color:#79B8FF"> 1</span><span style="color:#F97583"> :</span><span style="color:#E1E4E8"> state),</span></span>
+<span class="line"><span style="color:#E1E4E8">});</span></span>
+<span class="line"><span style="color:#F97583">const</span><span style="color:#79B8FF"> observed</span><span style="color:#F97583"> =</span><span style="color:#E1E4E8"> [];</span></span>
+<span class="line"><span style="color:#F97583">const</span><span style="color:#79B8FF"> unsubscribe</span><span style="color:#F97583"> =</span><span style="color:#E1E4E8"> store.</span><span style="color:#B392F0">subscribe</span><span style="color:#E1E4E8">(() </span><span style="color:#F97583">=></span><span style="color:#E1E4E8"> observed.</span><span style="color:#B392F0">push</span><span style="color:#E1E4E8">(store.</span><span style="color:#B392F0">getState</span><span style="color:#E1E4E8">()));</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#E1E4E8">store.</span><span style="color:#B392F0">dispatch</span><span style="color:#E1E4E8">({type: </span><span style="color:#9ECBFF">'increment'</span><span style="color:#E1E4E8">});</span></span>
+<span class="line"><span style="color:#E1E4E8">store.</span><span style="color:#B392F0">dispatch</span><span style="color:#E1E4E8">({type: </span><span style="color:#9ECBFF">'unknown'</span><span style="color:#E1E4E8">});</span></span>
+<span class="line"><span style="color:#B392F0">unsubscribe</span><span style="color:#E1E4E8">();</span></span>
+<span class="line"><span style="color:#E1E4E8">store.</span><span style="color:#B392F0">dispatch</span><span style="color:#E1E4E8">({type: </span><span style="color:#9ECBFF">'increment'</span><span style="color:#E1E4E8">});</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#E1E4E8">console.</span><span style="color:#B392F0">log</span><span style="color:#E1E4E8">(observed); </span><span style="color:#6A737D">// [1, 1]</span></span>
+<span class="line"><span style="color:#E1E4E8">console.</span><span style="color:#B392F0">log</span><span style="color:#E1E4E8">(store.</span><span style="color:#B392F0">getState</span><span style="color:#E1E4E8">()); </span><span style="color:#6A737D">// 2</span></span></code></pre></figure>
+<p>Подписка сама по себе не означает, что значение изменилось: неизвестный action тоже вызывает обычное уведомление.
+UI-библиотеки используют selectors и сравнение результатов, чтобы не обновлять весь экран на каждый dispatch. Middleware
+может расширить семантику dispatch, например принимать async thunk.</p>
+<p>В приложении обычно один store на независимый экземпляр приложения. На SSR нельзя бездумно использовать глобальный
+singleton для разных пользователей: отдельный store для запроса помогает не смешивать данные сессий.</p>
+</div></div>
+</details>
+<details>
+<summary><h4 class="question-search-heading" id="question-что-такое-action">Что такое action?</h4></summary>
+<div class="answer">
+<div class="answer-short"><p class="answer-title"><strong>Короткий ответ</strong></p>
+<p>Action — обычный объект, описывающий произошедшее событие, обычно с полем type и payload. Хорошее имя отражает domain
+event, а не инструкцию изменения каждого поля. Actions должны быть сериализуемыми, если важны DevTools и persistence.</p>
+</div><div class="answer-full"><p class="answer-title"><strong>Полный ответ</strong></p>
+<p>Action — сообщение о факте или намерении, переданное через dispatch. Поле <code>type</code> идентифицирует событие, <code>payload</code>
+содержит данные для обработки, а дополнительные поля допускают метаданные. В Redux 5 тип обычного action должен быть
+строкой.</p>
+<figure class="content-figure code-figure"><figcaption class="content-figure__caption"><span class="content-figure__kind">Код</span><span class="content-figure__value">пример</span></figcaption><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="js"><code><span class="line"><span style="color:#F97583">import</span><span style="color:#E1E4E8"> {createAction} </span><span style="color:#F97583">from</span><span style="color:#9ECBFF"> '@reduxjs/toolkit'</span><span style="color:#E1E4E8">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#F97583">const</span><span style="color:#79B8FF"> orderApproved</span><span style="color:#F97583"> =</span><span style="color:#B392F0"> createAction</span><span style="color:#E1E4E8">(</span><span style="color:#9ECBFF">'orders/approved'</span><span style="color:#E1E4E8">, (</span><span style="color:#FFAB70">id</span><span style="color:#E1E4E8">, </span><span style="color:#FFAB70">approvedAt</span><span style="color:#E1E4E8">) </span><span style="color:#F97583">=></span><span style="color:#E1E4E8"> ({</span></span>
+<span class="line"><span style="color:#E1E4E8">    payload: {id, approvedAt},</span></span>
+<span class="line"><span style="color:#E1E4E8">}));</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#E1E4E8">console.</span><span style="color:#B392F0">log</span><span style="color:#E1E4E8">(</span><span style="color:#B392F0">orderApproved</span><span style="color:#E1E4E8">(</span><span style="color:#9ECBFF">'order-42'</span><span style="color:#E1E4E8">, </span><span style="color:#9ECBFF">'2026-01-01T10:00:00Z'</span><span style="color:#E1E4E8">));</span></span>
+<span class="line"><span style="color:#6A737D">// {type: 'orders/approved', payload: {id: 'order-42', approvedAt: '2026-01-01T10:00:00Z'}}</span></span></code></pre></figure>
+<p>Тип отражает доменное событие, а время передается как явное значение. Его удобно использовать в нескольких reducers и
+независимо воспроизвести на тесте. Строковый timestamp легче сериализовать, чем объект Date; созданное значение
+относится к моменту события, а не моменту replay.</p>
+<p>Не нужно превращать каждое внутреннее присваивание в глобальный action. В store полезно фиксировать значимые для общего
+состояния переходы. Для действий, обрабатываемых middleware и не доходящих до reducers (например, thunk-функций),
+имеются отдельные правила сериализации.</p>
+</div></div>
+</details>
+<details>
+<summary><h4 class="question-search-heading" id="question-что-такое-reducer">Что такое reducer?</h4></summary>
+<div class="answer">
+<div class="answer-short"><p class="answer-title"><strong>Короткий ответ</strong></p>
+<p>Reducer — функция (state, action) => nextState. Она обрабатывает известные actions и возвращает прежний state для
+остальных. Reducer не выполняет HTTP, timers и случайные вычисления.</p>
+</div><div class="answer-full"><p class="answer-title"><strong>Полный ответ</strong></p>
+<p>Reducer преобразует предыдущее состояние на основе action, не выполняя побочных эффектов. Начальное значение необходимо
+на первом вызове с <code>undefined</code>, а для необработанного события следует возвращать существующее состояние.</p>
+<figure class="content-figure code-figure"><figcaption class="content-figure__caption"><span class="content-figure__kind">Код</span><span class="content-figure__value">пример</span></figcaption><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="js"><code><span class="line"><span style="color:#F97583">function</span><span style="color:#B392F0"> counterReducer</span><span style="color:#E1E4E8">(</span><span style="color:#FFAB70">state</span><span style="color:#F97583"> =</span><span style="color:#E1E4E8"> {count: </span><span style="color:#79B8FF">0</span><span style="color:#E1E4E8">}, </span><span style="color:#FFAB70">action</span><span style="color:#E1E4E8">) {</span></span>
+<span class="line"><span style="color:#F97583">    switch</span><span style="color:#E1E4E8"> (action.type) {</span></span>
+<span class="line"><span style="color:#F97583">        case</span><span style="color:#9ECBFF"> 'increment'</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#F97583">            return</span><span style="color:#E1E4E8"> {</span><span style="color:#F97583">...</span><span style="color:#E1E4E8">state, count: state.count </span><span style="color:#F97583">+</span><span style="color:#79B8FF"> 1</span><span style="color:#E1E4E8">};</span></span>
+<span class="line"><span style="color:#F97583">        case</span><span style="color:#9ECBFF"> 'reset'</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#F97583">            return</span><span style="color:#E1E4E8"> state.count </span><span style="color:#F97583">===</span><span style="color:#79B8FF"> 0</span><span style="color:#F97583"> ?</span><span style="color:#E1E4E8"> state </span><span style="color:#F97583">:</span><span style="color:#E1E4E8"> {</span><span style="color:#F97583">...</span><span style="color:#E1E4E8">state, count: </span><span style="color:#79B8FF">0</span><span style="color:#E1E4E8">};</span></span>
+<span class="line"><span style="color:#F97583">        default</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#F97583">            return</span><span style="color:#E1E4E8"> state;</span></span>
+<span class="line"><span style="color:#E1E4E8">    }</span></span>
+<span class="line"><span style="color:#E1E4E8">}</span></span></code></pre></figure>
+<p>Незнакомый action может предназначаться другому slice. Если всегда возвращать новую копию или сбрасывать состояние в
+<code>default</code>, соседнее событие начнет менять счетчик либо порождать лишние обновления subscribers.</p>
+<p>Reducer удобно проверять без браузера, store и сети: взять исходный объект, передать событие, проверить значение
+результата и неизменность старого объекта. При <code>combineReducers</code> возврат <code>undefined</code> недопустим: даже при неизвестном
+action часть состояния должна остаться определенной.</p>
+</div></div>
+</details>
+<details>
+<summary><h4 class="question-search-heading" id="question-почему-reducer-должен-быть-чистой-функцией">Почему reducer должен быть чистой функцией?</h4></summary>
+<div class="answer">
+<div class="answer-short"><p class="answer-title"><strong>Короткий ответ</strong></p>
+<p>Одинаковые входы должны давать одинаковый результат без внешних side effects. Это делает обновления тестируемыми,
+поддерживает replay и time-travel debugging. I/O выполняет middleware или отдельный orchestration layer.</p>
+</div><div class="answer-full"><p class="answer-title"><strong>Полный ответ</strong></p>
+<p>Чистота reducer означает, что результат определяется его аргументами, входной state не меняется, а функция не производит
+внешних действий. Поэтому повтор того же события из одинакового состояния дает тот же результат.</p>
+<figure class="content-figure code-figure"><figcaption class="content-figure__caption"><span class="content-figure__kind">Код</span><span class="content-figure__value">пример</span></figcaption><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="js"><code><span class="line"><span style="color:#F97583">function</span><span style="color:#B392F0"> approveOrder</span><span style="color:#E1E4E8">(</span><span style="color:#FFAB70">state</span><span style="color:#E1E4E8">, </span><span style="color:#FFAB70">action</span><span style="color:#E1E4E8">) {</span></span>
+<span class="line"><span style="color:#F97583">    if</span><span style="color:#E1E4E8"> (action.type </span><span style="color:#F97583">!==</span><span style="color:#9ECBFF"> 'orders/approved'</span><span style="color:#E1E4E8">) </span><span style="color:#F97583">return</span><span style="color:#E1E4E8"> state;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#F97583">    return</span><span style="color:#E1E4E8"> {</span><span style="color:#F97583">...</span><span style="color:#E1E4E8">state, status: </span><span style="color:#9ECBFF">'approved'</span><span style="color:#E1E4E8">, approvedAt: action.payload.approvedAt};</span></span>
+<span class="line"><span style="color:#E1E4E8">}</span></span></code></pre></figure>
+<p>Дата приходит из action, поэтому два вызова с одинаковыми данными дадут одинаковый timestamp. Вызов <code>Date.now()</code> внутри
+reducer сделал бы результат зависимым от момента выполнения, а HTTP-запрос — от внешней системы. Передавать результат
+API через action позволяет отдельно тестировать переход состояния и обработку сетевой ошибки.</p>
+<p>Важно различать чистоту и иммутабельный синтаксис: <code>createSlice</code> может выглядеть как мутация, но Immer применяет ее к
+временному draft. Мутация входного объекта в обычном reducer нарушает чистоту, даже если итоговые поля кажутся
+правильными.</p>
+</div></div>
+</details>
+<details>
+<summary><h4 class="question-search-heading" id="question-что-такое-immutable-update">Что такое immutable update?</h4></summary>
+<div class="answer">
+<div class="answer-short"><p class="answer-title"><strong>Короткий ответ</strong></p>
+<p>Это создание нового объекта для изменившейся ветки вместо мутации существующего state. Ссылочное сравнение позволяет
+быстро определить изменения. Redux Toolkit использует Immer, поэтому внутри reducer можно писать mutation-like syntax с
+immutable результатом.</p>
+</div><div class="answer-full"><p class="answer-title"><strong>Полный ответ</strong></p>
+<p>Иммутабельное обновление меняет ссылку каждой измененной ветки, сохраняя остальные ссылки. При вложенных объектах
+поверхностная копия только корневого state недостаточна: изменение вложенного поля испортит старый снимок.</p>
+<figure class="content-figure code-figure"><figcaption class="content-figure__caption"><span class="content-figure__kind">Код</span><span class="content-figure__value">пример</span></figcaption><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="js"><code><span class="line"><span style="color:#F97583">import</span><span style="color:#E1E4E8"> {createSlice} </span><span style="color:#F97583">from</span><span style="color:#9ECBFF"> '@reduxjs/toolkit'</span><span style="color:#E1E4E8">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#F97583">const</span><span style="color:#79B8FF"> inventory</span><span style="color:#F97583"> =</span><span style="color:#B392F0"> createSlice</span><span style="color:#E1E4E8">({</span></span>
+<span class="line"><span style="color:#E1E4E8">    name: </span><span style="color:#9ECBFF">'inventory'</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#E1E4E8">    initialState: {</span></span>
+<span class="line"><span style="color:#E1E4E8">        items: [</span></span>
+<span class="line"><span style="color:#E1E4E8">            {id: </span><span style="color:#79B8FF">1</span><span style="color:#E1E4E8">, stock: </span><span style="color:#79B8FF">3</span><span style="color:#E1E4E8">},</span></span>
+<span class="line"><span style="color:#E1E4E8">            {id: </span><span style="color:#79B8FF">2</span><span style="color:#E1E4E8">, stock: </span><span style="color:#79B8FF">4</span><span style="color:#E1E4E8">},</span></span>
+<span class="line"><span style="color:#E1E4E8">        ],</span></span>
+<span class="line"><span style="color:#E1E4E8">    },</span></span>
+<span class="line"><span style="color:#E1E4E8">    reducers: {</span></span>
+<span class="line"><span style="color:#B392F0">        sold</span><span style="color:#E1E4E8">(</span><span style="color:#FFAB70">state</span><span style="color:#E1E4E8">, </span><span style="color:#FFAB70">action</span><span style="color:#E1E4E8">) {</span></span>
+<span class="line"><span style="color:#F97583">            const</span><span style="color:#79B8FF"> item</span><span style="color:#F97583"> =</span><span style="color:#E1E4E8"> state.items.</span><span style="color:#B392F0">find</span><span style="color:#E1E4E8">((</span><span style="color:#FFAB70">item</span><span style="color:#E1E4E8">) </span><span style="color:#F97583">=></span><span style="color:#E1E4E8"> item.id </span><span style="color:#F97583">===</span><span style="color:#E1E4E8"> action.payload);</span></span>
+<span class="line"><span style="color:#F97583">            if</span><span style="color:#E1E4E8"> (item </span><span style="color:#F97583">&#x26;&#x26;</span><span style="color:#E1E4E8"> item.stock </span><span style="color:#F97583">></span><span style="color:#79B8FF"> 0</span><span style="color:#E1E4E8">) item.stock</span><span style="color:#F97583">--</span><span style="color:#E1E4E8">;</span></span>
+<span class="line"><span style="color:#E1E4E8">        },</span></span>
+<span class="line"><span style="color:#E1E4E8">    },</span></span>
+<span class="line"><span style="color:#E1E4E8">});</span></span></code></pre></figure>
+<p>После продажи первого товара новый state и массив имеют новые ссылки, первый товар обновлен, второй остался тем же
+объектом. Ни исходные данные, ни история предыдущих снимков не изменились; это позволяет selectors и компонентам делать
+дешевые сравнения.</p>
+<p>Внутри case reducer RTK можно изменить draft или вернуть другое значение, но не нужно делать оба действия одновременно.
+Особая ловушка — стрелочная функция <code>state => state.items.push(item)</code>: она неявно возвращает число и одновременно
+мутирует draft. Используйте тело с фигурными скобками, если результат <code>push</code> не является новым состоянием.</p>
+</div></div>
+</details>
+<details>
+<summary><h4 class="question-search-heading" id="question-что-такое-selector">Что такое selector?</h4></summary>
+<div class="answer">
+<div class="answer-short"><p class="answer-title"><strong>Короткий ответ</strong></p>
+<p>Selector читает или вычисляет данные из store. Memoized selector не пересчитывает результат, пока его входные ссылки не
+изменились. Сложную derivation logic лучше держать в selectors, а не компонентах.</p>
+</div><div class="answer-full"><p class="answer-title"><strong>Полный ответ</strong></p>
+<p>Selector инкапсулирует чтение state либо вычисляет производное значение. Базовый selector может просто вернуть поле. Для
+дорогого вычисления или нового массива полезна memoization с <code>createSelector</code>, чтобы сохранить результат при неизменных
+входных данных.</p>
+<figure class="content-figure code-figure"><figcaption class="content-figure__caption"><span class="content-figure__kind">Код</span><span class="content-figure__value">пример</span></figcaption><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="js"><code><span class="line"><span style="color:#F97583">import</span><span style="color:#E1E4E8"> {createSelector} </span><span style="color:#F97583">from</span><span style="color:#9ECBFF"> '@reduxjs/toolkit'</span><span style="color:#E1E4E8">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#F97583">const</span><span style="color:#79B8FF"> selectAvailable</span><span style="color:#F97583"> =</span><span style="color:#B392F0"> createSelector</span><span style="color:#E1E4E8">([(</span><span style="color:#FFAB70">state</span><span style="color:#E1E4E8">) </span><span style="color:#F97583">=></span><span style="color:#E1E4E8"> state.products], (</span><span style="color:#FFAB70">products</span><span style="color:#E1E4E8">) </span><span style="color:#F97583">=></span></span>
+<span class="line"><span style="color:#E1E4E8">    products.</span><span style="color:#B392F0">filter</span><span style="color:#E1E4E8">((</span><span style="color:#FFAB70">product</span><span style="color:#E1E4E8">) </span><span style="color:#F97583">=></span><span style="color:#E1E4E8"> product.stock </span><span style="color:#F97583">></span><span style="color:#79B8FF"> 0</span><span style="color:#E1E4E8">),</span></span>
+<span class="line"><span style="color:#E1E4E8">);</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#F97583">const</span><span style="color:#79B8FF"> products</span><span style="color:#F97583"> =</span><span style="color:#E1E4E8"> [</span></span>
+<span class="line"><span style="color:#E1E4E8">    {id: </span><span style="color:#79B8FF">1</span><span style="color:#E1E4E8">, stock: </span><span style="color:#79B8FF">2</span><span style="color:#E1E4E8">},</span></span>
+<span class="line"><span style="color:#E1E4E8">    {id: </span><span style="color:#79B8FF">2</span><span style="color:#E1E4E8">, stock: </span><span style="color:#79B8FF">0</span><span style="color:#E1E4E8">},</span></span>
+<span class="line"><span style="color:#E1E4E8">];</span></span>
+<span class="line"><span style="color:#F97583">const</span><span style="color:#79B8FF"> first</span><span style="color:#F97583"> =</span><span style="color:#B392F0"> selectAvailable</span><span style="color:#E1E4E8">({products, theme: </span><span style="color:#9ECBFF">'light'</span><span style="color:#E1E4E8">});</span></span>
+<span class="line"><span style="color:#F97583">const</span><span style="color:#79B8FF"> second</span><span style="color:#F97583"> =</span><span style="color:#B392F0"> selectAvailable</span><span style="color:#E1E4E8">({products, theme: </span><span style="color:#9ECBFF">'dark'</span><span style="color:#E1E4E8">});</span></span>
+<span class="line"><span style="color:#E1E4E8">console.</span><span style="color:#B392F0">log</span><span style="color:#E1E4E8">(first </span><span style="color:#F97583">===</span><span style="color:#E1E4E8"> second); </span><span style="color:#6A737D">// true</span></span></code></pre></figure>
+<p>Изменение темы не требует заново фильтровать товары. При новой ссылке на массив после обновления запасов selector
+пересчитает результат. При прямой мутации старого массива кеш может вернуть устаревшие данные: memoization зависит от
+стабильности и иммутабельности входов.</p>
+<p>Не нужно хранить <code>availableProducts</code> дублирующим полем state, если оно полностью вычисляется из products. Простой доступ
+к полю не обязан быть memoized: кеш полезен, когда он устраняет реальную работу или ненужное создание ссылок.</p>
+</div></div>
+</details>
+<details>
+<summary><h4 class="question-search-heading" id="question-что-такое-middleware">Что такое middleware?</h4></summary>
+<div class="answer">
+<div class="answer-short"><p class="answer-title"><strong>Короткий ответ</strong></p>
+<p>Middleware перехватывает dispatch между caller и reducer. Оно используется для async flows, logging, analytics и
+обработки ошибок. Middleware не должно скрывать критичную бизнес-логику без наблюдаемых actions.</p>
+</div><div class="answer-full"><p class="answer-title"><strong>Полный ответ</strong></p>
+<p>Middleware оборачивает dispatch: получает <code>getState</code> и <code>dispatch</code>, функцию <code>next</code> и текущий action. Может выполнять
+работу до и после следующего звена либо обработать специальный action самостоятельно. В Redux Toolkit пользовательское
+middleware добавляют к существующим стандартным, а не заменяют их без причины.</p>
+<figure class="content-figure code-figure"><figcaption class="content-figure__caption"><span class="content-figure__kind">Код</span><span class="content-figure__value">пример</span></figcaption><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="js"><code><span class="line"><span style="color:#F97583">import</span><span style="color:#E1E4E8"> {configureStore} </span><span style="color:#F97583">from</span><span style="color:#9ECBFF"> '@reduxjs/toolkit'</span><span style="color:#E1E4E8">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#F97583">const</span><span style="color:#79B8FF"> trace</span><span style="color:#F97583"> =</span><span style="color:#E1E4E8"> [];</span></span>
+<span class="line"><span style="color:#F97583">const</span><span style="color:#79B8FF"> audit</span><span style="color:#F97583"> =</span></span>
+<span class="line"><span style="color:#E1E4E8">    ({</span><span style="color:#FFAB70">getState</span><span style="color:#E1E4E8">}) </span><span style="color:#F97583">=></span></span>
+<span class="line"><span style="color:#E1E4E8">    (</span><span style="color:#FFAB70">next</span><span style="color:#E1E4E8">) </span><span style="color:#F97583">=></span></span>
+<span class="line"><span style="color:#E1E4E8">    (</span><span style="color:#FFAB70">action</span><span style="color:#E1E4E8">) </span><span style="color:#F97583">=></span><span style="color:#E1E4E8"> {</span></span>
+<span class="line"><span style="color:#F97583">        const</span><span style="color:#79B8FF"> before</span><span style="color:#F97583"> =</span><span style="color:#B392F0"> getState</span><span style="color:#E1E4E8">();</span></span>
+<span class="line"><span style="color:#F97583">        const</span><span style="color:#79B8FF"> result</span><span style="color:#F97583"> =</span><span style="color:#B392F0"> next</span><span style="color:#E1E4E8">(action);</span></span>
+<span class="line"><span style="color:#E1E4E8">        trace.</span><span style="color:#B392F0">push</span><span style="color:#E1E4E8">({type: action.type, before, after: </span><span style="color:#B392F0">getState</span><span style="color:#E1E4E8">()});</span></span>
+<span class="line"><span style="color:#F97583">        return</span><span style="color:#E1E4E8"> result;</span></span>
+<span class="line"><span style="color:#E1E4E8">    };</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#F97583">const</span><span style="color:#79B8FF"> store</span><span style="color:#F97583"> =</span><span style="color:#B392F0"> configureStore</span><span style="color:#E1E4E8">({</span></span>
+<span class="line"><span style="color:#B392F0">    reducer</span><span style="color:#E1E4E8">: (</span><span style="color:#FFAB70">state</span><span style="color:#F97583"> =</span><span style="color:#79B8FF"> 0</span><span style="color:#E1E4E8">, </span><span style="color:#FFAB70">action</span><span style="color:#E1E4E8">) </span><span style="color:#F97583">=></span><span style="color:#E1E4E8"> (action.type </span><span style="color:#F97583">===</span><span style="color:#9ECBFF"> 'add'</span><span style="color:#F97583"> ?</span><span style="color:#E1E4E8"> state </span><span style="color:#F97583">+</span><span style="color:#79B8FF"> 1</span><span style="color:#F97583"> :</span><span style="color:#E1E4E8"> state),</span></span>
+<span class="line"><span style="color:#B392F0">    middleware</span><span style="color:#E1E4E8">: (</span><span style="color:#FFAB70">defaults</span><span style="color:#E1E4E8">) </span><span style="color:#F97583">=></span><span style="color:#B392F0"> defaults</span><span style="color:#E1E4E8">().</span><span style="color:#B392F0">concat</span><span style="color:#E1E4E8">(audit),</span></span>
+<span class="line"><span style="color:#E1E4E8">});</span></span>
+<span class="line"><span style="color:#E1E4E8">store.</span><span style="color:#B392F0">dispatch</span><span style="color:#E1E4E8">({type: </span><span style="color:#9ECBFF">'add'</span><span style="color:#E1E4E8">});</span></span>
+<span class="line"><span style="color:#E1E4E8">console.</span><span style="color:#B392F0">log</span><span style="color:#E1E4E8">(trace); </span><span style="color:#6A737D">// [{type: 'add', before: 0, after: 1}]</span></span></code></pre></figure>
+<p>Результат <code>next(action)</code> стоит возвращать: middleware ниже может предоставить promise или другой контракт. Повторно
+вызвать <code>dispatch(action)</code> вместо <code>next(action)</code> означает запустить цепочку с начала; без условия это способно привести
+к рекурсии.</p>
+<p>Это пример локальной диагностики, не production-аудит: реальные логи следует ограничивать по размеру и очищать от
+токенов, персональных данных и больших payload.</p>
+</div></div>
+</details>
+<details>
+<summary><h4 class="question-search-heading" id="question-что-такое-side-effects-в-redux">Что такое side effects в Redux?</h4></summary>
+<div class="answer">
+<div class="answer-short"><p class="answer-title"><strong>Короткий ответ</strong></p>
+<p>Это HTTP, storage, timers, navigation, случайность и любое взаимодействие вне чистого reducer. Их реализуют thunk, saga,
+observable middleware или listener middleware. Результат обычно возвращается в store новым action.</p>
+</div><div class="answer-full"><p class="answer-title"><strong>Полный ответ</strong></p>
+<p>Side effects — взаимодействия с миром вне вычисления state. Их организуют через middleware или async orchestration:
+например, RTK Query для server cache, thunk для разовой операции и listener middleware для реакции на события. Reducer
+получает уже описанные результаты этих действий.</p>
+<figure class="content-figure code-figure"><figcaption class="content-figure__caption"><span class="content-figure__kind">Код</span><span class="content-figure__value">пример</span></figcaption><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="js"><code><span class="line"><span style="color:#F97583">import</span><span style="color:#E1E4E8"> {configureStore, createAsyncThunk, createSlice} </span><span style="color:#F97583">from</span><span style="color:#9ECBFF"> '@reduxjs/toolkit'</span><span style="color:#E1E4E8">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#F97583">const</span><span style="color:#79B8FF"> loadUser</span><span style="color:#F97583"> =</span><span style="color:#B392F0"> createAsyncThunk</span><span style="color:#E1E4E8">(</span><span style="color:#9ECBFF">'user/load'</span><span style="color:#E1E4E8">, (</span><span style="color:#FFAB70">id</span><span style="color:#E1E4E8">, {</span><span style="color:#FFAB70">signal</span><span style="color:#E1E4E8">, </span><span style="color:#FFAB70">extra</span><span style="color:#E1E4E8">}) </span><span style="color:#F97583">=></span></span>
+<span class="line"><span style="color:#E1E4E8">    extra.</span><span style="color:#B392F0">getUser</span><span style="color:#E1E4E8">(id, signal),</span></span>
+<span class="line"><span style="color:#E1E4E8">);</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#F97583">const</span><span style="color:#79B8FF"> user</span><span style="color:#F97583"> =</span><span style="color:#B392F0"> createSlice</span><span style="color:#E1E4E8">({</span></span>
+<span class="line"><span style="color:#E1E4E8">    name: </span><span style="color:#9ECBFF">'user'</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#E1E4E8">    initialState: {value: </span><span style="color:#79B8FF">null</span><span style="color:#E1E4E8">, requestId: </span><span style="color:#79B8FF">null</span><span style="color:#E1E4E8">, status: </span><span style="color:#9ECBFF">'idle'</span><span style="color:#E1E4E8">},</span></span>
+<span class="line"><span style="color:#E1E4E8">    reducers: {},</span></span>
+<span class="line"><span style="color:#B392F0">    extraReducers</span><span style="color:#E1E4E8">: (</span><span style="color:#FFAB70">builder</span><span style="color:#E1E4E8">) </span><span style="color:#F97583">=></span></span>
+<span class="line"><span style="color:#E1E4E8">        builder</span></span>
+<span class="line"><span style="color:#E1E4E8">            .</span><span style="color:#B392F0">addCase</span><span style="color:#E1E4E8">(loadUser.pending, (</span><span style="color:#FFAB70">state</span><span style="color:#E1E4E8">, </span><span style="color:#FFAB70">action</span><span style="color:#E1E4E8">) </span><span style="color:#F97583">=></span><span style="color:#E1E4E8"> {</span></span>
+<span class="line"><span style="color:#E1E4E8">                state.status </span><span style="color:#F97583">=</span><span style="color:#9ECBFF"> 'loading'</span><span style="color:#E1E4E8">;</span></span>
+<span class="line"><span style="color:#E1E4E8">                state.requestId </span><span style="color:#F97583">=</span><span style="color:#E1E4E8"> action.meta.requestId;</span></span>
+<span class="line"><span style="color:#E1E4E8">            })</span></span>
+<span class="line"><span style="color:#E1E4E8">            .</span><span style="color:#B392F0">addCase</span><span style="color:#E1E4E8">(loadUser.fulfilled, (</span><span style="color:#FFAB70">state</span><span style="color:#E1E4E8">, </span><span style="color:#FFAB70">action</span><span style="color:#E1E4E8">) </span><span style="color:#F97583">=></span><span style="color:#E1E4E8"> {</span></span>
+<span class="line"><span style="color:#F97583">                if</span><span style="color:#E1E4E8"> (state.requestId </span><span style="color:#F97583">!==</span><span style="color:#E1E4E8"> action.meta.requestId) </span><span style="color:#F97583">return</span><span style="color:#E1E4E8">;</span></span>
+<span class="line"><span style="color:#E1E4E8">                state.value </span><span style="color:#F97583">=</span><span style="color:#E1E4E8"> action.payload;</span></span>
+<span class="line"><span style="color:#E1E4E8">                state.status </span><span style="color:#F97583">=</span><span style="color:#9ECBFF"> 'success'</span><span style="color:#E1E4E8">;</span></span>
+<span class="line"><span style="color:#E1E4E8">                state.requestId </span><span style="color:#F97583">=</span><span style="color:#79B8FF"> null</span><span style="color:#E1E4E8">;</span></span>
+<span class="line"><span style="color:#E1E4E8">            })</span></span>
+<span class="line"><span style="color:#E1E4E8">            .</span><span style="color:#B392F0">addCase</span><span style="color:#E1E4E8">(loadUser.rejected, (</span><span style="color:#FFAB70">state</span><span style="color:#E1E4E8">, </span><span style="color:#FFAB70">action</span><span style="color:#E1E4E8">) </span><span style="color:#F97583">=></span><span style="color:#E1E4E8"> {</span></span>
+<span class="line"><span style="color:#F97583">                if</span><span style="color:#E1E4E8"> (state.requestId </span><span style="color:#F97583">!==</span><span style="color:#E1E4E8"> action.meta.requestId) </span><span style="color:#F97583">return</span><span style="color:#E1E4E8">;</span></span>
+<span class="line"><span style="color:#E1E4E8">                state.status </span><span style="color:#F97583">=</span><span style="color:#E1E4E8"> action.meta.aborted </span><span style="color:#F97583">?</span><span style="color:#9ECBFF"> 'idle'</span><span style="color:#F97583"> :</span><span style="color:#9ECBFF"> 'error'</span><span style="color:#E1E4E8">;</span></span>
+<span class="line"><span style="color:#E1E4E8">                state.requestId </span><span style="color:#F97583">=</span><span style="color:#79B8FF"> null</span><span style="color:#E1E4E8">;</span></span>
+<span class="line"><span style="color:#E1E4E8">            }),</span></span>
+<span class="line"><span style="color:#E1E4E8">});</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#F97583">function</span><span style="color:#B392F0"> makeUserStore</span><span style="color:#E1E4E8">(</span><span style="color:#FFAB70">api</span><span style="color:#E1E4E8">) {</span></span>
+<span class="line"><span style="color:#F97583">    return</span><span style="color:#B392F0"> configureStore</span><span style="color:#E1E4E8">({</span></span>
+<span class="line"><span style="color:#E1E4E8">        reducer: user.reducer,</span></span>
+<span class="line"><span style="color:#B392F0">        middleware</span><span style="color:#E1E4E8">: (</span><span style="color:#FFAB70">defaults</span><span style="color:#E1E4E8">) </span><span style="color:#F97583">=></span><span style="color:#B392F0"> defaults</span><span style="color:#E1E4E8">({thunk: {extraArgument: api}}),</span></span>
+<span class="line"><span style="color:#E1E4E8">    });</span></span>
+<span class="line"><span style="color:#E1E4E8">}</span></span></code></pre></figure>
+<p>Зависимость <code>api.getUser(id, signal)</code> передается снаружи и может выполнить fetch или вернуть тестовый promise. RTK
+создает lifecycle actions с ID запроса. Если запрос B стартовал позже A и завершился раньше, ответ A больше не
+перезапишет выбранного пользователя. Старый запрос можно дополнительно отменить через <code>dispatch(loadUser(id)).abort()</code>;
+реализация API должна учитывать signal, чтобы действительно прекратить I/O.</p>
+<p>Promise dispatch async thunk по умолчанию разрешается итоговым action, даже при rejected. Вызывающему коду, которому
+важно обработать ошибку через try/catch, нужен <code>await dispatch(loadUser(id)).unwrap()</code>. Для нескольких независимых
+пользователей статусы и requestId лучше разделить по ключу, а не использовать один глобальный слот.</p>
+</div></div>
+</details>
+<details>
+<summary><h4 class="question-search-heading" id="question-какие-плюсы-redux">Какие плюсы Redux?</h4></summary>
+<div class="answer">
+<div class="answer-short"><p class="answer-title"><strong>Короткий ответ</strong></p>
+<p>Явный поток данных, хорошие DevTools, предсказуемые updates, testability и удобная диагностика сложных сценариев.
+Центральный event log полезен большим командам. Экосистема предлагает устойчивые patterns для normalized data.</p>
+</div><div class="answer-full"><p class="answer-title"><strong>Полный ответ</strong></p>
+<p>Сильная сторона Redux — явные переходы состояния, которые можно независимо тестировать и сопоставлять с
+пользовательскими событиями. DevTools помогают найти конкретный action, после которого state стал неожиданным, а
+selectors дают единый способ чтения доменных данных.</p>
+<p>Например, в корзине итоговая цена зависит от позиций, скидок и валюты. Вместо трех независимых копий суммы в разных
+компонентах reducers обновляют исходные данные, а selector вычисляет итог. При ошибке можно воспроизвести
+последовательность «добавил товар → применил скидку → удалил товар» и проверить расчет, не поднимая весь UI.</p>
+<p>При этом Redux не гарантирует корректность модели: неправильно спроектированный reducer или action с неоднозначным
+смыслом остаются ошибками. DevTools также не заменяют серверный аудит изменений, а история состояния может включать
+чувствительные данные. Ее использование и экспорт должны соответствовать требованиям приложения.</p>
+<p>На интервью полезно объяснить, какую проблему решают эти возможности, а не перечислять Redux как обязательный выбор
+каждого проекта.</p>
+</div></div>
+</details>
+<details>
+<summary><h4 class="question-search-heading" id="question-какие-минусы-redux">Какие минусы Redux?</h4></summary>
+<div class="answer">
+<div class="answer-short"><p class="answer-title"><strong>Короткий ответ</strong></p>
+<p>Дополнительные actions, reducers, selectors и async conventions увеличивают объем кода и порог входа. Глобальный store
+легко перегрузить локальным state. Плохая granularity вызывает лишние updates и связанность features.</p>
+</div><div class="answer-full"><p class="answer-title"><strong>Полный ответ</strong></p>
+<p>Redux добавляет слой действий, reducers, selectors и правил для async операций. Даже Toolkit не убирает необходимость
+определить владельца состояния, границы features и смысл событий.</p>
+<p>Конкретный пример из интерфейса: если root selector возвращает весь state, изменение несвязанного фильтра может
+заставить подписанный компонент реагировать на весь новый объект. Вместо этого выбирают нужное поле или memoized
+selector. Если ввод каждого символа локального черновика становится глобальным событием, получают лишний шум истории и
+сильную связанность компонентов.</p>
+<p>Другой риск — неограниченный рост store при накоплении всех ответов сервера и временных данных. Query/cache слой решает
+freshness, eviction и дедупликацию; вручную поддерживать эти свойства значительно дороже простого reducer. Store с
+требованиями persistence также требует продумать миграции схемы и очистку состояния после выхода пользователя.</p>
+<p>Оценивать стоимость нужно по конкретным метрикам: количество связанных компонентов, сложность переходов, объем
+состояния, профилирование UI и время отладки, а не только по количеству файлов.</p>
+</div></div>
+</details>
+<details>
+<summary><h4 class="question-search-heading" id="question-когда-redux-оправдан">Когда Redux оправдан?</h4></summary>
+<div class="answer">
+<div class="answer-short"><p class="answer-title"><strong>Короткий ответ</strong></p>
+<p>Когда много удаленных компонентов используют общее сложное состояние, важны audit/debugging и несколько команд меняют
+одни domain entities. Он полезен для долгоживущих async workflows и normalized caches. Решение должно окупать
+инфраструктуру.</p>
+</div><div class="answer-full"><p class="answer-title"><strong>Полный ответ</strong></p>
+<p>Redux оправдан, когда действительно нужна общая доменная модель и предсказуемая обработка событий, затрагивающих
+несколько независимых частей приложения. Например, в редакторе заказа итог, список позиций, панель подтверждения и
+история операций зависят от одной модели корзины; добавление и удаление позиций должны одинаково восприниматься всеми
+экранами.</p>
+<p>Если такие события пересекают несколько features, общий store и один набор reducers упрощают тестирование инвариантов.
+Нормализованные сущности через <code>createEntityAdapter</code> помогают обновлять позицию по идентификатору без изменения ее
+дублирующих копий. Для долгой операции можно описать переходы pending/success/error и защититься от устаревшего ответа
+по requestId.</p>
+<p>Размер приложения сам по себе не аргумент. Большой сайт с независимыми страницами и server state может быть проще на
+query cache + локальном состоянии, тогда как небольшой редактор с Undo/Redo и сложными переходами выиграет от
+централизованной модели. Выбор обосновывают характером состояния и реальной сложностью совместных изменений, а не числом
+разработчиков или компонентов.</p>
+</div></div>
+</details>
+<details>
+<summary><h4 class="question-search-heading" id="question-когда-redux-будет-лишним-усложнением">Когда Redux будет лишним усложнением?</h4></summary>
+<div class="answer">
+<div class="answer-short"><p class="answer-title"><strong>Короткий ответ</strong></p>
+<p>Для формы, раскрытия панели или данных одного feature часто достаточно component state или query cache. Если actions
+лишь дублируют простые setters, архитектура не дает пользы. Начинать лучше с colocated state.</p>
+</div><div class="answer-full"><p class="answer-title"><strong>Полный ответ</strong></p>
+<p>Redux не нужен для данных, которые принадлежат конкретному компоненту, уже имеют надежного владельца или вычисляются из
+существующего состояния. У раскрытого меню владелец — меню, у поискового запроса, который нужно копировать ссылкой,
+часто URL, у загрузки списка с кешем — query layer.</p>
+<p>Например, в форме создания заказа черновые значения, touched и локальные ошибки валидации разумно хранить в form layer.
+После успешного submit обновляется общее состояние заказов или инвалидируется кеш. Если форма должна пережить навигацию
+между страницами, меняется требование к lifetime: сначала можно поднять state в feature scope, не обязательно сразу
+переносить его во все приложение.</p>
+<p>Практическое правило: если action только переименовывает локальный setter, а общий store не дает полезного владения,
+истории или координации, лишний слой усложняет тесты и делает данные доступными дольше, чем нужно. Но если появятся
+совместное редактирование, восстановление черновика или независимые потребители, можно выделить общий state позже,
+сохранив понятные границы.</p>
+</div></div>
+</details>
+<h3 id="mobx">MobX</h3>
+<details>
+<summary><h4 class="question-search-heading" id="question-что-такое-mobx">Что такое MobX?</h4></summary>
+<div class="answer">
+<div class="answer-short"><p class="answer-title"><strong>Короткий ответ</strong></p>
+<p>MobX — реактивная библиотека, которая отслеживает чтения observable state и автоматически обновляет зависящие
+computations и views. Код часто выглядит как обычные объекты и методы. Связи формируются динамически во время
+выполнения.</p>
+</div><div class="answer-full"><p class="answer-title"><strong>Полный ответ</strong></p>
+<p>MobX строит граф зависимостей между изменяемым состоянием (observables), производными значениями (computed) и
+потребителями (reactions). Связи определяются не декларацией списка dependencies, а синхронными чтениями свойств внутри
+отслеживаемой функции. При следующем запуске зависимости могут измениться.</p>
+<figure class="content-figure code-figure"><figcaption class="content-figure__caption"><span class="content-figure__kind">Код</span><span class="content-figure__value">пример</span></figcaption><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="js"><code><span class="line"><span style="color:#F97583">import</span><span style="color:#E1E4E8"> {autorun, observable, runInAction} </span><span style="color:#F97583">from</span><span style="color:#9ECBFF"> 'mobx'</span><span style="color:#E1E4E8">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#F97583">const</span><span style="color:#79B8FF"> state</span><span style="color:#F97583"> =</span><span style="color:#B392F0"> observable</span><span style="color:#E1E4E8">({mode: </span><span style="color:#9ECBFF">'gross'</span><span style="color:#E1E4E8">, gross: </span><span style="color:#79B8FF">100</span><span style="color:#E1E4E8">, net: </span><span style="color:#79B8FF">80</span><span style="color:#E1E4E8">});</span></span>
+<span class="line"><span style="color:#F97583">const</span><span style="color:#79B8FF"> values</span><span style="color:#F97583"> =</span><span style="color:#E1E4E8"> [];</span></span>
+<span class="line"><span style="color:#F97583">const</span><span style="color:#79B8FF"> stop</span><span style="color:#F97583"> =</span><span style="color:#B392F0"> autorun</span><span style="color:#E1E4E8">(() </span><span style="color:#F97583">=></span><span style="color:#E1E4E8"> values.</span><span style="color:#B392F0">push</span><span style="color:#E1E4E8">(state.mode </span><span style="color:#F97583">===</span><span style="color:#9ECBFF"> 'gross'</span><span style="color:#F97583"> ?</span><span style="color:#E1E4E8"> state.gross </span><span style="color:#F97583">:</span><span style="color:#E1E4E8"> state.net));</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#B392F0">runInAction</span><span style="color:#E1E4E8">(() </span><span style="color:#F97583">=></span><span style="color:#E1E4E8"> {</span></span>
+<span class="line"><span style="color:#E1E4E8">    state.net </span><span style="color:#F97583">=</span><span style="color:#79B8FF"> 85</span><span style="color:#E1E4E8">;</span></span>
+<span class="line"><span style="color:#E1E4E8">}); </span><span style="color:#6A737D">// net еще не наблюдается</span></span>
+<span class="line"><span style="color:#B392F0">runInAction</span><span style="color:#E1E4E8">(() </span><span style="color:#F97583">=></span><span style="color:#E1E4E8"> {</span></span>
+<span class="line"><span style="color:#E1E4E8">    state.mode </span><span style="color:#F97583">=</span><span style="color:#9ECBFF"> 'net'</span><span style="color:#E1E4E8">;</span></span>
+<span class="line"><span style="color:#E1E4E8">});</span></span>
+<span class="line"><span style="color:#B392F0">runInAction</span><span style="color:#E1E4E8">(() </span><span style="color:#F97583">=></span><span style="color:#E1E4E8"> {</span></span>
+<span class="line"><span style="color:#E1E4E8">    state.gross </span><span style="color:#F97583">=</span><span style="color:#79B8FF"> 110</span><span style="color:#E1E4E8">;</span></span>
+<span class="line"><span style="color:#E1E4E8">}); </span><span style="color:#6A737D">// gross больше не наблюдается</span></span>
+<span class="line"><span style="color:#B392F0">runInAction</span><span style="color:#E1E4E8">(() </span><span style="color:#F97583">=></span><span style="color:#E1E4E8"> {</span></span>
+<span class="line"><span style="color:#E1E4E8">    state.net </span><span style="color:#F97583">=</span><span style="color:#79B8FF"> 90</span><span style="color:#E1E4E8">;</span></span>
+<span class="line"><span style="color:#E1E4E8">});</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#E1E4E8">console.</span><span style="color:#B392F0">log</span><span style="color:#E1E4E8">(values); </span><span style="color:#6A737D">// [100, 85, 90]</span></span>
+<span class="line"><span style="color:#B392F0">stop</span><span style="color:#E1E4E8">();</span></span></code></pre></figure>
+<p>Эта модель полезна, когда экран показывает разные данные в зависимости от режима работы. При этом обычное чтение
+свойства вне отслеживаемого контекста не создает подписку: сохраненная заранее строка или число не обновятся сами.
+Асинхронный callback тоже не становится зависимостью исходного <code>autorun</code>. Подробнее:
+<a href="https://mobx.js.org/understanding-reactivity.html">Understanding reactivity</a>.</p>
+</div></div>
+</details>
+<details>
+<summary><h4 class="question-search-heading" id="question-что-такое-observable-state">Что такое observable state?</h4></summary>
+<div class="answer">
+<div class="answer-short"><p class="answer-title"><strong>Короткий ответ</strong></p>
+<p>Это состояние, чтения и изменения которого отслеживает MobX. Когда observable меняется, зависимые computed values и
+reactions инвалидируются. Изменения обычно группируют в actions.</p>
+</div><div class="answer-full"><p class="answer-title"><strong>Полный ответ</strong></p>
+<p>Observable позволяет MobX замечать изменение конкретного свойства или коллекции. Для существующего класса можно явно
+указать аннотации в <code>makeObservable</code>, а <code>makeAutoObservable</code> выводит их автоматически для поддерживаемых классов и
+объектов. По умолчанию MobX делает вложенные обычные объекты и массивы observable; аннотация <code>observableRef</code> наблюдает
+только замену ссылки, а не превращает ее содержимое в observables. В MobX 6 она называлась <code>observable.ref</code>; в MobX 7
+это отдельный именованный экспорт.</p>
+<figure class="content-figure code-figure"><figcaption class="content-figure__caption"><span class="content-figure__kind">Код</span><span class="content-figure__value">пример</span></figcaption><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="js"><code><span class="line"><span style="color:#F97583">import</span><span style="color:#E1E4E8"> {autorun, makeObservable, observableRef, runInAction} </span><span style="color:#F97583">from</span><span style="color:#9ECBFF"> 'mobx'</span><span style="color:#E1E4E8">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#F97583">class</span><span style="color:#B392F0"> Editor</span><span style="color:#E1E4E8"> {</span></span>
+<span class="line"><span style="color:#FFAB70">    snapshot</span><span style="color:#F97583"> =</span><span style="color:#E1E4E8"> {name: </span><span style="color:#9ECBFF">'Alice'</span><span style="color:#E1E4E8">};</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#F97583">    constructor</span><span style="color:#E1E4E8">() {</span></span>
+<span class="line"><span style="color:#B392F0">        makeObservable</span><span style="color:#E1E4E8">(</span><span style="color:#79B8FF">this</span><span style="color:#E1E4E8">, {snapshot: observableRef});</span></span>
+<span class="line"><span style="color:#E1E4E8">    }</span></span>
+<span class="line"><span style="color:#E1E4E8">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#F97583">const</span><span style="color:#79B8FF"> editor</span><span style="color:#F97583"> =</span><span style="color:#F97583"> new</span><span style="color:#B392F0"> Editor</span><span style="color:#E1E4E8">();</span></span>
+<span class="line"><span style="color:#F97583">const</span><span style="color:#79B8FF"> names</span><span style="color:#F97583"> =</span><span style="color:#E1E4E8"> [];</span></span>
+<span class="line"><span style="color:#F97583">const</span><span style="color:#79B8FF"> stop</span><span style="color:#F97583"> =</span><span style="color:#B392F0"> autorun</span><span style="color:#E1E4E8">(() </span><span style="color:#F97583">=></span><span style="color:#E1E4E8"> names.</span><span style="color:#B392F0">push</span><span style="color:#E1E4E8">(editor.snapshot.name));</span></span>
+<span class="line"><span style="color:#B392F0">runInAction</span><span style="color:#E1E4E8">(() </span><span style="color:#F97583">=></span><span style="color:#E1E4E8"> {</span></span>
+<span class="line"><span style="color:#E1E4E8">    editor.snapshot.name </span><span style="color:#F97583">=</span><span style="color:#9ECBFF"> 'Bob'</span><span style="color:#E1E4E8">;</span></span>
+<span class="line"><span style="color:#E1E4E8">}); </span><span style="color:#6A737D">// вложенное поле не observable</span></span>
+<span class="line"><span style="color:#B392F0">runInAction</span><span style="color:#E1E4E8">(() </span><span style="color:#F97583">=></span><span style="color:#E1E4E8"> {</span></span>
+<span class="line"><span style="color:#E1E4E8">    editor.snapshot </span><span style="color:#F97583">=</span><span style="color:#E1E4E8"> {name: </span><span style="color:#9ECBFF">'Carol'</span><span style="color:#E1E4E8">};</span></span>
+<span class="line"><span style="color:#E1E4E8">});</span></span>
+<span class="line"><span style="color:#E1E4E8">console.</span><span style="color:#B392F0">log</span><span style="color:#E1E4E8">(names); </span><span style="color:#6A737D">// ['Alice', 'Carol']</span></span>
+<span class="line"><span style="color:#B392F0">stop</span><span style="color:#E1E4E8">();</span></span></code></pre></figure>
+<p>Для immutable-снимков с сервера удобно заменить ссылку целиком, не превращая весь DTO в mutable domain model. Для
+редактируемых сущностей, наоборот, полезна наблюдаемость отдельных полей. Код не должен смешивать эти стратегии
+случайно: мутация обычного объекта внутри <code>observableRef</code> теряет уведомление. Для динамического словаря идентификаторов
+часто удобен observable <code>Map</code>. <a href="https://mobx.js.org/observable-state.html">Observable state</a>,
+<a href="https://mobx.js.org/migrating-from-6-to-7.html">миграция на MobX 7</a>.</p>
+</div></div>
+</details>
+<details>
+<summary><h4 class="question-search-heading" id="question-что-такое-computed-value">Что такое computed value?</h4></summary>
+<div class="answer">
+<div class="answer-short"><p class="answer-title"><strong>Короткий ответ</strong></p>
+<p>Computed — производное значение из observables. MobX кеширует его и пересчитывает при изменении реально прочитанных
+dependencies. Computed должен быть чистым и не выполнять I/O.</p>
+</div><div class="answer-full"><p class="answer-title"><strong>Полный ответ</strong></p>
+<p>Computed вычисляет результат лениво, используя реально прочитанные observables. Пока результат наблюдается, MobX
+поддерживает его кеш и инвалидирует при изменении зависимостей. Если после пересчета значение совпало с прежним (по
+умолчанию сравнение через <code>Object.is</code>), reaction, зависящая только от этого computed, не запускается повторно.</p>
+<figure class="content-figure code-figure"><figcaption class="content-figure__caption"><span class="content-figure__kind">Код</span><span class="content-figure__value">пример</span></figcaption><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="js"><code><span class="line"><span style="color:#F97583">import</span><span style="color:#E1E4E8"> {autorun, computed, observable, runInAction} </span><span style="color:#F97583">from</span><span style="color:#9ECBFF"> 'mobx'</span><span style="color:#E1E4E8">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#F97583">const</span><span style="color:#79B8FF"> count</span><span style="color:#F97583"> =</span><span style="color:#E1E4E8"> observable.</span><span style="color:#B392F0">box</span><span style="color:#E1E4E8">(</span><span style="color:#79B8FF">2</span><span style="color:#E1E4E8">);</span></span>
+<span class="line"><span style="color:#F97583">const</span><span style="color:#79B8FF"> parity</span><span style="color:#F97583"> =</span><span style="color:#B392F0"> computed</span><span style="color:#E1E4E8">(() </span><span style="color:#F97583">=></span><span style="color:#E1E4E8"> count.</span><span style="color:#B392F0">get</span><span style="color:#E1E4E8">() </span><span style="color:#F97583">%</span><span style="color:#79B8FF"> 2</span><span style="color:#E1E4E8">);</span></span>
+<span class="line"><span style="color:#F97583">const</span><span style="color:#79B8FF"> values</span><span style="color:#F97583"> =</span><span style="color:#E1E4E8"> [];</span></span>
+<span class="line"><span style="color:#F97583">const</span><span style="color:#79B8FF"> stop</span><span style="color:#F97583"> =</span><span style="color:#B392F0"> autorun</span><span style="color:#E1E4E8">(() </span><span style="color:#F97583">=></span><span style="color:#E1E4E8"> values.</span><span style="color:#B392F0">push</span><span style="color:#E1E4E8">(parity.</span><span style="color:#B392F0">get</span><span style="color:#E1E4E8">()));</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#B392F0">runInAction</span><span style="color:#E1E4E8">(() </span><span style="color:#F97583">=></span><span style="color:#E1E4E8"> count.</span><span style="color:#B392F0">set</span><span style="color:#E1E4E8">(</span><span style="color:#79B8FF">4</span><span style="color:#E1E4E8">)); </span><span style="color:#6A737D">// результат по-прежнему 0</span></span>
+<span class="line"><span style="color:#B392F0">runInAction</span><span style="color:#E1E4E8">(() </span><span style="color:#F97583">=></span><span style="color:#E1E4E8"> count.</span><span style="color:#B392F0">set</span><span style="color:#E1E4E8">(</span><span style="color:#79B8FF">5</span><span style="color:#E1E4E8">));</span></span>
+<span class="line"><span style="color:#E1E4E8">console.</span><span style="color:#B392F0">log</span><span style="color:#E1E4E8">(values); </span><span style="color:#6A737D">// [0, 1]</span></span>
+<span class="line"><span style="color:#B392F0">stop</span><span style="color:#E1E4E8">();</span></span></code></pre></figure>
+<p>Не следует хранить <code>total</code> рядом с <code>items</code> и обновлять его вручную в каждой action: getter с computed устраняет
+рассинхронизацию. Вычисление не должно изменять state или запускать запросы. Если computed больше никто не наблюдает,
+его кеш по умолчанию приостанавливается; повторные чтения вне реактивного контекста могут вычислять значение заново. Для
+getter, возвращающего новый объект, равенство ссылки не означает равенство содержимого.
+<a href="https://mobx.js.org/computeds.html">Computed values</a>.</p>
+</div></div>
+</details>
+<details>
+<summary><h4 class="question-search-heading" id="question-что-такое-reaction">Что такое reaction?</h4></summary>
+<div class="answer">
+<div class="answer-short"><p class="answer-title"><strong>Короткий ответ</strong></p>
+<p>Reaction запускает side effect при изменении наблюдаемого выражения. Его используют для persistence, analytics или
+интеграции с внешним API. Reaction нужно уничтожать, когда заканчивается lifetime владельца.</p>
+</div><div class="answer-full"><p class="answer-title"><strong>Полный ответ</strong></p>
+<p>У <code>reaction(data, effect)</code> две функции: первая синхронно читает наблюдаемые данные, вторая выполняет side effect, когда
+ее результат изменился. По умолчанию effect не исполняется при создании reaction; для этого есть <code>fireImmediately</code>.
+Чтения внутри effect не расширяют набор зависимостей.</p>
+<figure class="content-figure code-figure"><figcaption class="content-figure__caption"><span class="content-figure__kind">Код</span><span class="content-figure__value">пример</span></figcaption><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="js"><code><span class="line"><span style="color:#F97583">import</span><span style="color:#E1E4E8"> {observable, reaction, runInAction} </span><span style="color:#F97583">from</span><span style="color:#9ECBFF"> 'mobx'</span><span style="color:#E1E4E8">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#F97583">const</span><span style="color:#79B8FF"> state</span><span style="color:#F97583"> =</span><span style="color:#B392F0"> observable</span><span style="color:#E1E4E8">({query: </span><span style="color:#9ECBFF">''</span><span style="color:#E1E4E8">, page: </span><span style="color:#79B8FF">1</span><span style="color:#E1E4E8">});</span></span>
+<span class="line"><span style="color:#F97583">const</span><span style="color:#79B8FF"> calls</span><span style="color:#F97583"> =</span><span style="color:#E1E4E8"> [];</span></span>
+<span class="line"><span style="color:#F97583">const</span><span style="color:#79B8FF"> stop</span><span style="color:#F97583"> =</span><span style="color:#B392F0"> reaction</span><span style="color:#E1E4E8">(</span></span>
+<span class="line"><span style="color:#E1E4E8">    () </span><span style="color:#F97583">=></span><span style="color:#E1E4E8"> state.query,</span></span>
+<span class="line"><span style="color:#E1E4E8">    (</span><span style="color:#FFAB70">query</span><span style="color:#E1E4E8">) </span><span style="color:#F97583">=></span><span style="color:#E1E4E8"> calls.</span><span style="color:#B392F0">push</span><span style="color:#E1E4E8">([query, state.page]),</span></span>
+<span class="line"><span style="color:#E1E4E8">);</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#B392F0">runInAction</span><span style="color:#E1E4E8">(() </span><span style="color:#F97583">=></span><span style="color:#E1E4E8"> {</span></span>
+<span class="line"><span style="color:#E1E4E8">    state.page </span><span style="color:#F97583">=</span><span style="color:#79B8FF"> 2</span><span style="color:#E1E4E8">;</span></span>
+<span class="line"><span style="color:#E1E4E8">});</span></span>
+<span class="line"><span style="color:#B392F0">runInAction</span><span style="color:#E1E4E8">(() </span><span style="color:#F97583">=></span><span style="color:#E1E4E8"> {</span></span>
+<span class="line"><span style="color:#E1E4E8">    state.query </span><span style="color:#F97583">=</span><span style="color:#9ECBFF"> 'angular'</span><span style="color:#E1E4E8">;</span></span>
+<span class="line"><span style="color:#E1E4E8">});</span></span>
+<span class="line"><span style="color:#B392F0">stop</span><span style="color:#E1E4E8">();</span></span>
+<span class="line"><span style="color:#B392F0">runInAction</span><span style="color:#E1E4E8">(() </span><span style="color:#F97583">=></span><span style="color:#E1E4E8"> {</span></span>
+<span class="line"><span style="color:#E1E4E8">    state.query </span><span style="color:#F97583">=</span><span style="color:#9ECBFF"> 'react'</span><span style="color:#E1E4E8">;</span></span>
+<span class="line"><span style="color:#E1E4E8">});</span></span>
+<span class="line"><span style="color:#E1E4E8">console.</span><span style="color:#B392F0">log</span><span style="color:#E1E4E8">(calls); </span><span style="color:#6A737D">// [['angular', 2]]</span></span></code></pre></figure>
+<p>Если загрузка зависит и от страницы, и от запроса, обе величины надо читать в data-функции (а результат сравнивать с
+подходящим comparer). <code>autorun</code> запускается сразу и отслеживает чтения всего синхронного callback, а <code>when</code> подходит для
+однократного ожидания условия. Владелец store/сервиса должен сохранять disposer и вызывать его при завершении работы;
+для уже запущенного HTTP-запроса дополнительно нужен AbortController или проверка актуальности ответа.
+<a href="https://mobx.js.org/reactions.html">Reactions</a>.</p>
+</div></div>
+</details>
+<details>
+<summary><h4 class="question-search-heading" id="question-какие-плюсы-mobx">Какие плюсы MobX?</h4></summary>
+<div class="answer">
+<div class="answer-short"><p class="answer-title"><strong>Короткий ответ</strong></p>
+<p>Меньше boilerplate, естественная объектная модель и точные updates по фактически прочитанным dependencies. Удобен для
+богатых domain models и сложных производных значений. Быстро внедряется в локальные features.</p>
+</div><div class="answer-full"><p class="answer-title"><strong>Полный ответ</strong></p>
+<p>MobX позволяет выразить поведение рядом с доменной моделью: action изменяет связанные свойства, getter вычисляет
+результат, а observer-компонент читает только нужные данные. Actions откладывают reactions до выхода из внешней action,
+поэтому промежуточные состояния не становятся отдельными уведомлениями стандартным реактивным потребителям.</p>
+<figure class="content-figure code-figure"><figcaption class="content-figure__caption"><span class="content-figure__kind">Код</span><span class="content-figure__value">пример</span></figcaption><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="js"><code><span class="line"><span style="color:#F97583">import</span><span style="color:#E1E4E8"> {autorun, makeAutoObservable} </span><span style="color:#F97583">from</span><span style="color:#9ECBFF"> 'mobx'</span><span style="color:#E1E4E8">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#F97583">class</span><span style="color:#B392F0"> Range</span><span style="color:#E1E4E8"> {</span></span>
+<span class="line"><span style="color:#FFAB70">    min</span><span style="color:#F97583"> =</span><span style="color:#79B8FF"> 0</span><span style="color:#E1E4E8">;</span></span>
+<span class="line"><span style="color:#FFAB70">    max</span><span style="color:#F97583"> =</span><span style="color:#79B8FF"> 10</span><span style="color:#E1E4E8">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#F97583">    constructor</span><span style="color:#E1E4E8">() {</span></span>
+<span class="line"><span style="color:#B392F0">        makeAutoObservable</span><span style="color:#E1E4E8">(</span><span style="color:#79B8FF">this</span><span style="color:#E1E4E8">);</span></span>
+<span class="line"><span style="color:#E1E4E8">    }</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#B392F0">    setRange</span><span style="color:#E1E4E8">(</span><span style="color:#FFAB70">min</span><span style="color:#E1E4E8">, </span><span style="color:#FFAB70">max</span><span style="color:#E1E4E8">) {</span></span>
+<span class="line"><span style="color:#79B8FF">        this</span><span style="color:#E1E4E8">.min </span><span style="color:#F97583">=</span><span style="color:#E1E4E8"> min;</span></span>
+<span class="line"><span style="color:#79B8FF">        this</span><span style="color:#E1E4E8">.max </span><span style="color:#F97583">=</span><span style="color:#E1E4E8"> max;</span></span>
+<span class="line"><span style="color:#E1E4E8">    }</span></span>
+<span class="line"><span style="color:#E1E4E8">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#F97583">const</span><span style="color:#79B8FF"> range</span><span style="color:#F97583"> =</span><span style="color:#F97583"> new</span><span style="color:#B392F0"> Range</span><span style="color:#E1E4E8">();</span></span>
+<span class="line"><span style="color:#F97583">const</span><span style="color:#79B8FF"> values</span><span style="color:#F97583"> =</span><span style="color:#E1E4E8"> [];</span></span>
+<span class="line"><span style="color:#F97583">const</span><span style="color:#79B8FF"> stop</span><span style="color:#F97583"> =</span><span style="color:#B392F0"> autorun</span><span style="color:#E1E4E8">(() </span><span style="color:#F97583">=></span><span style="color:#E1E4E8"> values.</span><span style="color:#B392F0">push</span><span style="color:#E1E4E8">([range.min, range.max]));</span></span>
+<span class="line"><span style="color:#E1E4E8">range.</span><span style="color:#B392F0">setRange</span><span style="color:#E1E4E8">(</span><span style="color:#79B8FF">20</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">30</span><span style="color:#E1E4E8">);</span></span>
+<span class="line"><span style="color:#E1E4E8">console.</span><span style="color:#B392F0">log</span><span style="color:#E1E4E8">(values); </span><span style="color:#6A737D">// [[0, 10], [20, 30]]</span></span>
+<span class="line"><span style="color:#B392F0">stop</span><span style="color:#E1E4E8">();</span></span></code></pre></figure>
+<p>Это удобно для конструктора форм, редактора схемы или сложного фильтра, где несколько зависимых полей должны обновиться
+вместе. Action не является транзакцией базы данных: она не откатывает изменения при выброшенной ошибке. Точечная
+реактивность также не гарантирует оптимальную производительность: чтение большой коллекции в одном observer может
+инвалидировать широкий участок представления. <a href="https://mobx.js.org/actions.html">Actions</a>.</p>
+</div></div>
+</details>
+<details>
+<summary><h4 class="question-search-heading" id="question-какие-минусы-mobx">Какие минусы MobX?</h4></summary>
+<div class="answer">
+<div class="answer-short"><p class="answer-title"><strong>Короткий ответ</strong></p>
+<p>Динамический dependency graph и скрытая реактивность могут усложнить tracing. Легко создать side effects с неочевидным
+lifecycle или чрезмерно mutable shared model. Нужны соглашения о actions, ownership и disposal.</p>
+</div><div class="answer-full"><p class="answer-title"><strong>Полный ответ</strong></p>
+<p>Главный риск не в самих мутациях, а в неявном владении ими. Если несколько stores изменяют одну сущность через разные
+reactions, трудно найти инициатора изменений. Полезно определить владельца данных и публичные методы действий, не
+допускать циклов зависимостей и не использовать side effect для вычисления обычного производного состояния.</p>
+<p>Асинхронная action не держит транзакцию после <code>await</code>: последующие обновления нужно объединить в новую action. При
+параллельных загрузках одной <code>runInAction</code> недостаточно, поскольку старый ответ все еще может прийти позже нового.</p>
+<figure class="content-figure code-figure"><figcaption class="content-figure__caption"><span class="content-figure__kind">Код</span><span class="content-figure__value">пример</span></figcaption><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="js"><code><span class="line"><span style="color:#F97583">import</span><span style="color:#E1E4E8"> {observable, runInAction} </span><span style="color:#F97583">from</span><span style="color:#9ECBFF"> 'mobx'</span><span style="color:#E1E4E8">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#F97583">const</span><span style="color:#79B8FF"> state</span><span style="color:#F97583"> =</span><span style="color:#B392F0"> observable</span><span style="color:#E1E4E8">({items: [], loading: </span><span style="color:#79B8FF">false</span><span style="color:#E1E4E8">, error: </span><span style="color:#79B8FF">null</span><span style="color:#E1E4E8">});</span></span>
+<span class="line"><span style="color:#F97583">let</span><span style="color:#E1E4E8"> revision </span><span style="color:#F97583">=</span><span style="color:#79B8FF"> 0</span><span style="color:#E1E4E8">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#F97583">async</span><span style="color:#F97583"> function</span><span style="color:#B392F0"> load</span><span style="color:#E1E4E8">(</span><span style="color:#FFAB70">getItems</span><span style="color:#E1E4E8">) {</span></span>
+<span class="line"><span style="color:#F97583">    const</span><span style="color:#79B8FF"> id</span><span style="color:#F97583"> =</span><span style="color:#F97583"> ++</span><span style="color:#E1E4E8">revision;</span></span>
+<span class="line"><span style="color:#B392F0">    runInAction</span><span style="color:#E1E4E8">(() </span><span style="color:#F97583">=></span><span style="color:#E1E4E8"> {</span></span>
+<span class="line"><span style="color:#E1E4E8">        state.loading </span><span style="color:#F97583">=</span><span style="color:#79B8FF"> true</span><span style="color:#E1E4E8">;</span></span>
+<span class="line"><span style="color:#E1E4E8">        state.error </span><span style="color:#F97583">=</span><span style="color:#79B8FF"> null</span><span style="color:#E1E4E8">;</span></span>
+<span class="line"><span style="color:#E1E4E8">    });</span></span>
+<span class="line"><span style="color:#F97583">    try</span><span style="color:#E1E4E8"> {</span></span>
+<span class="line"><span style="color:#F97583">        const</span><span style="color:#79B8FF"> items</span><span style="color:#F97583"> =</span><span style="color:#F97583"> await</span><span style="color:#B392F0"> getItems</span><span style="color:#E1E4E8">();</span></span>
+<span class="line"><span style="color:#F97583">        if</span><span style="color:#E1E4E8"> (id </span><span style="color:#F97583">!==</span><span style="color:#E1E4E8"> revision) </span><span style="color:#F97583">return</span><span style="color:#E1E4E8">;</span></span>
+<span class="line"><span style="color:#B392F0">        runInAction</span><span style="color:#E1E4E8">(() </span><span style="color:#F97583">=></span><span style="color:#E1E4E8"> {</span></span>
+<span class="line"><span style="color:#E1E4E8">            state.items </span><span style="color:#F97583">=</span><span style="color:#E1E4E8"> items;</span></span>
+<span class="line"><span style="color:#E1E4E8">            state.loading </span><span style="color:#F97583">=</span><span style="color:#79B8FF"> false</span><span style="color:#E1E4E8">;</span></span>
+<span class="line"><span style="color:#E1E4E8">        });</span></span>
+<span class="line"><span style="color:#E1E4E8">    } </span><span style="color:#F97583">catch</span><span style="color:#E1E4E8"> (error) {</span></span>
+<span class="line"><span style="color:#F97583">        if</span><span style="color:#E1E4E8"> (id </span><span style="color:#F97583">!==</span><span style="color:#E1E4E8"> revision) </span><span style="color:#F97583">return</span><span style="color:#E1E4E8">;</span></span>
+<span class="line"><span style="color:#B392F0">        runInAction</span><span style="color:#E1E4E8">(() </span><span style="color:#F97583">=></span><span style="color:#E1E4E8"> {</span></span>
+<span class="line"><span style="color:#E1E4E8">            state.error </span><span style="color:#F97583">=</span><span style="color:#B392F0"> String</span><span style="color:#E1E4E8">(error);</span></span>
+<span class="line"><span style="color:#E1E4E8">            state.loading </span><span style="color:#F97583">=</span><span style="color:#79B8FF"> false</span><span style="color:#E1E4E8">;</span></span>
+<span class="line"><span style="color:#E1E4E8">        });</span></span>
+<span class="line"><span style="color:#E1E4E8">    }</span></span>
+<span class="line"><span style="color:#E1E4E8">}</span></span></code></pre></figure>
+<p>Здесь последнее обращение побеждает даже при обратном порядке завершения; прекращение устаревшего сетевого запроса
+остается отдельной оптимизацией. Для экрана с ограниченным временем жизни дополнительно сбрасывают revision и
+освобождают reactions при уничтожении владельца. Тестировать стоит не только состояние после успешной action, но и
+ошибки, гонки и отсутствие обновлений после disposal.</p>
+</div></div>
+</details>
+<details>
+<summary><h4 class="question-search-heading" id="question-чем-mobx-отличается-от-redux">Чем MobX отличается от Redux?</h4></summary>
+<div class="answer">
+<div class="answer-short"><p class="answer-title"><strong>Короткий ответ</strong></p>
+<p>Redux делает события и переходы состояния явными через actions/reducers. MobX больше опирается на observable graph и
+автоматические reactions, поэтому бывает лаконичнее. При неаккуратном дизайне поток изменений сложнее проследить.</p>
+</div><div class="answer-full"><p class="answer-title"><strong>Полный ответ</strong></p>
+<p>У Redux точка изменения state — dispatch события, которое передается reducers. Redux Toolkit позволяет писать локально
+похожие на мутацию операции через Immer, но получает новый immutable snapshot. Это облегчает сравнение состояний,
+просмотр action history и воспроизведение чистых переходов в DevTools.</p>
+<p>В MobX <code>store.rename(id, name)</code> может изменить поле observable-объекта без отдельного action type или reducer.
+Потребитель, читающий только имя одного пользователя, подписывается на эти чтения. Computed описывает производные
+значения, а mutations в action не требуют клонирования всего объекта.</p>
+<p>Например, для массового редактирования строк можно централизованно dispatch-ить <code>rowsSaved</code> в Redux или определить одну
+domain action <code>saveRows</code> в MobX. В обоих случаях отдельно решают, где выполняется I/O, как обрабатывается ошибка и как
+сохраняется идентичность сущности. История Redux DevTools не является автоматически долговечным журналом аудита, а MobX
+без дополнительных соглашений не предоставляет такой же replay переходов. Выбор зависит от необходимой наблюдаемости
+событий и привычек команды, а не только от количества строк. <a href="https://redux.js.org/style-guide/">Redux Style Guide</a>.</p>
+</div></div>
+</details>
+<details>
+<summary><h4 class="question-search-heading" id="question-когда-mobx-может-быть-удобнее-redux">Когда MobX может быть удобнее Redux?</h4></summary>
+<div class="answer">
+<div class="answer-short"><p class="answer-title"><strong>Короткий ответ</strong></p>
+<p>Когда важна лаконичная модель объектов, много computed dependencies и команда принимает runtime-реактивность. Redux
+удобнее, если нужен строгий event log и максимально явный flow. Выбор зависит от требований к debugging и культуре
+команды.</p>
+</div><div class="answer-full"><p class="answer-title"><strong>Полный ответ</strong></p>
+<p>MobX особенно уместен, когда экран работает с богатой объектной моделью: например, пользователь меняет элементы
+диаграммы, а связанные свойства и вычисляемые ограничения должны обновляться автоматически. Model сохраняет идентичность
+сущностей, action меняет их согласованно, несколько маленьких observer-компонентов читают разные части модели. Команде
+не нужно описывать отдельный action type для каждого изменения поля.</p>
+<p>Redux Toolkit может быть предпочтительнее для процесса с явными событиями: согласование, отмена, обработка ошибки ответа
+сервера. Там важнее проследить, какое событие привело к переходу состояния и какой snapshot получился. Но не стоит
+переносить весь UI state в Redux только для возможности отладки. Если данные принадлежат одной форме, обычного состояния
+компонента может быть достаточно в обоих вариантах.</p>
+<p>При выборе стоит сделать небольшую реализацию реального сценария и сравнить количество мест изменения state,
+прозрачность отладки, жизненный цикл подписок, сценарии тестирования и границы server state. Обычная библиотека
+серверного кеша может решать загрузку, дедупликацию и invalidation лучше, чем самодельные глобальные stores; в таком
+случае MobX или Redux нужны только для оставшихся клиентских моделей.</p>
+</div></div>
+</details>
+<h3 id="связь-с-angular-и-react">Связь с Angular и React</h3>
+<p>Этот раздел держит framework-agnostic теорию: Redux, MobX, store, actions, reducers, selectors, side effects и
+immutability. Angular-specific применение вынесено в
+<a href="../angular/index.md#%D1%83%D0%BF%D1%80%D0%B0%D0%B2%D0%BB%D0%B5%D0%BD%D0%B8%D0%B5-%D1%81%D0%BE%D1%81%D1%82%D0%BE%D1%8F%D0%BD%D0%B8%D0%B5%D0%BC">Управление состоянием в Angular</a>: signals, scoped services, RxJS store
+services, NgRx/NGXS/Akita и facade pattern. React-specific применение раскрыто в
+<a href="../react/index.md#state-management">управлении состоянием React</a>: Context, Redux Toolkit, Zustand, TanStack Query и
+границы между client state и server state.</p></article></main><script type="module">document.addEventListener(`astro:before-swap`,()=>{window.PagefindComponents?.getInstanceManager().removeInstance(`default`)}),document.addEventListener(`astro:page-load`,()=>{let e=document.querySelector(`.site-search`)?.dataset.pagePath,t=document.querySelector(`.site-search pagefind-modal`);e&&window.PagefindComponents?.getInstanceManager().getInstance(`default`).triggerFilter(`page`,[e]),t?.addEventListener(`click`,e=>{let n=e.target instanceof Element?e.target.closest(`a[href]`):null;if(!n)return;let r=new URL(n.href);if(!(r.origin===window.location.origin&&r.pathname===window.location.pathname&&r.search===window.location.search&&r.hash))return;let i=t.querySelector(`dialog`);i&&(e.preventDefault(),i.addEventListener(`close`,()=>{window.location.hash=r.hash,document.getElementById(decodeURIComponent(r.hash.slice(1)))?.scrollIntoView()},{once:!0}),t.close())})});</script></body></html>

@@ -1,0 +1,203 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><meta name="description" content="Проектирование frontend-интерфейсов, UX-архитектура, rendering modes и trade-offs"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="theme-color" content="#f6f8fb"><meta property="og:title" content="Проектирование UI"><meta property="og:description" content="Проектирование frontend-интерфейсов, UX-архитектура, rendering modes и trade-offs"><meta property="og:type" content="website"><meta property="og:url" content="https://angular-ru.github.io/interview/system-design/"><meta property="og:locale" content="ru_RU"><link rel="canonical" href="https://angular-ru.github.io/interview/system-design/"><link rel="stylesheet" href="/interview/pagefind/pagefind-component-ui.css"><meta data-pagefind-filter="page[content]" content="/interview/system-design"><title>Проектирование UI</title><meta name="astro-view-transitions-enabled" content="true"><meta name="astro-view-transitions-fallback" content="animate"><script type="module" src="/interview/_astro/ClientRouter.astro_astro_type_script_index_0_lang.B5ach58y.js"></script><script type="module" src="/interview/pagefind/pagefind-component-ui.js"></script><link rel="stylesheet" href="/interview/_astro/Layout.BaVbVOCh.css"></head><body><main class="page"><article class="content" data-pagefind-body><div class="page-tools page-tools--with-skill"><details class="skill-quick-install"><summary>Установить AI Skill</summary><div class="skill-quick-install__content"><div class="skill-install" role="group" aria-label="Команда установки AI-скилла"><span class="skill-install__prompt" aria-hidden="true">$</span><code tabindex="0">npx skills@latest add https://github.com/Angular-RU/angular-ru-interview-questions/releases/download/skills-latest/angular-ru-interview-system-design.zip</code><button class="skill-install__copy" type="button" data-copy-skill="npx skills@latest add https://github.com/Angular-RU/angular-ru-interview-questions/releases/download/skills-latest/angular-ru-interview-system-design.zip" aria-label="Скопировать команду установки">Копировать</button></div><script type="module">document.addEventListener(`click`,async e=>{if(!(e.target instanceof Element))return;let t=e.target.closest(`[data-copy-skill]`);if(t){try{await navigator.clipboard.writeText(t.dataset.copySkill??``),t.textContent=`Скопировано`}catch{t.textContent=`Выделите команду`}window.setTimeout(()=>{t.isConnected&&(t.textContent=`Копировать`)},1800)}});</script></div></details><div class="site-search" data-page-path="/interview/system-design" data-pagefind-ignore><pagefind-config bundle-path="/interview/pagefind/" base-url="/interview/" lang="ru"></pagefind-config><pagefind-modal-trigger placeholder="Поиск"></pagefind-modal-trigger><pagefind-modal></pagefind-modal></div></div><aside class="sidebar-navigation" aria-label="Навигация: Проектирование UI"><nav class="sidebar-navigation__panel"><div class="sidebar-navigation__header"><a class="sidebar-navigation__home" href="/interview/" aria-label="На главную"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 10.75 12 3l9 7.75V21a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1V10.75Z"></path></svg><span class="sidebar-navigation__home-label">Главная</span></a></div></nav></aside><script type="module">var e,t=(e,t)=>{let n=e.querySelector(`.sidebar-navigation__panel`),r=e.querySelector(`[data-navigation-toggle]`);if(!n||!r)return;let i=[...e.querySelectorAll(`[data-heading-link]`)],a=[...e.querySelectorAll(`[data-heading-marker]`)],o=i.flatMap(e=>{let t=e.dataset.headingLink,n=t?document.getElementById(t):null;return t&&n?[{slug:t,heading:n}]:[]}),s=0,c=e=>{n.toggleAttribute(`data-open`,e),r.setAttribute(`aria-expanded`,String(e))},l=e=>{for(let t of i)t.dataset.headingLink===e?t.setAttribute(`aria-current`,`location`):t.removeAttribute(`aria-current`);for(let t of a)t.toggleAttribute(`data-active`,t.dataset.headingMarker===e)},u=()=>Number.parseFloat(getComputedStyle(document.documentElement).getPropertyValue(`--anchor-offset`))||0,d=()=>{let e=o[0]?.slug,t=u(),n=document.documentElement.scrollHeight-window.innerHeight-window.scrollY;if(window.scrollY>0&&n<=1)return o.at(-1)?.slug;for(let{slug:n,heading:r}of o){if(r.getBoundingClientRect().top>t+1)break;e=n}return e},f=()=>{s=0,l(d())},p=()=>{s||=requestAnimationFrame(f)};r.addEventListener(`click`,()=>{c(!n.hasAttribute(`data-open`))},{signal:t}),e.addEventListener(`click`,e=>{let t=e.target;if(!(t instanceof Element))return;let n=t.closest(`[data-heading-link]`);n&&(l(n.dataset.headingLink),c(!1))},{signal:t}),document.addEventListener(`click`,t=>{let n=t.target;n instanceof Node&&!e.contains(n)&&c(!1)},{signal:t}),window.addEventListener(`scroll`,p,{passive:!0,signal:t}),window.addEventListener(`resize`,p,{signal:t}),window.addEventListener(`hashchange`,p,{signal:t}),t.addEventListener(`abort`,()=>cancelAnimationFrame(s),{once:!0}),p()};document.addEventListener(`astro:page-load`,()=>{e?.abort(),e=new AbortController;for(let n of document.querySelectorAll(`.sidebar-navigation`))t(n,e.signal)});</script><h2 id="проектирование-ui">Проектирование UI</h2>
+<h3 id="задачи-проектирования-ui">Задачи проектирования UI</h3>
+<details>
+<summary><h4 class="question-search-heading" id="question-какие-system-design-вопросы-могут-задать-senior-frontend-разработчику">Какие system design вопросы могут задать senior frontend-разработчику?</h4></summary>
+<div class="answer">
+<div class="answer-short"><p class="answer-title"><strong>Короткий ответ</strong></p>
+<p>Обычно спрашивают о загрузке данных, границах ответственности браузера и сервера, кешировании, ошибках и
+производительности интерфейса.</p>
+</div><div class="answer-full"><p class="answer-title"><strong>Полный ответ</strong></p>
+<p>Начинай с чисел и сценариев, а не с перечня библиотек. Для таблицы на миллион строк уточни количество видимых строк,
+частоту обновлений, допустимую задержку первого экрана, способы редактирования и права доступа.</p>
+<ul>
+<li>Браузер удерживает только загруженные страницы и отображает ограниченное число строк. Виртуализация уменьшает
+количество DOM-узлов, но сама по себе не сокращает объем скачанных данных.</li>
+<li>API исполняет фильтрацию и сортировку по всему набору, а не только по очередной странице. Стабильный уникальный ключ
+дополняет сортировку, чтобы строки с одинаковыми значениями не менялись местами неопределенно.</li>
+<li>При изменении фильтра новый запрос должен отменять старый или проверять идентификатор поколения перед обновлением
+экрана. Состояние пустого результата отличается от ошибки загрузки.</li>
+<li>Для изменения строки нужны правила конкурентного редактирования: например, версия записи, условный запрос и отдельное
+состояние конфликта. Оптимистичное обновление нельзя молча подтверждать после сетевой ошибки.</li>
+<li>Кеширование зависит от пользователя, фильтра и сортировки. Персональные данные нельзя складывать в общий CDN-кеш
+только по URL.</li>
+</ul>
+<figure class="content-figure image-figure"><img  src="/interview/_astro/large-table-data-flow.DLNH4mV3_ZCCeab.png" alt="Поток данных большой таблицы от пользовательского фильтра до виртуализированного списка" loading="lazy" decoding="async" width="761" height="871"><figcaption class="content-figure__caption"><span class="content-figure__kind">Иллюстрация</span><span class="content-figure__value">Поток данных большой таблицы от пользовательского фильтра до виртуализированного списка</span></figcaption></figure>
+<p>Проверь решение при медленной сети, ошибке второй страницы, смене фильтра во время запроса и повторном сохранении.
+Измеряй не только скорость API, но и время первого полезного отображения, INP и долю ошибок. Если API недоступен, можно
+показать уже загруженные данные с явным признаком устаревания, не выдавая их за свежие.</p>
+</div></div>
+</details>
+<details>
+<summary><h4 class="question-search-heading" id="question-как-спроектировать-modaldialog-на-уровне-системы">Как спроектировать modal/dialog на уровне системы?</h4></summary>
+<div class="answer">
+<div class="answer-short"><p class="answer-title"><strong>Короткий ответ</strong></p>
+<p>Dialog - не только overlay. Нужны focus trap, restore focus, Escape, click outside policy, scroll lock, aria attributes,
+stacking, portal/root strategy, animation with reduced motion и cleanup. Для design system важно определить API:
+controlled/uncontrolled open state, sizes, destructive actions, async submit, nested dialogs policy.</p>
+</div><div class="answer-full"><p class="answer-title"><strong>Полный ответ</strong></p>
+<p>Раздели контракт диалога на три этапа: открытие, взаимодействие и закрытие. При открытии нужен доступный заголовок и
+предсказуемая начальная позиция фокуса. Для удаления проекта лучше сначала сфокусировать кнопку отмены.</p>
+<p>Нативный элемент <code>dialog</code> с <code>showModal()</code> помещается в верхний слой браузера и делает остальную часть документа
+неинтерактивной. Одного атрибута <code>aria-modal</code> на обычном <code>div</code> для этого недостаточно. В Angular можно использовать CDK
+Dialog или компонент дизайн-системы с проверенным поведением фокуса.</p>
+<figure class="content-figure code-figure"><figcaption class="content-figure__caption"><span class="content-figure__kind">Код</span><span class="content-figure__value">пример</span></figcaption><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="html"><code><span class="line"><span style="color:#E1E4E8">&#x3C;</span><span style="color:#85E89D">button</span></span>
+<span class="line"><span style="color:#B392F0">    id</span><span style="color:#E1E4E8">=</span><span style="color:#9ECBFF">"open"</span></span>
+<span class="line"><span style="color:#B392F0">    type</span><span style="color:#E1E4E8">=</span><span style="color:#9ECBFF">"button"</span></span>
+<span class="line"><span style="color:#E1E4E8">></span></span>
+<span class="line"><span style="color:#E1E4E8">    Удалить проект</span></span>
+<span class="line"><span style="color:#E1E4E8">&#x3C;/</span><span style="color:#85E89D">button</span><span style="color:#E1E4E8">></span></span>
+<span class="line"><span style="color:#E1E4E8">&#x3C;</span><span style="color:#85E89D">dialog</span></span>
+<span class="line"><span style="color:#B392F0">    id</span><span style="color:#E1E4E8">=</span><span style="color:#9ECBFF">"confirm"</span></span>
+<span class="line"><span style="color:#B392F0">    aria-labelledby</span><span style="color:#E1E4E8">=</span><span style="color:#9ECBFF">"dialog-title"</span></span>
+<span class="line"><span style="color:#E1E4E8">></span></span>
+<span class="line"><span style="color:#E1E4E8">    &#x3C;</span><span style="color:#85E89D">h2</span><span style="color:#B392F0"> id</span><span style="color:#E1E4E8">=</span><span style="color:#9ECBFF">"dialog-title"</span><span style="color:#E1E4E8">>Удалить проект?&#x3C;/</span><span style="color:#85E89D">h2</span><span style="color:#E1E4E8">></span></span>
+<span class="line"><span style="color:#E1E4E8">    &#x3C;</span><span style="color:#85E89D">form</span><span style="color:#B392F0"> method</span><span style="color:#E1E4E8">=</span><span style="color:#9ECBFF">"dialog"</span><span style="color:#E1E4E8">></span></span>
+<span class="line"><span style="color:#E1E4E8">        &#x3C;</span><span style="color:#85E89D">button</span></span>
+<span class="line"><span style="color:#B392F0">            autofocus</span></span>
+<span class="line"><span style="color:#B392F0">            value</span><span style="color:#E1E4E8">=</span><span style="color:#9ECBFF">"cancel"</span></span>
+<span class="line"><span style="color:#E1E4E8">        ></span></span>
+<span class="line"><span style="color:#E1E4E8">            Отмена</span></span>
+<span class="line"><span style="color:#E1E4E8">        &#x3C;/</span><span style="color:#85E89D">button</span><span style="color:#E1E4E8">></span></span>
+<span class="line"><span style="color:#E1E4E8">        &#x3C;</span><span style="color:#85E89D">button</span><span style="color:#B392F0"> value</span><span style="color:#E1E4E8">=</span><span style="color:#9ECBFF">"delete"</span><span style="color:#E1E4E8">>Удалить&#x3C;/</span><span style="color:#85E89D">button</span><span style="color:#E1E4E8">></span></span>
+<span class="line"><span style="color:#E1E4E8">    &#x3C;/</span><span style="color:#85E89D">form</span><span style="color:#E1E4E8">></span></span>
+<span class="line"><span style="color:#E1E4E8">&#x3C;/</span><span style="color:#85E89D">dialog</span><span style="color:#E1E4E8">></span></span></code></pre></figure>
+<figure class="content-figure code-figure"><figcaption class="content-figure__caption"><span class="content-figure__kind">Код</span><span class="content-figure__value">пример</span></figcaption><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="ts"><code><span class="line"><span style="color:#F97583">const</span><span style="color:#79B8FF"> dialog</span><span style="color:#F97583"> =</span><span style="color:#E1E4E8"> document.</span><span style="color:#B392F0">querySelector</span><span style="color:#E1E4E8">&#x3C;</span><span style="color:#B392F0">HTMLDialogElement</span><span style="color:#E1E4E8">>(</span><span style="color:#9ECBFF">'#confirm'</span><span style="color:#E1E4E8">)</span><span style="color:#F97583">!</span><span style="color:#E1E4E8">;</span></span>
+<span class="line"><span style="color:#F97583">const</span><span style="color:#79B8FF"> trigger</span><span style="color:#F97583"> =</span><span style="color:#E1E4E8"> document.</span><span style="color:#B392F0">querySelector</span><span style="color:#E1E4E8">&#x3C;</span><span style="color:#B392F0">HTMLButtonElement</span><span style="color:#E1E4E8">>(</span><span style="color:#9ECBFF">'#open'</span><span style="color:#E1E4E8">)</span><span style="color:#F97583">!</span><span style="color:#E1E4E8">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#E1E4E8">trigger.</span><span style="color:#B392F0">addEventListener</span><span style="color:#E1E4E8">(</span><span style="color:#9ECBFF">'click'</span><span style="color:#E1E4E8">, () </span><span style="color:#F97583">=></span><span style="color:#E1E4E8"> {</span></span>
+<span class="line"><span style="color:#E1E4E8">    dialog.returnValue </span><span style="color:#F97583">=</span><span style="color:#9ECBFF"> ''</span><span style="color:#E1E4E8">;</span></span>
+<span class="line"><span style="color:#E1E4E8">    dialog.</span><span style="color:#B392F0">showModal</span><span style="color:#E1E4E8">();</span></span>
+<span class="line"><span style="color:#E1E4E8">});</span></span></code></pre></figure>
+<p>Форма закрывает диалог с результатом выбранной кнопки, но сама ничего не удаляет. Перед открытием явно сбрасываем
+<code>returnValue</code>. Обработчик <code>close</code> должен запускать удаление только при результате <code>delete</code>, а не при любом закрытии;
+Escape после предыдущего подтверждения не должен запускать удаление повторно.</p>
+<figure class="content-figure image-figure"><img  src="/interview/_astro/dialog-focus-lifecycle.Bx-4_STg_1prkhs.png" alt="Жизненный цикл модального диалога и возврат фокуса" loading="lazy" decoding="async" width="589" height="720"><figcaption class="content-figure__caption"><span class="content-figure__kind">Иллюстрация</span><span class="content-figure__value">Жизненный цикл модального диалога и возврат фокуса</span></figcaption></figure>
+<p>Для асинхронного удаления лучше не закрывать диалог методом формы: блокируй повторное подтверждение, показывай ошибку и
+закрывай только после успеха. Протестируй Tab/Shift+Tab, Escape, вложенный диалог, возврат фокуса к исходной кнопке и
+случай, когда кнопка исчезла из DOM. Отдельно реши правила клика по подложке, прокрутки фоновой страницы и reduced
+motion.</p>
+<p>См. <a href="https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/">паттерн модального диалога WAI-ARIA</a> и
+<a href="https://developer.mozilla.org/en-US/docs/Web/API/HTMLDialogElement/showModal">HTMLDialogElement.showModal</a>.</p>
+</div></div>
+</details>
+<details>
+<summary><h4 class="question-search-heading" id="question-как-спроектировать-infinite-scroll">Как спроектировать infinite scroll?</h4></summary>
+<div class="answer">
+<div class="answer-short"><p class="answer-title"><strong>Короткий ответ</strong></p>
+<p>Нужно описать API pagination contract, loading states, error retry, deduplication, scroll position, accessibility и
+observability. Для обнаружения конца списка часто используют IntersectionObserver. Cursor pagination помогает при
+изменении данных, а offset подходит для стабильного набора.</p>
+</div><div class="answer-full"><p class="answer-title"><strong>Полный ответ</strong></p>
+<p>У бесконечной ленты есть как минимум четыре состояния: готовность к загрузке, запрос, ошибка, конец списка. Наблюдатель
+сообщает о видимости sentinel, но не гарантирует, что очередной запрос будет единственным.</p>
+<p>По контракту API клиент получает элементы и указатель следующей страницы. Cursor pagination помогает при изменении
+набора, если сервер обеспечивает стабильный порядок; она не гарантирует снимок неизменного набора. Offset допустим для
+стабильных данных. При смене фильтра состояние и курсор необходимо сбросить, а прежний ответ игнорировать.</p>
+<p>Пример защиты от параллельной загрузки для одного набора фильтров:</p>
+<figure class="content-figure code-figure"><figcaption class="content-figure__caption"><span class="content-figure__kind">Код</span><span class="content-figure__value">пример</span></figcaption><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="ts"><code><span class="line"><span style="color:#F97583">type</span><span style="color:#B392F0"> Page</span><span style="color:#F97583"> =</span><span style="color:#E1E4E8"> {</span></span>
+<span class="line"><span style="color:#F97583">    readonly</span><span style="color:#FFAB70"> items</span><span style="color:#F97583">:</span><span style="color:#F97583"> readonly</span><span style="color:#E1E4E8"> {</span><span style="color:#FFAB70">id</span><span style="color:#F97583">:</span><span style="color:#79B8FF"> string</span><span style="color:#E1E4E8">}[];</span></span>
+<span class="line"><span style="color:#F97583">    readonly</span><span style="color:#FFAB70"> next</span><span style="color:#F97583">:</span><span style="color:#79B8FF"> string</span><span style="color:#F97583"> |</span><span style="color:#79B8FF"> null</span><span style="color:#E1E4E8">;</span></span>
+<span class="line"><span style="color:#E1E4E8">};</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#F97583">function</span><span style="color:#B392F0"> createPager</span><span style="color:#E1E4E8">(</span></span>
+<span class="line"><span style="color:#B392F0">    fetchPage</span><span style="color:#F97583">:</span><span style="color:#E1E4E8"> (</span><span style="color:#FFAB70">cursor</span><span style="color:#F97583">:</span><span style="color:#79B8FF"> string</span><span style="color:#F97583"> |</span><span style="color:#79B8FF"> null</span><span style="color:#E1E4E8">) </span><span style="color:#F97583">=></span><span style="color:#B392F0"> Promise</span><span style="color:#E1E4E8">&#x3C;</span><span style="color:#B392F0">Page</span><span style="color:#E1E4E8">>,</span></span>
+<span class="line"><span style="color:#B392F0">    onError</span><span style="color:#F97583">:</span><span style="color:#E1E4E8"> (</span><span style="color:#FFAB70">error</span><span style="color:#F97583">:</span><span style="color:#79B8FF"> unknown</span><span style="color:#E1E4E8">) </span><span style="color:#F97583">=></span><span style="color:#79B8FF"> void</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#E1E4E8">) {</span></span>
+<span class="line"><span style="color:#F97583">    const</span><span style="color:#79B8FF"> items</span><span style="color:#F97583"> =</span><span style="color:#F97583"> new</span><span style="color:#B392F0"> Map</span><span style="color:#E1E4E8">&#x3C;</span><span style="color:#79B8FF">string</span><span style="color:#E1E4E8">, </span><span style="color:#B392F0">Page</span><span style="color:#E1E4E8">[</span><span style="color:#9ECBFF">'items'</span><span style="color:#E1E4E8">][</span><span style="color:#79B8FF">number</span><span style="color:#E1E4E8">]>();</span></span>
+<span class="line"><span style="color:#F97583">    let</span><span style="color:#E1E4E8"> cursor</span><span style="color:#F97583">:</span><span style="color:#79B8FF"> string</span><span style="color:#F97583"> |</span><span style="color:#79B8FF"> null</span><span style="color:#F97583"> =</span><span style="color:#79B8FF"> null</span><span style="color:#E1E4E8">;</span></span>
+<span class="line"><span style="color:#F97583">    let</span><span style="color:#E1E4E8"> loading </span><span style="color:#F97583">=</span><span style="color:#79B8FF"> false</span><span style="color:#E1E4E8">;</span></span>
+<span class="line"><span style="color:#F97583">    let</span><span style="color:#E1E4E8"> done </span><span style="color:#F97583">=</span><span style="color:#79B8FF"> false</span><span style="color:#E1E4E8">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#F97583">    async</span><span style="color:#F97583"> function</span><span style="color:#B392F0"> loadNextPage</span><span style="color:#E1E4E8">()</span><span style="color:#F97583">:</span><span style="color:#B392F0"> Promise</span><span style="color:#E1E4E8">&#x3C;</span><span style="color:#79B8FF">void</span><span style="color:#E1E4E8">> {</span></span>
+<span class="line"><span style="color:#F97583">        if</span><span style="color:#E1E4E8"> (loading </span><span style="color:#F97583">||</span><span style="color:#E1E4E8"> done) {</span></span>
+<span class="line"><span style="color:#F97583">            return</span><span style="color:#E1E4E8">;</span></span>
+<span class="line"><span style="color:#E1E4E8">        }</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#E1E4E8">        loading </span><span style="color:#F97583">=</span><span style="color:#79B8FF"> true</span><span style="color:#E1E4E8">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#F97583">        try</span><span style="color:#E1E4E8"> {</span></span>
+<span class="line"><span style="color:#F97583">            const</span><span style="color:#79B8FF"> page</span><span style="color:#F97583"> =</span><span style="color:#F97583"> await</span><span style="color:#B392F0"> fetchPage</span><span style="color:#E1E4E8">(cursor);</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#F97583">            for</span><span style="color:#E1E4E8"> (</span><span style="color:#F97583">const</span><span style="color:#79B8FF"> item</span><span style="color:#F97583"> of</span><span style="color:#E1E4E8"> page.items) {</span></span>
+<span class="line"><span style="color:#E1E4E8">                items.</span><span style="color:#B392F0">set</span><span style="color:#E1E4E8">(item.id, item);</span></span>
+<span class="line"><span style="color:#E1E4E8">            }</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#E1E4E8">            cursor </span><span style="color:#F97583">=</span><span style="color:#E1E4E8"> page.next;</span></span>
+<span class="line"><span style="color:#E1E4E8">            done </span><span style="color:#F97583">=</span><span style="color:#E1E4E8"> cursor </span><span style="color:#F97583">===</span><span style="color:#79B8FF"> null</span><span style="color:#E1E4E8">;</span></span>
+<span class="line"><span style="color:#E1E4E8">        } </span><span style="color:#F97583">catch</span><span style="color:#E1E4E8"> (error) {</span></span>
+<span class="line"><span style="color:#B392F0">            onError</span><span style="color:#E1E4E8">(error);</span></span>
+<span class="line"><span style="color:#E1E4E8">        } </span><span style="color:#F97583">finally</span><span style="color:#E1E4E8"> {</span></span>
+<span class="line"><span style="color:#E1E4E8">            loading </span><span style="color:#F97583">=</span><span style="color:#79B8FF"> false</span><span style="color:#E1E4E8">;</span></span>
+<span class="line"><span style="color:#E1E4E8">        }</span></span>
+<span class="line"><span style="color:#E1E4E8">    }</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#F97583">    return</span><span style="color:#E1E4E8"> {items, loadNextPage};</span></span>
+<span class="line"><span style="color:#E1E4E8">}</span></span></code></pre></figure>
+<p>При повторе после ошибки сохраняется прежний курсор; дубликаты объединяются по ID. В реальном интерфейсе создай
+отдельный экземпляр на набор фильтров и не позволяй прежнему экземпляру менять видимый экран. При размонтировании
+отключи <code>IntersectionObserver</code> и отмени сетевые запросы, если транспорт поддерживает отмену.</p>
+<figure class="content-figure image-figure"><img  src="/interview/_astro/infinite-scroll-states.CO2N7zSj_2akfXm.png" alt="Состояния загрузки следующей страницы и повтор после ошибки" loading="lazy" decoding="async" width="936" height="581"><figcaption class="content-figure__caption"><span class="content-figure__kind">Иллюстрация</span><span class="content-figure__value">Состояния загрузки следующей страницы и повтор после ошибки</span></figcaption></figure>
+<p>Sentinel может остаться видимым даже после добавления короткой страницы: нужен повторный осмотр после отрисовки или
+кнопка «Загрузить еще», а не предположение, что наблюдатель обязательно вызовется снова. Для клавиатуры оставь доступную
+кнопку загрузки и понятное сообщение о результате, не перемещая фокус после каждого запроса. Для возврата назад храни
+фильтр, загруженные страницы и ID видимой строки с ее смещением. Виртуализация решает рост DOM, но не заменяет
+пагинацию.</p>
+</div></div>
+</details>
+<details>
+<summary><h4 class="question-search-heading" id="question-как-выбрать-csr-ssr-ssg-или-isr-для-frontend-продукта">Как выбрать CSR, SSR, SSG или ISR для frontend-продукта?</h4></summary>
+<div class="answer">
+<div class="answer-short"><p class="answer-title"><strong>Короткий ответ</strong></p>
+<p>CSR проще для authenticated dashboards и internal tools, где SEO почти не важен. SSR помогает first paint, SEO и preview
+metadata, но добавляет server runtime, cache invalidation и hydration complexity. SSG хорош для стабильного content,
+ISR - для контента, который должен обновляться без полного rebuild.</p>
+</div><div class="answer-full"><p class="answer-title"><strong>Полный ответ</strong></p>
+<p>Способы различаются моментом создания HTML, а не просто местом выполнения JavaScript:</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Режим</th><th>Когда появляется HTML</th><th>Где подходит</th></tr></thead><tbody><tr><td>CSR</td><td>После запуска приложения в браузере</td><td>Личный кабинет, сложный редактор</td></tr><tr><td>SSR</td><td>На сервере во время запроса</td><td>Персональная страница, актуальные данные</td></tr><tr><td>SSG</td><td>Во время сборки</td><td>Документация, стабильные статьи</td></tr><tr><td>ISR</td><td>Заранее, затем периодически или по событию обновляется</td><td>Каталог с допустимой задержкой обновления</td></tr></tbody></table>
+<figure class="content-figure image-figure"><img  src="/interview/_astro/rendering-timeline.DjZo8njb_1I6JfB.png" alt="Сравнение момента генерации HTML для четырех способов рендеринга" loading="lazy" decoding="async" width="1180" height="466"><figcaption class="content-figure__caption"><span class="content-figure__kind">Иллюстрация</span><span class="content-figure__value">Сравнение момента генерации HTML для четырех способов рендеринга</span></figcaption></figure>
+<p>SSR может сократить время до отображения содержимого, но увеличивает работу сервера и не гарантирует быструю
+интерактивность. Если нужна гидратация, клиент должен восстановить тот же DOM и состояние; неожиданная разница может
+привести к лишней работе или ошибкам. SSG позволяет раздавать HTML через CDN, но количество страниц и частота обновления
+влияют на длительность сборки.</p>
+<p>В ISR запрос после истечения интервала может получить прежнюю версию, пока сервер обновляет кеш. Например, фотография и
+описание товара допускают задержку, цена при подтверждении покупки должна проверяться актуальным API. При неудачной
+регенерации в Next.js продолжает использоваться последняя успешно созданная статическая страница. Это не универсальный
+контракт всех фреймворков.</p>
+<p>Для личного кабинета не используй общий кеш SSR по одному URL: ответы могут содержать персональные данные. Для каталога
+полезно разделить публичный кешируемый HTML и сведения, которые загружаются отдельно с учетом пользователя.</p>
+<p>Не выбирай один режим для всего продукта. Сравни TTFB, LCP, INP, стоимость серверных запросов и допустимый возраст
+данных отдельно для каждой страницы.</p>
+<p>Подробнее: <a href="https://web.dev/articles/rendering-on-the-web">Rendering on the Web</a>,
+<a href="https://nextjs.org/docs/app/guides/incremental-static-regeneration">ISR в Next.js</a>.</p>
+</div></div>
+</details></article></main><script type="module">document.addEventListener(`astro:before-swap`,()=>{window.PagefindComponents?.getInstanceManager().removeInstance(`default`)}),document.addEventListener(`astro:page-load`,()=>{let e=document.querySelector(`.site-search`)?.dataset.pagePath,t=document.querySelector(`.site-search pagefind-modal`);e&&window.PagefindComponents?.getInstanceManager().getInstance(`default`).triggerFilter(`page`,[e]),t?.addEventListener(`click`,e=>{let n=e.target instanceof Element?e.target.closest(`a[href]`):null;if(!n)return;let r=new URL(n.href);if(!(r.origin===window.location.origin&&r.pathname===window.location.pathname&&r.search===window.location.search&&r.hash))return;let i=t.querySelector(`dialog`);i&&(e.preventDefault(),i.addEventListener(`close`,()=>{window.location.hash=r.hash,document.getElementById(decodeURIComponent(r.hash.slice(1)))?.scrollIntoView()},{once:!0}),t.close())})});</script></body></html>
